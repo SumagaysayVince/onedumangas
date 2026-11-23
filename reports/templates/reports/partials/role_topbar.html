@@ -1,0 +1,9 @@
+{% if user.role == 'admin' %}
+  {% include 'reports/partials/topbar_admin.html' %}
+{% elif user.role == 'barangay' %}
+  {% include 'reports/partials/topbar_brgy.html' %}
+{% elif user.role == 'mayor' %}
+  {% include 'reports/partials/topbar_mayor.html' %}
+{% else %}
+  {% include 'reports/partials/topbar_citizen.html' %}
+{% endif %}

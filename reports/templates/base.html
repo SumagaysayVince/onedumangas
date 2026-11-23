@@ -1,0 +1,112 @@
+{% load i18n static %}{% get_current_language as current_language %}<!DOCTYPE html>
+<html lang="{{ current_language }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}One Dumangas{% endblock %}</title>
+
+<link rel="icon" type="image/jpeg" href="{% static 'images/logo.jpg' %}">
+
+<script>
+(function () {
+  try {
+    const storedTheme =
+      window.localStorage.getItem('oneDumangasTheme');
+
+    const preferredTheme =
+      window.matchMedia &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+
+    document.documentElement.dataset.theme =
+      storedTheme || preferredTheme;
+  } catch (error) {
+    document.documentElement.dataset.theme =
+      'light';
+  }
+}());
+</script>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+>
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"
+>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<link
+  rel="stylesheet"
+  href="{% static 'reports/css/style.css' %}?v=20261019-readable-2"
+>
+
+{% block extra_css %}{% endblock %}
+<link rel="stylesheet" href="{% static 'reports/css/language-menu.css' %}">
+<link rel="stylesheet" href="{% static 'reports/css/report-notifications.css' %}?v=20261018-report-alerts">
+<link rel="stylesheet" href="{% static 'reports/css/mobile.css' %}?v=20261018-mobile-layout">
+<link rel="stylesheet" href="{% static 'reports/css/design-system.css' %}?v=20261119-table-wrap">
+</head>
+
+<body class="{% block body_class %}system-ui{% endblock %}">
+
+{% block topbar %}{% endblock %}
+
+{% if messages %}
+<div
+  style="
+    position:fixed;
+    top:calc(var(--topbar-h) + 8px);
+    right:12px;
+    left:12px;
+    z-index:500;
+    width:auto;
+    max-width:320px;
+    margin-left:auto;
+  "
+>
+  {% for m in messages %}
+  <div
+    class="alert alert-{{ m.tags|default:'info' }} auto-dismiss"
+    style="box-shadow:0 4px 12px rgba(0,0,0,0.12)"
+  >
+    <i class="
+      ti
+      ti-{% if m.tags == 'success' %}
+        circle-check
+      {% elif m.tags == 'danger' %}
+        alert-circle
+      {% elif m.tags == 'warning' %}
+        alert-triangle
+      {% else %}
+        info-circle
+      {% endif %}
+    "></i>
+
+    <span>{{ m }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block body %}{% endblock %}
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+{{ ui_text|json_script:'ui-text' }}
+<script src="{% static 'reports/js/app.js' %}?v=20261123-map-priority"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

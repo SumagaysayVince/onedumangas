@@ -1,0 +1,12 @@
+{% extends 'registration/account_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'My Account - One Dumangas' %}{% endblock %}
+{% block account_content %}
+<h1 class="page-title">{% translate 'My account' %}</h1>
+<p class="page-subtitle">{% translate 'Manage your personal details and email notification preferences. Enter your current password to save changes.' %}</p>
+<form method="post">
+  {% csrf_token %}
+  {% include 'reports/partials/admin_form_fields.html' %}
+  <div class="account-actions"><button type="submit" class="btn btn-primary">{% translate 'Save my details' %}</button><a href="{% url 'password_change' %}" class="btn">{% translate 'Change my password' %}</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,72 @@
+.barangay-combobox,
+.barangay-input {
+  position: relative;
+}
+
+:root .barangay-combobox .barangay-input > .form-control[role='combobox'] {
+  padding-inline-end: 44px;
+}
+
+.barangay-toggle {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  width: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+
+.barangay-toggle::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.barangay-input > [aria-expanded='true'] + .barangay-toggle::before {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.barangay-popup {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: calc(100% + 4px);
+  inset-inline: 0;
+  border: 1px solid var(--brand-line);
+  border-radius: 6px;
+  background: var(--brand-surface);
+  color: var(--brand-ink);
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+}
+
+.barangay-options {
+  max-height: min(18rem, 40vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.barangay-options > li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.barangay-options > li[aria-selected='true'],
+.barangay-options > li:hover {
+  background: var(--brand-soft);
+}
+
+.barangay-status:not(:empty) {
+  padding: 10px 12px;
+}

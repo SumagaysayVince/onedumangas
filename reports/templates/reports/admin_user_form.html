@@ -1,0 +1,21 @@
+{% extends 'reports/admin_management_base.html' %}
+{% load i18n %}
+{% block title %}{% if account %}{% translate 'Edit Account' %}{% else %}{% translate 'Create Account' %}{% endif %} - One Dumangas{% endblock %}
+{% block admin_sidebar %}{% if account %}{% include 'reports/partials/sidebar_admin.html' with section='users' %}{% else %}{% include 'reports/partials/sidebar_admin.html' with section='create_account' %}{% endif %}{% endblock %}
+{% block admin_content %}
+<div class="page-header">
+  <div><h1 class="page-title">{% if account %}{% translate 'Edit staff account' %}{% else %}{% translate 'Create Account' %}{% endif %}</h1><p class="page-subtitle">{% if account %}{% blocktranslate with username=account.username %}Update office access and staff details for {{ username }}.{% endblocktranslate %}{% else %}{% translate 'Create an LGU Admin, Barangay Official, or Office of the Mayor account. Barangay Officials must have a barangay assigned.' %}{% endif %}</p></div>
+  <a href="{% url 'admin_users' %}" class="btn">{% translate 'Back to accounts' %}</a>
+</div>
+<div class="card admin-account-form">
+  <form method="post">
+    {% csrf_token %}
+    {% include 'reports/partials/admin_form_fields.html' %}
+    <div class="admin-row-actions">
+      <button type="submit" class="btn btn-navy">{% if account %}{% translate 'Save changes' %}{% else %}{% translate 'Create account' %}{% endif %}</button>
+      <a href="{% url 'admin_users' %}" class="btn">{% translate 'Cancel' %}</a>
+      {% if account and can_support_account %}<a href="{% url 'admin_user_password' account.pk %}" class="btn btn-outline">{% translate 'Send recovery link' %}</a>{% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

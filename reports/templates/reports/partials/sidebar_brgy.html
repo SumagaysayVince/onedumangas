@@ -1,0 +1,28 @@
+{% load i18n %}
+<aside class="sidebar sidebar-brgy">
+  {% if show_brand %}
+  <div class="dashboard-brand">
+    {% include 'reports/partials/system_logo.html' %}
+    <span><strong>One Dumangas</strong><small>{% translate 'Barangay Desk' %}</small></span>
+  </div>
+  {% endif %}
+  <div class="nav-section">{% translate 'Barangay' %}</div>
+  <a href="{% url 'staff_notifications' %}" class="nav-link-item{% if section == 'notifications' %} active{% endif %}"><i class="ti ti-bell"></i>{% translate 'Report notifications' %}{% if unread_report_notifications %}<span class="nav-badge">{{ unread_report_notifications }}</span>{% endif %}</a>
+  <a href="{% url 'brgy_dashboard' %}" class="nav-link-item{% if section == 'dashboard' %} active{% endif %}"><i class="ti ti-layout-dashboard"></i>{% translate 'Dashboard' %}</a>
+  <a href="{% url 'brgy_announcements' %}" class="nav-link-item{% if section == 'announcements' %} active{% endif %}"><i class="ti ti-speakerphone"></i>{% translate 'Municipal info' %}</a>
+  <a href="{% url 'brgy_validate_list' %}" class="nav-link-item{% if section == 'validate' or section == 'report' and report.status == 'pending' %} active{% endif %}">
+    <i class="ti ti-clipboard-check"></i>{% translate 'Validate reports' %}
+    {% if pending_count > 0 %}<span class="nav-badge">{{ pending_count }}</span>{% endif %}
+  </a>
+  <a href="{% url 'brgy_forwarded' %}" class="nav-link-item{% if section == 'forwarded' or section == 'report' and report.status != 'pending' and report.status != 'rejected' %} active{% endif %}"><i class="ti ti-send"></i>{% translate 'Forwarded' %}</a>
+  <a href="{% url 'brgy_rejected' %}" class="nav-link-item{% if section == 'rejected' or section == 'report' and report.status == 'rejected' %} active{% endif %}"><i class="ti ti-ban"></i>{% translate 'Rejected' %}</a>
+  <a href="{% url 'brgy_resolutions' %}" class="nav-link-item{% if section == 'resolutions' %} active{% endif %}">
+    <i class="ti ti-file-certificate"></i>{% translate 'Resolutions' %}
+    {% if resolution_requests > 0 or unread_decision_notifications > 0 %}<span class="nav-badge">{{ resolution_requests|add:unread_decision_notifications }}</span>{% endif %}
+  </a>
+  <div class="nav-section">{% translate 'Records' %}</div>
+  <a href="{% url 'brgy_activity_log' %}" class="nav-link-item{% if section == 'activity' %} active{% endif %}"><i class="ti ti-history"></i>{% translate 'Activity log' %}</a>
+  <div class="nav-section">{% translate 'Account' %}</div>
+  <a href="{% url 'account_profile' %}" class="nav-link-item{% if section == 'account' %} active{% endif %}"><i class="ti ti-user-cog"></i>{% translate 'My account' %}</a>
+  <a href="{% url 'logout' %}" class="nav-link-item nav-link-danger"><i class="ti ti-logout"></i>{% translate 'Logout' %}</a>
+</aside>

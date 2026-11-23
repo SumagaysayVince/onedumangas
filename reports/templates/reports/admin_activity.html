@@ -1,0 +1,39 @@
+{% extends 'reports/admin_management_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Activity History - One Dumangas' %}{% endblock %}
+{% block admin_sidebar %}{% include 'reports/partials/sidebar_admin.html' with section='activity' %}{% endblock %}
+{% block admin_content %}
+<div class="page-header"><div><h1 class="page-title">{% translate 'Activity history' %}</h1><p class="page-subtitle">{% translate 'Review report actions and your account support history. Designated account administrators can review all account activity.' %}</p></div></div>
+<nav class="admin-activity-tabs" aria-label="{% translate 'Activity type' %}">
+  <a href="{% url 'admin_activity' %}" class="btn{% if kind == 'accounts' %} btn-navy{% endif %}"{% if kind == 'accounts' %} aria-current="page"{% endif %}>{% translate 'Account activity' %}</a>
+  <a href="{% url 'admin_activity' %}?kind=reports" class="btn{% if kind == 'reports' %} btn-navy{% endif %}"{% if kind == 'reports' %} aria-current="page"{% endif %}>{% translate 'Report activity' %}</a>
+</nav>
+<div class="card card-p0">
+  {% if page_obj %}
+  <div class="table-responsive">
+    <table class="data-table admin-activity-table">
+      <thead><tr><th scope="col">{% translate 'Date' %}</th><th scope="col">{% translate 'Performed by' %}</th><th scope="col">{% if kind == 'reports' %}{% translate 'Report' %}{% else %}{% translate 'Account' %}{% endif %}</th><th scope="col">{% translate 'Action' %}</th></tr></thead>
+      <tbody>
+        {% for entry in page_obj %}
+        <tr>{% if kind == 'reports' %}
+          <td>{{ entry.created_at|date:'M j, Y g:i A' }}</td>
+          <td>
+            {% if entry.action_type == 'forwarded' and entry.report.validated_by_name %}
+              {{ entry.report.validated_by_name }}<small>{{ entry.actor.username|default:_('Former user') }}</small>
+            {% else %}
+              {{ entry.actor.username|default:_('Former user') }}
+            {% endif %}
+          </td>
+          <td><a href="{% url 'admin_report_detail' entry.report_id %}">{{ entry.report.title }}</a></td>
+          <td>{{ entry.get_action_type_display }}{% if entry.note %}<small>{{ entry.note }}</small>{% endif %}</td>
+        {% else %}
+          <td>{{ entry.action_time|date:'M j, Y g:i A' }}</td><td>{{ entry.user.username }}</td><td>{{ entry.object_repr }}</td><td>{{ entry.get_change_message }}</td>
+        {% endif %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<div class="empty-state"><i class="ti ti-history"></i><p>{% if kind == 'reports' %}{% translate 'No report activity recorded yet.' %}{% else %}{% translate 'No account activity recorded yet.' %}{% endif %}</p></div>{% endif %}
+</div>
+{% include 'reports/partials/admin_pagination.html' %}
+{% endblock %}

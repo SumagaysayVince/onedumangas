@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}{% translate 'Office of the Mayor - One Dumangas' %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'reports/css/mayor.css' %}?v=20261112-resolution-history">{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_mayor.html' %}{% endblock %}
+{% block body %}
+<div class="dashboard-page dashboard-page-mayor resolution-page">
+<div class="app-wrap dashboard-app dashboard-app-mayor">
+  {% include 'reports/partials/sidebar_mayor.html' %}
+  <main class="main dashboard-main">
+    <div class="page-header dashboard-header">
+      <div><h1 class="page-title">{% translate 'Office of the Mayor' %}</h1><p class="page-subtitle">{% translate 'Review barangay resolutions and follow each request through its decision and project posting.' %}</p></div>
+    </div>
+    <div class="metric-grid mayor-metric-grid">
+      {% for stage in stage_cards %}
+      <a href="?status={{ stage.value }}" class="metric-card metric-card-link"{% if filter_status == stage.value %} aria-current="page"{% endif %}>
+        <div class="metric-info"><div class="metric-label">{{ stage.label }}</div><div class="metric-value">{{ stage.count }}</div></div>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="resolution-muted">{% translate 'Each request appears in one stage. Approval sends the project to the LGU/MPDO for posting; the original report remains in its own work status.' %}</p>
+    <section class="card">
+      <div class="card-header"><h2 class="card-title">{% if filter_status == 'pending_mayor' %}{% translate 'Awaiting Mayor Review' %}{% else %}{% translate 'Resolution History' %}{% endif %}</h2><a class="btn btn-sm" href="?status=all">{% translate 'View all requests' %}</a></div>
+      <form method="get" class="resolution-filters" role="search">
+        <div><label for="resolution-search">{% translate 'Search resolutions' %}</label><input class="form-control" type="search" id="resolution-search" name="search" value="{{ search }}" placeholder="{% translate 'Title, number, report, or barangay' %}"></div>
+        <div><label for="resolution-status">{% translate 'Stage' %}</label><select class="form-control" name="status" id="resolution-status"><option value="all"{% if filter_status == 'all' %} selected{% endif %}>{% translate 'All stages' %}</option>{% for value,label in stage_choices %}<option value="{{ value }}"{% if filter_status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+        <div><label for="resolution-barangay">{% translate 'Barangay' %}</label><select class="form-control" name="barangay" id="resolution-barangay"><option value="">{% translate 'All barangays' %}</option>{% for name in barangay_choices %}<option{% if filter_barangay == name %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+        <button class="btn btn-primary" type="submit">{% translate 'Apply filters' %}</button><a class="btn" href="{% url 'mayor_dashboard' %}?status=all">{% translate 'Clear' %}</a>
+      </form>
+      <p class="resolution-muted">{% blocktranslate count count=page_obj.paginator.count %}{{ count }} request found.{% plural %}{{ count }} requests found.{% endblocktranslate %}</p>
+      {% if page_obj %}
+      <div class="table-responsive" tabindex="0" role="region" aria-label="{% translate 'Barangay resolution requests' %}">
+        <table class="data-table">
+          <thead><tr><th>{% translate 'Resolution / Report' %}</th><th>{% translate 'Barangay' %}</th><th>{% translate 'Priority' %}</th><th>{% translate 'Submitted' %}</th><th>{% translate 'Stage / Latest review' %}</th><th>{% translate 'Action' %}</th></tr></thead>
+          <tbody>{% for res in page_obj %}<tr>
+            <td><strong>{{ res.resolution_title|default:res.report.title }}</strong><p class="resolution-muted">{{ res.resolution_number|default:_("No resolution number") }}<br>{{ res.report.title }}</p></td>
+            <td>{{ res.report.barangay|default:_("Unassigned") }}</td>
+            <td><span class="badge badge-{{ res.report.priority_level }}">{{ res.report.get_priority_level_display }}</span><p class="resolution-muted">{{ res.report.priority_score }} {% translate 'points' %}</p></td>
+            <td>{{ res.submitted_at|date:"M j, Y"|default:"-" }}</td>
+            <td><span class="badge badge-{{ res.status }}">{{ res.get_status_display }}</span>{% if res.decided_at %}<p class="resolution-muted">{{ res.reviewed_by.username|default:_("Mayor's Office") }}<br>{{ res.decided_at|date:"M j, Y g:i A" }}</p>{% endif %}</td>
+            <td><a href="{% url 'mayor_resolution_detail' res.pk %}" class="btn btn-sm{% if res.status == 'pending_mayor' %} btn-primary{% endif %}">{% if res.status == 'pending_mayor' %}{% translate 'Review' %}{% else %}{% translate 'View record' %}{% endif %}</a></td>
+          </tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% else %}<div class="empty-state"><i class="ti ti-file-check"></i><p>{% translate 'No resolutions match these filters.' %}</p></div>{% endif %}
+      {% include 'reports/partials/admin_pagination.html' %}
+    </section>
+  </main>
+</div>
+</div>
+{% endblock %}

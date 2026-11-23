@@ -1,0 +1,910 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ report.title }} — One Dumangas{% endblock %}
+
+{% block topbar %}
+{% include 'reports/partials/topbar_admin.html' %}
+{% endblock %}
+
+{% block body %}
+
+<div class="app-wrap">
+
+  <!-- =========================
+       ADMIN SIDEBAR
+  ========================== -->
+  {% include 'reports/partials/sidebar_admin.html' with section='reports' %}
+
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+  <main class="main">
+
+    <!-- Back button -->
+    <div style="margin-bottom:14px">
+      <a
+        href="{% url 'admin_all_reports' %}"
+        class="btn btn-sm"
+      >
+        <i class="ti ti-arrow-left"></i>
+        {% translate 'Back to All Reports' %}
+      </a>
+    </div>
+
+
+    <div class="row-65">
+
+      <!-- =====================================================
+           LEFT COLUMN
+      ====================================================== -->
+      <div>
+
+        <!-- =========================
+             REPORT DETAILS
+        ========================== -->
+        <div class="card">
+
+          <div class="card-header">
+
+            <div class="card-title">
+              <i class="ti ti-file-description"></i>
+              {% translate 'Report Details' %}
+            </div>
+
+            <span
+              class="badge badge-{{ report.priority_level }}"
+              style="font-size:11px"
+            >
+              {{ report.get_priority_level_display }}
+              —
+              {{ report.priority_score }}{% translate 'pts' %}
+            </span>
+
+          </div>
+
+
+          <!-- Report title -->
+          <h5
+            style="
+              font-size:15px;
+              font-weight:600;
+              margin-bottom:12px;
+            "
+          >
+            {{ report.title }}
+          </h5>
+
+
+          <!-- Report information -->
+          <table class="info-table">
+
+            <!-- Reporter -->
+            <tr>
+              <td>{% translate 'Reporter' %}</td>
+
+              <td>
+                <strong>
+                  {{ report.reporter_name }}
+                </strong>
+
+                {% if report.reporter_email %}
+
+                  <div
+                    style="
+                      font-size:11px;
+                      color:var(--gray-400);
+                    "
+                  >
+                    {{ report.reporter_email }}
+                  </div>
+
+                {% else %}
+
+                  <div
+                    style="
+                      font-size:11px;
+                      color:var(--gray-400);
+                    "
+                  >
+                    {% translate 'Guest submission' %}
+                  </div>
+
+                {% endif %}
+              </td>
+            </tr>
+
+
+            <!-- Category -->
+            <tr>
+              <td>{% translate 'Category' %}</td>
+              <td>
+                {{ report.get_category_display }}
+              </td>
+            </tr>
+
+
+            <!-- Current status -->
+            <tr>
+              <td>{% translate 'Current status' %}</td>
+
+              <td>
+                <span class="badge badge-{{ report.status }}">
+                  {{ report.get_status_display }}
+                </span>
+              </td>
+            </tr>
+
+
+            <!-- Location impact -->
+            <tr>
+              <td>{% translate 'Location Impact' %}</td>
+
+              <td>
+                {{ report.get_location_impact_display|default:_("Not assessed yet") }}
+              </td>
+            </tr>
+
+
+            <!-- Barangay -->
+            <tr>
+              <td>{% translate 'Barangay' %}</td>
+
+              <td>
+                {{ report.barangay|default:"—" }}
+              </td>
+            </tr>
+
+
+            <!-- Location -->
+            <tr>
+              <td>{% translate 'Location' %}</td>
+
+              <td>
+                {{ report.location_name|default:"—" }}
+              </td>
+            </tr>
+
+
+            <!-- Coordinates -->
+            {% if report.latitude and report.longitude %}
+
+            <tr>
+              <td>{% translate 'Coordinates' %}</td>
+
+              <td
+                style="
+                  font-family:var(--mono);
+                  font-size:11px;
+                  color:var(--blue);
+                "
+              >
+                {{ report.latitude }},
+                {{ report.longitude }}
+              </td>
+            </tr>
+
+            {% endif %}
+
+
+            <!-- Date filed -->
+            <tr>
+              <td>{% translate 'Date filed' %}</td>
+
+              <td>
+                {{ report.created_at|date:"F j, Y g:i A" }}
+              </td>
+            </tr>
+
+
+            <!-- Validated by -->
+            {% if report.validator_display_name %}
+
+            <tr>
+              <td>{% if report.status == 'rejected' %}{% translate 'Rejected by' %}{% else %}{% translate 'Validated by' %}{% endif %}</td>
+
+              <td>
+                {{ report.validator_display_name }}
+                {% if report.validated_by_name and report.validated_by %}
+                  <span class="form-hint">({{ report.validated_by.username }})</span>
+                {% endif %}
+              </td>
+            </tr>
+
+            {% endif %}
+
+          </table>
+
+
+          <!-- Divider -->
+          <hr
+            style="
+              border:none;
+              border-top:1px solid var(--gray-200);
+              margin:12px 0;
+            "
+          >
+
+
+          <!-- Description -->
+          <div
+            style="
+              font-size:12px;
+              font-weight:600;
+              margin-bottom:6px;
+            "
+          >
+            {% translate 'Description' %}
+          </div>
+
+          <p
+            style="
+              font-size:12.5px;
+              color:var(--gray-600);
+              line-height:1.6;
+              background:var(--gray-50);
+              padding:10px 12px;
+              border-radius:var(--radius-md);
+            "
+          >
+            {{ report.description }}
+          </p>
+
+
+          <!-- =========================
+               REPORT PHOTO
+          ========================== -->
+          {% if report.photo %}
+
+          <div class="report-photo-block">
+
+            <div
+              style="
+                font-size:12px;
+                font-weight:600;
+                margin-bottom:8px;
+              "
+            >
+              {% translate 'Photo evidence' %}
+            </div>
+
+            <a
+              href="{{ report.photo.url }}"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="{{ report.photo.url }}"
+                alt="{% blocktranslate with title=report.title %}Photo evidence for {{ title }}{% endblocktranslate %}"
+                class="report-photo"
+              >
+            </a>
+
+          </div>
+
+          {% endif %}
+
+
+          <!-- =========================
+               BARANGAY VALIDATION PHOTO
+          ========================== -->
+          {% if report.brgy_validation_photo %}
+
+          <div class="report-photo-block">
+
+            <div
+              style="
+                font-size:12px;
+                font-weight:600;
+                margin-bottom:8px;
+              "
+            >
+              {% translate 'Barangay validation image' %}
+            </div>
+
+            <a
+              href="{{ report.brgy_validation_photo.url }}"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="{{ report.brgy_validation_photo.url }}"
+                alt="{% blocktranslate with title=report.title %}Barangay validation image for {{ title }}{% endblocktranslate %}"
+                class="report-photo"
+              >
+            </a>
+
+          </div>
+
+          {% endif %}
+
+
+          <!-- Barangay remark -->
+          {% if report.brgy_note %}
+
+          <div
+            class="alert alert-success"
+            style="margin-top:10px"
+          >
+            <i class="ti ti-circle-check"></i>
+
+            <span>
+              <strong>{% translate 'Barangay remark:' %}</strong>
+              {{ report.brgy_note }}
+            </span>
+          </div>
+
+          {% endif %}
+
+
+          <!-- Admin note -->
+          {% if report.admin_note %}
+
+          <div
+            class="alert alert-info"
+            style="margin-top:8px"
+          >
+            <i class="ti ti-message-circle"></i>
+
+            <span>
+              <strong>{% translate 'Admin note:' %}</strong>
+              {{ report.admin_note }}
+            </span>
+          </div>
+
+          {% endif %}
+
+        </div>
+
+
+        <!-- =====================================================
+             PINNED LOCATION MAP
+        ====================================================== -->
+        {% if report.latitude and report.longitude %}
+
+        <div class="card">
+
+          <div
+            class="card-title"
+            style="margin-bottom:10px"
+          >
+            <i class="ti ti-map-pin"></i>
+            {% translate 'Pinned Location' %}
+          </div>
+
+
+          <!--
+            IMPORTANT:
+            The coordinates are stored as data attributes instead
+            of being inserted directly into JavaScript.
+
+            This prevents editor warnings around Django template syntax
+            inside JavaScript.
+          -->
+          <div
+            id="submit-map"
+            data-lat="{{ report.latitude }}"
+            data-lng="{{ report.longitude }}"
+            data-title="{{ report.title|escape }}"
+            style="
+              height:240px;
+              width:100%;
+              border-radius:var(--radius-md);
+              overflow:hidden;
+            "
+          ></div>
+
+        </div>
+
+        {% endif %}
+
+      </div>
+
+
+      <!-- =====================================================
+           RIGHT COLUMN
+      ====================================================== -->
+      <div>
+
+
+        <!-- ===================================================
+             UPDATE REPORT STATUS
+        ==================================================== -->
+        <div
+          class="card"
+        >
+
+          <div
+            class="card-title"
+            style="
+              color:var(--navy);
+              margin-bottom:12px;
+            "
+          >
+            <i class="ti ti-edit"></i>
+            {% translate 'Update Report Status' %}
+          </div>
+
+
+          {% if form.can_update %}
+          <form
+            method="post"
+            action="{% url 'admin_update_status' report.pk %}"
+          >
+
+            {% csrf_token %}
+            {{ form.report_version }}
+
+
+            <!-- New status -->
+            <div class="form-group">
+
+              <label class="form-label">
+                {% translate 'New status' %}
+              </label>
+
+              {{ form.status }}
+
+            </div>
+
+
+            <!-- Admin note -->
+            <div class="form-group">
+
+              <label class="form-label">
+                {% translate 'Admin note (optional)' %}
+              </label>
+
+              {{ form.admin_note }}
+
+            </div>
+
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="btn btn-navy"
+              style="
+                width:100%;
+                justify-content:center;
+              "
+            >
+              <i class="ti ti-device-floppy"></i>
+              {% translate 'Save status update' %}
+            </button>
+
+          </form>
+          {% else %}
+          <p class="form-hint">
+            {% if report.status == 'pending' %}
+              {% translate 'This report is waiting for barangay validation before the LGU can update its status.' %}
+            {% else %}
+              {% translate 'This report is closed. Its status and recorded notes are preserved.' %}
+            {% endif %}
+          </p>
+          {% endif %}
+
+        </div>
+
+
+        <!-- ===================================================
+             FORMAL ACTION RESOLUTION
+        ==================================================== -->
+        <div
+          class="card"
+        >
+
+          <div
+            class="card-title"
+            style="
+              color:var(--gray-800);
+              margin-bottom:12px;
+            "
+          >
+            <i class="ti ti-file-certificate"></i>
+            {% translate 'Formal Action Resolution' %}
+          </div>
+
+
+          {% if resolution %}
+
+          <!-- Resolution information -->
+          <table class="info-table">
+
+            <!-- Resolution status -->
+            <tr>
+              <td>{% translate 'Status' %}</td>
+
+              <td>
+                <span class="badge badge-{{ resolution.status }}">
+                  {{ resolution.get_status_display }}
+                </span>
+              </td>
+            </tr>
+
+
+            <!-- Submitted -->
+            <tr>
+              <td>{% translate 'Submitted' %}</td>
+
+              <td>
+                {{ resolution.submitted_at|date:"F j, Y g:i A"|default:_("Not submitted yet") }}
+              </td>
+            </tr>
+
+
+            <!-- Mayor decision -->
+            <tr>
+              <td>{% translate 'Mayor decision' %}</td>
+
+              <td>
+                {{ resolution.get_mayor_decision_display|default:"-" }}
+              </td>
+            </tr>
+
+
+            <!-- Reviewed by -->
+            <tr>
+              <td>{% translate 'Reviewed by' %}</td>
+
+              <td>
+                {{ resolution.reviewed_by.username|default:"-" }}
+              </td>
+            </tr>
+
+          </table>
+
+
+          <!-- MPDO remarks -->
+          {% if resolution.mpdo_remarks %}
+
+          <div
+            class="alert alert-info"
+            style="margin-top:10px"
+          >
+            <i class="ti ti-message-circle"></i>
+
+            <span>
+              <strong>{% translate 'MPDO remarks / reason:' %}</strong>
+              {{ resolution.mpdo_remarks }}
+            </span>
+          </div>
+
+          {% endif %}
+
+
+          <!-- Resolution document -->
+          {% if resolution.resolution_document %}
+
+          <a
+            href="{{ resolution.resolution_document.url }}"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-sm"
+            style="margin-top:10px"
+          >
+            <i class="ti ti-paperclip"></i>
+            {% translate 'Resolution document' %}
+          </a>
+
+          {% endif %}
+
+
+          <!-- Mayor remarks -->
+          {% if resolution.mayor_remarks %}
+
+          <div
+            class="alert alert-info"
+            style="margin-top:10px"
+          >
+            <i class="ti ti-message-circle"></i>
+
+            <span>
+              <strong>{% translate 'Mayor remarks:' %}</strong>
+              {{ resolution.mayor_remarks }}
+            </span>
+          </div>
+
+          {% endif %}
+
+
+          <!-- Post development project -->
+          {% if resolution.status == 'forwarded_mpdo' %}
+
+          <a
+            href="{% url 'admin_ann_create' %}?resolution={{ resolution.pk }}"
+            class="btn btn-success"
+            style="
+              width:100%;
+              justify-content:center;
+              margin-top:10px;
+            "
+          >
+            <i class="ti ti-speakerphone"></i>
+            {% translate 'Post Development Project' %}
+          </a>
+
+          {% endif %}
+
+
+          <!-- No resolution -->
+          {% else %}
+
+
+            {% if report.status == 'forwarded' or report.status == 'ongoing' %}
+
+            <form
+              method="post"
+              action="{% url 'admin_request_resolution' report.pk %}"
+            >
+
+              {% csrf_token %}
+
+
+              <div class="form-group">
+
+                <label class="form-label">
+                  {% translate 'MPDO remarks / reason for request' %}
+                  <span class="req">*</span>
+                </label>
+
+                {{ resolution_request_form.mpdo_remarks }}
+
+                <div class="form-hint">
+                  {% translate 'This reason will be visible to the barangay and the Office of the Mayor as supporting context.' %}
+                </div>
+
+              </div>
+
+
+              <button
+                type="submit"
+                class="btn btn-navy"
+                style="
+                  width:100%;
+                  justify-content:center;
+                "
+              >
+                <i class="ti ti-send"></i>
+                {% translate 'Request Barangay Resolution' %}
+              </button>
+
+            </form>
+
+
+            {% else %}
+
+            <div
+              class="empty-state"
+              style="padding:20px 10px"
+            >
+              <i class="ti ti-file-certificate"></i>
+
+              <p>
+                {% translate 'Resolution requests are available after barangay validation.' %}
+              </p>
+            </div>
+
+            {% endif %}
+
+          {% endif %}
+
+        </div>
+
+
+        <!-- ===================================================
+             ACTIVITY LOG
+        ==================================================== -->
+        {% if actions %}
+
+        <div class="card">
+
+          <div
+            class="card-title"
+            style="margin-bottom:12px"
+          >
+            <i class="ti ti-history"></i>
+            {% translate 'Activity Log' %}
+          </div>
+
+
+          <div class="timeline">
+
+            {% for a in actions %}
+
+            <div class="tl-item">
+
+              <!-- Action -->
+              <div class="tl-action">
+                {{ a.get_action_type_display }}
+              </div>
+
+
+              <!-- New status -->
+              {% if a.new_status %}
+
+              <div class="tl-note">
+                {% translate 'Status →' %} {{ a.new_status|capfirst }}
+              </div>
+
+              {% endif %}
+
+
+              <!-- Note -->
+              {% if a.note %}
+
+              <div class="tl-note">
+                "{{ a.note }}"
+              </div>
+
+              {% endif %}
+
+
+              <!-- Time + actor -->
+              <div class="tl-time">
+                {{ a.created_at|date:"M j, Y g:i A" }}
+                ·
+                {% if a.action_type == 'forwarded' and report.validated_by_name %}
+                  {{ report.validated_by_name }} ·
+                {% endif %}
+                {{ a.actor.username|default:_("Former user") }}
+              </div>
+
+            </div>
+
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+{% endblock %}
+
+
+<!-- ============================================================
+     MAP JAVASCRIPT
+============================================================= -->
+{% block extra_js %}
+
+{% if report.latitude and report.longitude %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /*
+   * Find the map element.
+   */
+  const mapElement = document.getElementById('submit-map');
+
+  if (!mapElement) {
+    console.error('Map element #submit-map was not found.');
+    return;
+  }
+
+
+  /*
+   * Read coordinates from data attributes.
+   *
+   * This is preferable to writing:
+   *
+   *   [{{ report.latitude }}, {{ report.longitude }}]
+   *
+   * directly inside JavaScript because VS Code's JavaScript
+   * parser does not understand Django template syntax.
+   */
+  const latitude = parseFloat(mapElement.dataset.lat);
+  const longitude = parseFloat(mapElement.dataset.lng);
+  const title = mapElement.dataset.title || 'Report location';
+
+
+  /*
+   * Validate coordinates.
+   */
+  if (
+    Number.isNaN(latitude) ||
+    Number.isNaN(longitude)
+  ) {
+    console.error(
+      'Invalid report coordinates:',
+      latitude,
+      longitude
+    );
+
+    return;
+  }
+
+
+  /*
+   * Make sure Leaflet is loaded.
+   */
+  if (typeof L === 'undefined') {
+    console.error(
+      'Leaflet is not loaded. Make sure Leaflet JS is included in base.html.'
+    );
+
+    return;
+  }
+
+
+  /*
+   * Create the Leaflet map.
+   */
+  const map = L.map('submit-map', {
+    maxZoom: window.ONE_DUMANGAS_MAP_MAX_ZOOM || 16,
+    scrollWheelZoom: true
+  }).setView(
+    [latitude, longitude],
+    15
+  );
+
+
+  /*
+   * Map tile layer.
+   */
+  createBaseTileLayer().addTo(map);
+
+
+  /*
+   * Add report marker.
+   */
+  const marker = L.marker([
+    latitude,
+    longitude
+  ]).addTo(map);
+
+
+  /*
+   * Safely display the report title in the popup.
+   */
+  marker
+    .bindPopup(
+      '<strong>' +
+      escapeHtml(title) +
+      '</strong>'
+    )
+    .openPopup();
+
+
+  /*
+   * Leaflet sometimes needs a moment to recalculate
+   * its dimensions when it is inside a card/container.
+   */
+  setTimeout(function () {
+    map.invalidateSize();
+  }, 100);
+
+});
+
+
+/*
+ * ============================================================
+ * HTML ESCAPE HELPER
+ *
+ * Prevents a report title containing HTML characters from
+ * being interpreted as HTML inside the popup.
+ * ============================================================
+ */
+function escapeHtml(value) {
+
+  const div = document.createElement('div');
+
+  div.textContent = value;
+
+  return div.innerHTML;
+}
+</script>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'My Reports — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_citizen.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_citizen.html' with section='reports' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'My Reports' %}</div>
+        <div class="page-subtitle">{% translate 'Track the status of all your submitted reports.' %}</div>
+      </div>
+      <a href="{% url 'citizen_submit' %}" class="btn btn-primary"><i class="ti ti-plus"></i>{% translate 'New report' %}</a>
+    </div>
+
+    <div class="card card-p0">
+      {% if reports %}
+      <div class="table-responsive" role="region" aria-label="{% translate 'My reports' %}" tabindex="0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:4%">#</th>
+            <th style="width:23%">{% translate 'Title' %}</th>
+            <th style="width:14%">{% translate 'Category' %}</th>
+            <th style="width:12%">{% translate 'Score' %}</th>
+            <th style="width:12%">{% translate 'Priority' %}</th>
+            <th style="width:12%">{% translate 'Status' %}</th>
+            <th style="width:11%">{% translate 'Date' %}</th>
+            <th style="width:16%">{% translate 'Actions' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td>
+              <span class="rank-num {% if forloop.counter == 1 %}r1{% elif forloop.counter == 2 %}r2{% elif forloop.counter == 3 %}r3{% endif %}">
+                {{ forloop.counter }}
+              </span>
+            </td>
+            <td><strong>{{ r.title|truncatewords:6 }}</strong></td>
+            <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+            <td>
+              <div class="score-wrap">
+                <strong style="font-family:var(--mono)">{{ r.priority_score }}</strong>
+                <div class="score-bar-bg">
+                  <div class="score-bar-fill"
+                       style="width:{{ r.priority_score_percent }}%;
+                              background:{{ r.priority_color }}">
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }}</span></td>
+            <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+            <td style="color:var(--gray-400);font-size:11px">{{ r.created_at|date:"M j, Y" }}</td>
+            <td class="citizen-report-actions">
+              <div class="report-action-group">
+                <a href="{% url 'citizen_report_detail' r.pk %}" class="btn btn-sm" title="{% translate 'View report' %}">
+                  <i class="ti ti-eye"></i>
+                </a>
+                {% if r.status == 'pending' %}
+                <a href="{% url 'citizen_report_edit' r.pk %}" class="btn btn-sm" title="{% translate 'Edit pending report' %}">
+                  <i class="ti ti-edit"></i>
+                </a>
+                {% endif %}
+                {% if r.status == 'pending' or r.status == 'rejected' %}
+                <form
+                  method="post"
+                  action="{% url 'citizen_report_delete' r.pk %}"
+                  class="inline-form"
+                  data-confirm-message="{% translate 'Delete this report? This will remove it from office dashboards and queues.' %}" onsubmit="return confirm(this.dataset.confirmMessage);"
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-delete-soft" title="{% translate 'Delete report' %}">
+                    <i class="ti ti-trash"></i>
+                  </button>
+                </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-clipboard"></i>
+        <p>{% translate 'You have no reports yet.' %}</p>
+        <a href="{% url 'citizen_submit' %}" class="btn btn-primary" style="margin-top:10px">
+          <i class="ti ti-plus"></i>{% translate 'Submit your first report' %}
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load i18n %}
+<aside class="sidebar">
+  {% if show_brand %}
+  <div class="dashboard-brand">
+    {% include 'reports/partials/system_logo.html' %}
+    <span><strong>One Dumangas</strong><small>{% translate 'Citizen Portal' %}</small></span>
+  </div>
+  {% endif %}
+  <div class="nav-section">{% translate 'Citizen' %}</div>
+  <a href="{% url 'citizen_dashboard' %}" class="nav-link-item{% if section == 'dashboard' %} active{% endif %}"><i class="ti ti-home"></i>{% translate 'Home' %}</a>
+  <a href="{% url 'citizen_announcements' %}" class="nav-link-item{% if section == 'announcements' %} active{% endif %}"><i class="ti ti-speakerphone"></i>{% translate 'Announcements' %}</a>
+  <a href="{% url 'citizen_submit' %}" class="nav-link-item{% if section == 'submit' and not is_edit %} active{% endif %}"><i class="ti ti-circle-plus" aria-hidden="true"></i>{% translate 'Report issue' %}</a>
+  <a href="{% url 'citizen_my_reports' %}" class="nav-link-item{% if section == 'reports' or is_edit %} active{% endif %}"><i class="ti ti-list-details"></i>{% translate 'My reports' %}</a>
+  <div class="nav-section">{% translate 'Account' %}</div>
+  <a href="{% url 'account_profile' %}" class="nav-link-item{% if section == 'account' %} active{% endif %}"><i class="ti ti-user-cog"></i>{% translate 'My account' %}</a>
+  <a href="{% url 'logout' %}" class="nav-link-item nav-link-danger"><i class="ti ti-logout"></i>{% translate 'Logout' %}</a>
+</aside>

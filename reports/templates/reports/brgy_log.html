@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Activity Log — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_brgy.html' with section='activity' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Activity Log' %}</div>
+        <div class="page-subtitle">{% translate 'All actions taken by barangay officers.' %}</div>
+      </div>
+    </div>
+
+    <div class="card card-p0">
+      {% if actions %}
+      <div class="table-responsive" role="region" aria-label="{% translate 'Barangay activity' %}" tabindex="0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:30%">{% translate 'Report' %}</th>
+            <th style="width:18%">{% translate 'Action taken' %}</th>
+            <th style="width:34%">{% translate 'Note' %}</th>
+            <th style="width:18%">{% translate 'Date & time' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in actions %}
+          <tr>
+            <td><strong>{{ a.report.title|truncatewords:5 }}</strong></td>
+            <td>
+              <span class="badge {% if a.action_type == 'forwarded' %}badge-forwarded{% elif a.action_type == 'rejected' %}badge-rejected{% else %}badge-cat{% endif %}">
+                {{ a.get_action_type_display }}
+              </span>
+            </td>
+            <td style="color:var(--gray-600);font-size:11.5px">{{ a.note|default:"—" }}</td>
+            <td style="color:var(--gray-400);font-size:11px">{{ a.created_at|date:"M j, Y g:i A" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-history"></i>
+        <p>{% translate 'No activity recorded yet.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

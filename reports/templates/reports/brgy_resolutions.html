@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Barangay Resolutions - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_brgy.html' with section='resolutions' %}
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Barangay Resolutions' %}</div>
+        <div class="page-subtitle">{% translate 'Submit requested official resolutions and monitor Office of the Mayor decisions.' %}</div>
+      </div>
+    </div>
+
+    <div class="card card-p0">
+      {% if resolutions %}
+      <div class="table-responsive" role="region" aria-label="{% translate 'Barangay resolutions' %}" tabindex="0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:24%">{% translate 'Related Report' %}</th>
+            <th style="width:14%">{% translate 'Category' %}</th>
+            <th style="width:13%">{% translate 'Priority' %}</th>
+            <th style="width:17%">{% translate 'Resolution Status' %}</th>
+            <th style="width:16%">{% translate 'Submitted' %}</th>
+            <th style="width:16%">{% translate 'Action' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for res in resolutions %}
+          <tr>
+            <td>
+              <strong>{{ res.report.title|truncatewords:6 }}</strong>
+              <div style="font-size:10.5px;color:var(--gray-400)">{{ res.report.barangay|default:_("Barangay not specified") }}</div>
+            </td>
+            <td><span class="badge badge-cat">{{ res.report.short_category }}</span></td>
+            <td>
+              <span class="badge badge-{{ res.report.priority_level }}">{{ res.report.get_priority_level_display }}</span>
+              <div style="font-size:10px;color:var(--gray-400);font-family:var(--mono)">{{ res.report.priority_score }}{% translate 'pts' %}</div>
+            </td>
+            <td><span class="badge badge-{{ res.status }}">{{ res.get_status_display }}</span></td>
+            <td style="color:var(--gray-400);font-size:11px">{{ res.submitted_at|date:"M j, Y g:i A"|default:_("Not submitted") }}</td>
+            <td>
+              <a href="{% url 'brgy_resolution_detail' res.pk %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>
+                {% if res.status == 'requested' or res.status == 'returned' %}{% translate 'Submit' %}{% else %}{% translate 'View' %}{% endif %}
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-file-certificate"></i>
+        <p>{% translate 'No barangay resolution requests yet.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

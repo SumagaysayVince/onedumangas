@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Validate Reports — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_brgy.html' with section='validate' pending_count=reports.count %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Reports Awaiting Validation' %}</div>
+        <div class="page-subtitle">{% translate 'Review, verify, then validate or reject before forwarding to the LGU.' %}</div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <i class="ti ti-info-circle"></i>
+      <span>
+        <strong>{% translate 'Your role:' %}</strong> {% translate 'Confirm each report is real, accurate, and within your jurisdiction before forwarding to the LGU.' %}
+      </span>
+    </div>
+
+    <div class="card card-p0">
+      {% if reports %}
+      <div class="table-responsive">
+      <table class="data-table brgy-validation-table">
+        <colgroup>
+          <col class="brgy-validation-col-report">
+          <col class="brgy-validation-col-reporter">
+          <col class="brgy-validation-col-category">
+          <col class="brgy-validation-col-priority">
+          <col class="brgy-validation-col-barangay">
+          <col class="brgy-validation-col-date">
+          <col class="brgy-validation-col-action">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>{% translate 'Report' %}</th>
+            <th>{% translate 'Reporter' %}</th>
+            <th>{% translate 'Category' %}</th>
+            <th>{% translate 'Priority' %}</th>
+            <th>{% translate 'Barangay' %}</th>
+            <th>{% translate 'Date' %}</th>
+            <th class="action-cell">{% translate 'Action' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td><strong>{{ r.title|truncatewords:5 }}</strong></td>
+            <td>{% translate 'Anonymous' %}</td>
+            <td class="category-cell"><span class="badge badge-cat">{{ r.short_category }}</span></td>
+            <td>
+              <span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }}</span>
+              <div style="font-size:10px;color:var(--gray-400);font-family:var(--mono)">{{ r.priority_score }}{% translate 'pts' %}</div>
+            </td>
+            <td style="color:var(--gray-600)">{{ r.barangay|default:"—" }}</td>
+            <td style="color:var(--gray-400);font-size:11px">{{ r.created_at|date:"M j, Y" }}</td>
+            <td class="action-cell">
+              <a href="{% url 'brgy_report_detail' r.pk %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>{% translate 'Review report' %}
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-circle-check"></i>
+        <p>{% translate 'All caught up! No reports pending validation.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

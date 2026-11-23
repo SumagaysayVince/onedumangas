@@ -1,0 +1,34 @@
+{% load i18n %}
+<section class="card resolution-history" aria-labelledby="resolution-history-title">
+  <div class="card-header"><h2 class="card-title" id="resolution-history-title">{% translate 'Review timeline' %}</h2></div>
+  <ol class="resolution-timeline">
+    {% for entry in resolution_history %}
+    <li>
+      <div class="resolution-event-heading"><strong>{{ entry.get_event_type_display }}</strong>{% if entry.revision %}<span class="badge badge-cat">{% translate 'Revision' %} {{ entry.revision }}</span>{% endif %}</div>
+      <p class="resolution-muted">{{ entry.actor_name }} &middot; <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"M j, Y g:i A" }}</time></p>
+      {% if entry.imported %}<p class="resolution-muted">{% translate 'Earlier decisions and revisions may be incomplete. This entry preserves the available saved record.' %}</p>{% endif %}
+      {% if entry.remarks %}<div class="resolution-text">{{ entry.remarks|linebreaksbr }}</div>{% endif %}
+      <details class="resolution-saved-details">
+        <summary>{% translate 'View saved details' %}</summary>
+        <table class="info-table">
+          <tr><td>{% translate 'Resolution' %}</td><td>{{ entry.snapshot.resolution_title|default:"-" }}</td></tr>
+          <tr><td>{% translate 'Number' %}</td><td>{{ entry.snapshot.resolution_number|default:"-" }}</td></tr>
+          {% if entry.snapshot.resolution_details %}<tr><td>{% translate 'Submitted details' %}</td><td>{{ entry.snapshot.resolution_details|linebreaksbr }}</td></tr>{% endif %}
+          {% if entry.snapshot.mpdo_remarks %}<tr><td>{% translate 'LGU request' %}</td><td>{{ entry.snapshot.mpdo_remarks|linebreaksbr }}</td></tr>{% endif %}
+          {% if entry.snapshot.mayor_decision %}<tr><td>{% translate 'Decision' %}</td><td>{{ entry.mayor_decision_label }}</td></tr>{% endif %}
+          {% if entry.snapshot.mayor_remarks %}<tr><td>{% translate 'Review remarks' %}</td><td>{{ entry.snapshot.mayor_remarks|linebreaksbr }}</td></tr>{% endif %}
+          {% if entry.snapshot.project_name %}
+          <tr><td>{% translate 'Project' %}</td><td>{{ entry.snapshot.project_name }}</td></tr>
+          <tr><td>{% translate 'Location' %}</td><td>{{ entry.snapshot.project_location|default:"-" }}</td></tr>
+          <tr><td>{% translate 'Description' %}</td><td>{{ entry.snapshot.project_description|linebreaksbr }}</td></tr>
+          <tr><td>{% translate 'Estimated budget' %}</td><td>{% if entry.snapshot.estimated_budget %}₱{{ entry.snapshot.estimated_budget }}{% else %}-{% endif %}</td></tr>
+          <tr><td>{% translate 'Target dates' %}</td><td>{{ entry.snapshot.target_start_date|default:"-" }} {% translate 'to' %} {{ entry.snapshot.target_completion_date|default:"-" }}</td></tr>
+          {% endif %}
+          {% if entry.snapshot.publication %}<tr><td>{% translate 'Project post' %}</td><td>{{ entry.snapshot.publication.title }}</td></tr>{% endif %}
+        </table>
+        {% if entry.document_url %}<a class="btn btn-sm" href="{{ entry.document_url }}" target="_blank" rel="noopener">{% translate 'Open saved resolution document' %}</a>{% endif %}
+      </details>
+    </li>
+    {% empty %}<li class="resolution-muted">{% translate 'No review activity recorded yet.' %}</li>{% endfor %}
+  </ol>
+</section>

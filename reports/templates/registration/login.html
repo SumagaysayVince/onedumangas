@@ -1,0 +1,26 @@
+{% extends 'registration/access_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Sign In - One Dumangas' %}{% endblock %}
+{% block access_content %}
+<div class="access-heading">
+  <span class="access-eyebrow">{% translate 'Welcome back' %}</span>
+  <h1 id="access-title">{% translate 'Sign in' %}</h1>
+  <p>{% translate 'Access your reports and community updates.' %}</p>
+</div>
+<form class="access-form" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="access-error-summary" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="access-field">
+    <label for="{{ form.username.id_for_label }}">{% translate 'Username' %}</label>
+    {{ form.username }}
+    {% for error in form.username.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+  </div>
+  <div class="access-field">
+    <div class="access-label-row"><label for="{{ form.password.id_for_label }}">{% translate 'Password' %}</label><a href="{% url 'password_reset' %}">{% translate 'Forgot password?' %}</a></div>
+    {{ form.password }}
+    {% for error in form.password.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+  </div>
+  <button type="submit" class="btn access-submit">{% translate 'Sign in' %}</button>
+</form>
+<p class="access-switch">{% translate 'New to One Dumangas?' %} <a href="{% url 'register' %}">{% translate 'Create a citizen account' %}</a></p>
+{% endblock %}

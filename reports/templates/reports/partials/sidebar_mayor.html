@@ -1,0 +1,13 @@
+{% load i18n %}
+<aside class="sidebar sidebar-mayor">
+  <div class="dashboard-brand">
+    {% include 'reports/partials/system_logo.html' %}
+    <span><strong>One Dumangas</strong><small>{% translate 'Mayor\'s Office' %}</small></span>
+  </div>
+  <div class="nav-section">{% translate 'Office of the Mayor' %}</div>
+  <a href="{% url 'mayor_dashboard' %}" class="nav-link-item{% if mayor_section == 'dashboard' %} active{% endif %}"><i class="ti ti-layout-dashboard"></i>{% translate 'Awaiting review' %}</a>
+  <a href="{% url 'mayor_dashboard' %}?status=all" class="nav-link-item{% if mayor_section == 'history' %} active{% endif %}"><i class="ti ti-history"></i>{% translate 'Resolution history' %}</a>
+  <div class="nav-section">{% translate 'Account' %}</div>
+  <a href="{% url 'account_profile' %}" class="nav-link-item{% if section == 'account' %} active{% endif %}"><i class="ti ti-user-cog"></i>{% translate 'My account' %}</a>
+  <a href="{% url 'logout' %}" class="nav-link-item nav-link-danger"><i class="ti ti-logout"></i>{% translate 'Logout' %}</a>
+</aside>

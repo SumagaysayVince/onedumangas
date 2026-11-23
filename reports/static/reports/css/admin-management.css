@@ -1,0 +1,33 @@
+.admin-management .admin-user-filters {
+  display:grid;
+  grid-template-columns:minmax(180px, 2fr) minmax(140px, 1fr) minmax(130px, 1fr) auto;
+  align-items:end;
+  gap:14px;
+}
+.admin-management .admin-user-filters .form-group { margin:0; }
+.admin-filter-actions, .admin-row-actions, .admin-pagination, .admin-activity-tabs {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.admin-account-form { max-width:760px; }
+.admin-checkbox { display:flex; align-items:center; gap:8px; font-weight:600; }
+.admin-management .form-hint ul { margin-left:18px; }
+.admin-management .data-table td { white-space:normal; overflow-wrap:anywhere; }
+.admin-management .data-table small { display:block; color:var(--gray-600); margin-top:4px; }
+.admin-user-table th:first-child { width:27%; }
+.admin-user-table th:nth-child(2) { width:18%; }
+.admin-user-table th:nth-child(3) { width:17%; }
+.admin-user-table th:nth-child(4) { width:12%; }
+.admin-user-table th:last-child { width:26%; }
+.admin-activity-table th:last-child { width:40%; }
+.admin-pagination { justify-content:flex-end; margin-top:16px; }
+.admin-activity-tabs { margin-bottom:16px; }
+@media (max-width:1000px) {
+  .admin-management .admin-user-filters { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width:560px) {
+  .admin-management .admin-user-filters { grid-template-columns:1fr; }
+  .admin-management .page-header { align-items:flex-start; gap:14px; flex-direction:column; }
+}

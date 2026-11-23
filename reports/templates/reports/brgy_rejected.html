@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Rejected Reports — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_brgy.html' with section='rejected' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Rejected Reports' %}</div>
+        <div class="page-subtitle">{% translate 'Reports that did not pass barangay validation.' %}</div>
+      </div>
+    </div>
+
+    <div class="card card-p0">
+      {% if reports %}
+      <div class="table-responsive" role="region" aria-label="{% translate 'Rejected reports' %}" tabindex="0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:28%">{% translate 'Report' %}</th>
+            <th style="width:18%">{% translate 'Reporter' %}</th>
+            <th style="width:14%">{% translate 'Category' %}</th>
+            <th style="width:28%">{% translate 'Rejection reason' %}</th>
+            <th style="width:12%">{% translate 'Date' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td><strong>{{ r.title|truncatewords:5 }}</strong></td>
+            <td>{% translate 'Anonymous' %}</td>
+            <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+            <td style="color:var(--gray-600);font-size:11.5px">{{ r.rejection_reason|default:"—" }}</td>
+            <td style="color:var(--gray-400);font-size:11px">{{ r.updated_at|date:"M j, Y" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-ban"></i>
+        <p>{% translate 'No rejected reports.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

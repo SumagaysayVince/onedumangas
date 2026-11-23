@@ -1,0 +1,5 @@
+{% load static i18n %}
+<span class="system-logo-wrap">
+  <img src="{% static 'images/logo.jpg' %}" alt="{% translate 'One Dumangas logo' %}" class="system-logo {{ logo_class|default:'' }}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+  <span class="system-logo-fallback {{ fallback_class|default:'' }}" aria-hidden="true">OD</span>
+</span>

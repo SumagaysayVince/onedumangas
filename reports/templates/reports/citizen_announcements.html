@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Municipal Information - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_citizen.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_citizen.html' with section='announcements' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Municipal Information' %}</div>
+        <div class="page-subtitle">{% translate 'Latest municipal programs, events, and project updates from the LGU of Dumangas.' %}</div>
+      </div>
+    </div>
+
+    {% if announcements %}
+    <div class="announcement-feed">
+      {% for ann in announcements %}
+      <article class="ann-card announcement-card">
+        {% if ann.image %}
+        <a href="{% url 'municipal_update_detail' ann.pk %}" class="announcement-media-link">
+          <img src="{{ ann.image.url }}" alt="{{ ann.title }}" class="announcement-card-image">
+        </a>
+        {% endif %}
+
+        <div class="announcement-card-content">
+          <div class="announcement-topline">
+            <span class="announcement-type">{{ ann.get_post_type_display }}</span>
+            <span class="announcement-date">
+              <i class="ti ti-calendar"></i>{{ ann.created_at|date:"F j, Y" }}
+            </span>
+          </div>
+
+          <h2 class="ann-title announcement-title">
+            <a href="{% url 'municipal_update_detail' ann.pk %}">{{ ann.title }}</a>
+          </h2>
+
+          {% if ann.concerned_barangay or ann.municipal_status %}
+          <div class="announcement-badges">
+            {% if ann.concerned_barangay %}
+            <span class="badge badge-low">{{ ann.coverage_display }}</span>
+            {% endif %}
+            {% if ann.municipal_status %}
+            <span class="badge badge-medium">{{ ann.project_status_display }}</span>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if ann.location or ann.schedule_date or ann.start_time or ann.project_budget or ann.target_completion_date %}
+          <div class="announcement-details">
+            {% if ann.location %}
+            <span class="announcement-detail-item"><i class="ti ti-map-pin"></i>{{ ann.location }}</span>
+            {% endif %}
+            {% if ann.schedule_date %}
+            <span class="announcement-detail-item"><i class="ti ti-calendar-event"></i>{{ ann.schedule_date|date:"F j, Y" }}</span>
+            {% endif %}
+            {% if ann.start_time %}
+            <span class="announcement-detail-item"><i class="ti ti-clock"></i>{{ ann.start_time|time:"g:i A" }}{% if ann.end_time %} - {{ ann.end_time|time:"g:i A" }}{% endif %}</span>
+            {% endif %}
+            {% if ann.project_budget %}
+            <span class="announcement-detail-item"><i class="ti ti-cash"></i>&#8369;{{ ann.project_budget }}</span>
+            {% endif %}
+            {% if ann.target_completion_date %}
+            <span class="announcement-detail-item"><i class="ti ti-flag-check"></i>{% translate 'Target' %} {{ ann.target_completion_date|date:"F j, Y" }}</span>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          <p class="ann-body announcement-body">{{ ann.content|truncatewords:45 }}</p>
+          <div class="announcement-actions">
+            <a href="{% url 'municipal_update_detail' ann.pk %}" class="btn btn-sm btn-outline">
+              <i class="ti ti-eye"></i>{% translate 'View full update' %}
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+      <div class="empty-state">
+        <i class="ti ti-speakerphone"></i>
+        <p>{% translate 'No announcements at this time. Check back later.' %}</p>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Map View — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_admin.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_admin.html' with section='map' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Report Map — Dumangas, Iloilo' %}</div>
+        <div class="page-subtitle">{% translate 'All geotagged reports plotted by priority level. Click a pin to see details.' %}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="margin-bottom:12px">
+        <label class="form-label" for="admin-map-priority">{% translate 'Priority' %}</label>
+        <select id="admin-map-priority" class="form-control" style="max-width:220px" aria-controls="admin-map" disabled>
+          <option value="">{% translate 'All priorities' %}</option>
+          {% for value, label in priority_choices %}
+          <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+        <div id="admin-map-filter-status" class="form-hint" role="status"
+             data-empty-message="{% translate 'No reports match your filters.' %}"></div>
+      </div>
+      <div id="admin-map"></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--gray-600)">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#c62828;display:inline-block"></span>{% translate 'Critical' %}</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#e65100;display:inline-block"></span>{% translate 'High' %}</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#1565c0;display:inline-block"></span>{% translate 'Medium' %}</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:50%;background:#2e7d32;display:inline-block"></span>{% translate 'Low' %}</span>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ pins|json_script:"admin-map-pins" }}
+<script>
+const pins = JSON.parse(document.getElementById('admin-map-pins').textContent);
+document.addEventListener('DOMContentLoaded', function () {
+  initAdminMap(pins);
+});
+</script>
+{% endblock %}

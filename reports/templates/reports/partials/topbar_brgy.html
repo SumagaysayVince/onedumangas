@@ -1,0 +1,27 @@
+{% load i18n %}
+<nav class="topbar topbar-brgy">
+  <a class="brand" href="{% url 'home' %}" aria-label="{% translate 'One Dumangas home' %}">
+    {% include 'reports/partials/system_logo.html' %}
+    <span class="brand-name">One Dumangas</span>
+    <span class="role-chip">{% translate 'Barangay' %}</span>
+  </a>
+  <div class="topbar-links">
+    <a href="{% url 'brgy_dashboard' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_dashboard' %}active{% endif %}"><i class="ti ti-layout-dashboard"></i>{% translate 'Dashboard' %}</a>
+    <a href="{% url 'brgy_announcements' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_announcements' %}active{% endif %}"><i class="ti ti-speakerphone"></i>{% translate 'Municipal Info' %}</a>
+    <a href="{% url 'brgy_validate_list' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_validate_list' or request.resolver_match.url_name == 'brgy_report_detail' and report.status == 'pending' %}active{% endif %}"><i class="ti ti-clipboard-check"></i>{% translate 'Validate' %}</a>
+    <a href="{% url 'brgy_forwarded' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_forwarded' or request.resolver_match.url_name == 'brgy_report_detail' and report.status != 'pending' and report.status != 'rejected' %}active{% endif %}"><i class="ti ti-send"></i>{% translate 'Forwarded' %}</a>
+    <a href="{% url 'brgy_rejected' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_rejected' or request.resolver_match.url_name == 'brgy_report_detail' and report.status == 'rejected' %}active{% endif %}"><i class="ti ti-ban"></i>{% translate 'Rejected' %}</a>
+    <a href="{% url 'brgy_resolutions' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_resolutions' or request.resolver_match.url_name == 'brgy_resolution_detail' %}active{% endif %}"><i class="ti ti-file-certificate"></i>{% translate 'Resolutions' %}</a>
+    <a href="{% url 'brgy_activity_log' %}" class="topbar-link {% if request.resolver_match.url_name == 'brgy_activity_log' %}active{% endif %}"><i class="ti ti-history"></i>{% translate 'Log' %}</a>
+  </div>
+  <div class="topbar-right">
+    {% include 'reports/partials/language_menu.html' %}
+    {% include 'reports/partials/report_notification_link.html' %}
+    <a href="{% url 'account_profile' %}" class="topbar-link staff-account-link" aria-label="{% translate 'My account' %}">{% include 'reports/partials/ui_icon.html' with name='account' %}<span>{% translate 'My account' %}</span></a>
+    <div class="user-pill">
+      <div class="user-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+      <span>{{ user.get_full_name|default:user.username }}{% if user.barangay %} &middot; {{ user.barangay }}{% endif %}</span>
+    </div>
+    <a href="{% url 'logout' %}" class="topbar-logout" aria-label="{% translate 'Sign out' %}">{% include 'reports/partials/ui_icon.html' with name='logout' %}<span class="topbar-action-label">{% translate 'Sign out' %}</span></a>
+  </div>
+</nav>

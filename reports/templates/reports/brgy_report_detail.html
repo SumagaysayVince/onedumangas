@@ -1,0 +1,1120 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate 'Review Report — One Dumangas' %}{% endblock %}
+
+{% block topbar %}
+{% include 'reports/partials/topbar_brgy.html' %}
+{% endblock %}
+
+{% block body %}
+
+<div class="app-wrap">
+
+  <!-- =========================
+       SIDEBAR
+       ========================= -->
+  {% include 'reports/partials/sidebar_brgy.html' with section='report' %}
+
+
+  <!-- =========================
+       MAIN CONTENT
+       ========================= -->
+  <main class="main">
+
+    <!-- Back button -->
+    <div style="margin-bottom:14px">
+
+      {% if report.status == 'pending' %}
+
+        <a
+          href="{% url 'brgy_validate_list' %}"
+          class="btn btn-sm"
+        >
+          <i class="ti ti-arrow-left"></i>
+          {% translate 'Back to Pending Reports' %}
+        </a>
+
+      {% elif report.status == 'rejected' %}
+
+        <a
+          href="{% url 'brgy_rejected' %}"
+          class="btn btn-sm"
+        >
+          <i class="ti ti-arrow-left"></i>
+          {% translate 'Back to Rejected' %}
+        </a>
+
+      {% else %}
+
+        <a
+          href="{% url 'brgy_forwarded' %}"
+          class="btn btn-sm"
+        >
+          <i class="ti ti-arrow-left"></i>
+          {% translate 'Back to Forwarded' %}
+        </a>
+
+      {% endif %}
+
+    </div>
+
+
+    <div class="row-65">
+
+      <!-- =====================================================
+           LEFT COLUMN
+           ===================================================== -->
+      <div>
+
+        <!-- =========================
+             REPORT DETAILS
+             ========================= -->
+        <div class="card">
+
+          <div class="card-header">
+
+            <div class="card-title">
+              <i class="ti ti-file-description"></i>
+              {% translate 'Report Details' %}
+            </div>
+
+            <span
+              class="badge badge-{{ report.priority_level }}"
+              style="font-size:11px"
+            >
+              {{ report.get_priority_level_display }}
+              —
+              {{ report.priority_score }} {% translate 'pts' %}
+            </span>
+
+          </div>
+
+
+          <!-- Report title -->
+          <h5
+            style="
+              font-size:15px;
+              font-weight:600;
+              margin-bottom:12px;
+            "
+          >
+            {{ report.title }}
+          </h5>
+
+
+          <!-- Information table -->
+          <table class="info-table">
+
+            <tr>
+              <td>{% translate 'Submitted by' %}</td>
+
+              <td>
+
+                <strong>
+                  {{ report.reporter_name }}
+                </strong>
+
+                {% if report.reporter_email %}
+
+                  <div
+                    style="
+                      font-size:11px;
+                      color:var(--gray-400);
+                    "
+                  >
+                    {{ report.reporter_email }}
+                  </div>
+
+                {% else %}
+
+                  <div
+                    style="
+                      font-size:11px;
+                      color:var(--gray-400);
+                    "
+                  >
+                    {% translate 'Guest submission' %}
+                  </div>
+
+                {% endif %}
+
+              </td>
+            </tr>
+
+
+            <tr>
+              <td>{% translate 'Category' %}</td>
+              <td>
+                {{ report.get_category_display }}
+              </td>
+            </tr>
+
+
+            <tr>
+              <td>{% translate 'Location Impact' %}</td>
+
+              <td>
+                {{ report.get_location_impact_display|default:_("Not assessed yet") }}
+              </td>
+            </tr>
+
+
+            <tr>
+              <td>{% translate 'Barangay' %}</td>
+
+              <td>
+                {{ report.barangay|default:_("Not specified") }}
+              </td>
+            </tr>
+
+
+            <tr>
+              <td>{% translate 'Location' %}</td>
+
+              <td>
+                {{ report.location_name|default:_("Not specified") }}
+              </td>
+            </tr>
+
+
+            {% if report.latitude and report.longitude %}
+
+            <tr>
+
+              <td>{% translate 'Coordinates' %}</td>
+
+              <td
+                style="
+                  font-family:var(--mono);
+                  font-size:11px;
+                  color:var(--blue);
+                "
+              >
+                {{ report.latitude }},
+                {{ report.longitude }}
+              </td>
+
+            </tr>
+
+            {% endif %}
+
+
+            <tr>
+              <td>{% translate 'Date filed' %}</td>
+
+              <td>
+                {{ report.created_at|date:"F j, Y g:i A" }}
+              </td>
+            </tr>
+
+          </table>
+
+
+          <!-- Description -->
+          <hr
+            style="
+              border:none;
+              border-top:1px solid var(--gray-200);
+              margin:12px 0;
+            "
+          >
+
+          <div
+            style="
+              font-size:12px;
+              font-weight:600;
+              margin-bottom:6px;
+            "
+          >
+            {% translate 'Description' %}
+          </div>
+
+          <p
+            style="
+              font-size:12.5px;
+              color:var(--gray-600);
+              line-height:1.6;
+              background:var(--gray-50);
+              padding:10px 12px;
+              border-radius:var(--radius-md);
+            "
+          >
+            {{ report.description }}
+          </p>
+
+
+          <!-- =========================
+               ORIGINAL PHOTO
+               ========================= -->
+          {% if report.photo %}
+
+          <div class="report-photo-block">
+
+            <div
+              style="
+                font-size:12px;
+                font-weight:600;
+                margin-bottom:8px;
+              "
+            >
+              {% translate 'Photo evidence' %}
+            </div>
+
+            <a
+              href="{{ report.photo.url }}"
+              target="_blank"
+              rel="noopener"
+            >
+
+              <img
+                src="{{ report.photo.url }}"
+                alt="{% blocktranslate with title=report.title %}Photo evidence for {{ title }}{% endblocktranslate %}"
+                class="report-photo"
+              >
+
+            </a>
+
+          </div>
+
+          {% endif %}
+
+
+          <!-- =========================
+               BARANGAY VALIDATION PHOTO
+               ========================= -->
+          {% if report.brgy_validation_photo %}
+
+          <div class="report-photo-block">
+
+            <div
+              style="
+                font-size:12px;
+                font-weight:600;
+                margin-bottom:8px;
+              "
+            >
+              {% translate 'Barangay validation image' %}
+            </div>
+
+            <a
+              href="{{ report.brgy_validation_photo.url }}"
+              target="_blank"
+              rel="noopener"
+            >
+
+              <img
+                src="{{ report.brgy_validation_photo.url }}"
+                alt="{% blocktranslate with title=report.title %}Barangay validation image for {{ title }}{% endblocktranslate %}"
+                class="report-photo"
+              >
+
+            </a>
+
+          </div>
+
+          {% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             PINNED LOCATION MAP
+             ================================================= -->
+        {% if report.latitude and report.longitude %}
+
+        <div class="card">
+
+          <div
+            class="card-title"
+            style="margin-bottom:10px"
+          >
+            <i class="ti ti-map-pin"></i>
+            {% translate 'Pinned Location' %}
+          </div>
+
+
+          <!--
+            IMPORTANT:
+            Coordinates are stored as data attributes.
+
+            This prevents Django template syntax from being
+            placed directly inside JavaScript.
+          -->
+          <div
+            id="submit-map"
+            data-latitude="{{ report.latitude }}"
+            data-longitude="{{ report.longitude }}"
+            style="
+              height:240px;
+              width:100%;
+              border-radius:8px;
+              overflow:hidden;
+            "
+          ></div>
+
+
+          <!--
+            Hidden title used by JavaScript for the marker popup.
+          -->
+          <div
+            id="report-map-title"
+            style="display:none;"
+          >
+            {{ report.title }}
+          </div>
+
+        </div>
+
+        {% endif %}
+
+      </div>
+
+
+      <!-- =====================================================
+           RIGHT COLUMN
+           ===================================================== -->
+      <div>
+
+
+        <!-- =========================
+             WORKFLOW PROGRESS
+             ========================= -->
+        <div class="card">
+
+          <div
+            class="card-title"
+            style="margin-bottom:10px"
+          >
+            <i class="ti ti-route"></i>
+            {% translate 'Report Progress' %}
+          </div>
+
+
+          <div class="workflow">
+
+            <div class="wf-step">
+
+              <div class="wf-dot done">
+                <i
+                  class="ti ti-check"
+                  style="font-size:12px"
+                ></i>
+              </div>
+
+              <div
+                class="wf-label done"
+                style="font-size:10px"
+              >
+                {% translate 'Submitted' %}
+              </div>
+
+            </div>
+
+
+            <div class="wf-line done"></div>
+
+
+            <div class="wf-step">
+
+              <div class="wf-dot active">
+
+                <i
+                  class="ti ti-eye"
+                  style="font-size:12px"
+                ></i>
+
+              </div>
+
+              <div
+                class="wf-label active"
+                style="font-size:10px"
+              >
+                {% translate 'Brgy. review' %}
+              </div>
+
+            </div>
+
+
+            <div class="wf-line"></div>
+
+
+            <div class="wf-step">
+
+              <div class="wf-dot">
+                3
+              </div>
+
+              <div
+                class="wf-label"
+                style="font-size:10px"
+              >
+                {% translate 'LGU acts' %}
+              </div>
+
+            </div>
+
+
+            <div class="wf-line"></div>
+
+
+            <div class="wf-step">
+
+              <div class="wf-dot">
+                4
+              </div>
+
+              <div
+                class="wf-label"
+                style="font-size:10px"
+              >
+                {% translate 'Resolved' %}
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PENDING REPORT
+             ================================================= -->
+        {% if report.status == 'pending' %}
+
+
+        <!-- =========================
+             VALIDATE FORM
+             ========================= -->
+        <div
+          class="card"
+          style="border-color:#a5d6a7"
+        >
+
+          <div
+            class="card-title"
+            style="
+              color:var(--green);
+              margin-bottom:10px;
+            "
+          >
+
+            <i class="ti ti-circle-check"></i>
+
+            {% translate 'Validate & Forward to LGU' %}
+
+          </div>
+
+
+          <p
+            style="
+              font-size:12px;
+              color:var(--gray-600);
+              margin-bottom:10px;
+            "
+          >
+            {% translate 'Confirm the report is real, accurate, and within your barangay. Enter your full name and a verification remark before submitting.' %}
+          </p>
+
+
+          <form
+            method="post"
+            action="{% url 'brgy_do_validate' report.pk %}"
+            enctype="multipart/form-data"
+          >
+
+            {% csrf_token %}
+            {{ validate_form.report_version }}
+
+            <div class="form-group">
+              <label class="form-label" for="{{ validate_form.validated_by_name.id_for_label }}">
+                {{ validate_form.validated_by_name.label }} <span class="req" aria-hidden="true">*</span>
+              </label>
+              {{ validate_form.validated_by_name }}
+              {{ validate_form.validated_by_name.errors }}
+              <div class="form-hint">{% translate 'LGU staff will see this name on the validated report.' %}</div>
+            </div>
+
+            <!-- Verification remark -->
+            <div class="form-group">
+
+              <label class="form-label">
+
+                {% translate 'Verification remark' %}
+
+                <span class="req">*</span>
+
+              </label>
+
+              {{ validate_form.brgy_note }}
+
+              {% if validate_form.brgy_note.errors %}
+
+              <div
+                style="
+                  color:var(--red);
+                  font-size:11px;
+                  margin-top:3px;
+                "
+              >
+                {{ validate_form.brgy_note.errors.0 }}
+              </div>
+
+              {% endif %}
+
+            </div>
+
+
+            <!-- Location impact -->
+            <div class="form-group">
+
+              <label class="form-label">
+
+                {% translate 'Location Impact' %}
+
+                <span class="req">*</span>
+
+              </label>
+
+              {{ validate_form.location_impact }}
+
+              {% if validate_form.location_impact.errors %}
+
+              <div
+                style="
+                  color:var(--red);
+                  font-size:11px;
+                  margin-top:3px;
+                "
+              >
+                {{ validate_form.location_impact.errors.0 }}
+              </div>
+
+              {% endif %}
+
+              <div class="form-hint">
+                {% translate 'Barangay assessment used in priority scoring.' %}
+              </div>
+
+            </div>
+
+
+            <!-- Validation image -->
+            <div class="form-group">
+
+              <label class="form-label">
+                {% translate 'Validation image' %}
+              </label>
+
+              {{ validate_form.brgy_validation_photo }}
+
+              {% if validate_form.brgy_validation_photo.errors %}
+
+              <div
+                style="
+                  color:var(--red);
+                  font-size:11px;
+                  margin-top:3px;
+                "
+              >
+                {{ validate_form.brgy_validation_photo.errors.0 }}
+              </div>
+
+              {% endif %}
+
+              <div class="form-hint">
+                {% translate 'Optional. Upload an on-site photo or supporting image from barangay verification.' %}
+              </div>
+
+
+              <!-- Image preview -->
+              <img
+                id="brgy-validation-photo-preview"
+                class="report-photo-preview"
+                alt="{% translate 'Selected barangay validation image preview' %}"
+                style="
+                  display:none;
+                  max-width:100%;
+                  margin-top:10px;
+                  border-radius:8px;
+                "
+              >
+
+            </div>
+
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="btn btn-success"
+              style="
+                width:100%;
+                justify-content:center;
+              "
+            >
+
+              <i class="ti ti-send"></i>
+
+              {% translate 'Validate & Forward to LGU' %}
+
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- =========================
+             REJECT FORM
+             ========================= -->
+        <div
+          class="card"
+          style="border-color:#f5c0c0"
+        >
+
+          <div
+            class="card-title"
+            style="
+              color:var(--red);
+              margin-bottom:10px;
+            "
+          >
+
+            <i class="ti ti-ban"></i>
+
+            {% translate 'Reject Report' %}
+
+          </div>
+
+
+          <p
+            style="
+              font-size:12px;
+              color:var(--gray-600);
+              margin-bottom:10px;
+            "
+          >
+            {% translate 'Reject if the report is inaccurate, a duplicate, out of jurisdiction, or otherwise invalid.' %}
+          </p>
+
+
+          <form
+            method="post"
+            action="{% url 'brgy_do_reject' report.pk %}"
+          >
+
+            {% csrf_token %}
+            {{ reject_form.report_version }}
+
+
+            <div class="form-group">
+
+              <label class="form-label">
+
+                {% translate 'Rejection reason' %}
+
+                <span class="req">*</span>
+
+              </label>
+
+              {{ reject_form.rejection_reason }}
+              {% if reject_form.rejection_reason.errors %}
+              <div class="form-hint" style="color:var(--red)" role="alert">{{ reject_form.rejection_reason.errors.0 }}</div>
+              {% endif %}
+
+            </div>
+
+
+            <button
+              type="submit"
+              class="btn btn-danger"
+              style="
+                width:100%;
+                justify-content:center;
+              "
+            >
+
+              <i class="ti ti-ban"></i>
+
+              {% translate 'Reject Report' %}
+
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- =================================================
+             NON-PENDING REPORT
+             ================================================= -->
+        {% else %}
+
+        <div
+          class="card"
+        >
+
+          <div
+            class="card-title"
+            style="
+              color:var(--green);
+              margin-bottom:10px;
+            "
+          >
+
+            <i class="ti ti-file-check"></i>
+
+            {% translate 'Barangay Validation Summary' %}
+
+          </div>
+
+
+          <table class="info-table">
+
+            <tr>
+
+              <td>{% translate 'Status' %}</td>
+
+              <td>
+
+                <span
+                  class="badge badge-{{ report.status }}"
+                >
+                  {{ report.get_status_display }}
+                </span>
+
+              </td>
+
+            </tr>
+
+
+            <tr>
+
+              <td>{% translate 'Validated by' %}</td>
+
+              <td>
+                {{ report.validator_display_name|default:_("Not recorded") }}
+              </td>
+
+            </tr>
+
+
+            <tr>
+
+              <td>{% translate 'Location Impact' %}</td>
+
+              <td>
+                {{ report.get_location_impact_display|default:_("Not assessed") }}
+              </td>
+
+            </tr>
+
+
+            <tr>
+
+              <td>{% translate 'Updated' %}</td>
+
+              <td>
+                {{ report.updated_at|date:"F j, Y g:i A" }}
+              </td>
+
+            </tr>
+
+          </table>
+
+
+          <!-- Barangay remark -->
+          {% if report.brgy_note %}
+
+          <div
+            class="alert alert-success"
+            style="margin-top:12px"
+          >
+
+            <i class="ti ti-circle-check"></i>
+
+            <span>
+
+              <strong>{% translate 'Barangay remark:' %}</strong>
+
+              {{ report.brgy_note }}
+
+            </span>
+
+          </div>
+
+          {% endif %}
+
+
+          <!-- Rejection reason -->
+          {% if report.rejection_reason %}
+
+          <div
+            class="alert alert-danger"
+            style="margin-top:12px"
+          >
+
+            <i class="ti ti-ban"></i>
+
+            <span>
+
+              <strong>{% translate 'Rejection reason' %}:</strong>
+
+              {{ report.rejection_reason }}
+
+            </span>
+
+          </div>
+
+          {% endif %}
+
+        </div>
+
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+{% endblock %}
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
+{% block extra_js %}
+
+{% if report.latitude and report.longitude %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /*
+     * ========================================================
+     * MAP INITIALIZATION
+     * ========================================================
+     */
+
+    const mapElement = document.getElementById('submit-map');
+
+    if (!mapElement) {
+        console.warn('Map element was not found.');
+        return;
+    }
+
+
+    /*
+     * Get coordinates from HTML data attributes.
+     *
+     * This is intentionally NOT:
+     *
+     *     {{ report.latitude }}
+     *
+     * directly inside JavaScript.
+     *
+     * This prevents the "Unexpected token '{'" error.
+     */
+
+    const latitude = Number(
+        mapElement.dataset.latitude
+    );
+
+    const longitude = Number(
+        mapElement.dataset.longitude
+    );
+
+
+    /*
+     * Validate coordinates
+     */
+
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude)
+    ) {
+
+        console.error(
+            'Invalid report coordinates:',
+            {
+                latitude: mapElement.dataset.latitude,
+                longitude: mapElement.dataset.longitude
+            }
+        );
+
+        return;
+    }
+
+
+    /*
+     * Make sure Leaflet is loaded.
+     */
+
+    if (typeof L === 'undefined') {
+
+        console.error(
+            'Leaflet is not loaded. Make sure Leaflet CSS and JS are included in base.html.'
+        );
+
+        return;
+    }
+
+
+    /*
+     * Create the map
+     */
+
+    const map = L.map('submit-map', {
+        maxZoom: window.ONE_DUMANGAS_MAP_MAX_ZOOM || 16
+    }).setView(
+        [latitude, longitude],
+        15
+    );
+
+
+    /*
+     * Map tiles.
+     */
+
+    createBaseTileLayer().addTo(map);
+
+
+    /*
+     * Create marker
+     */
+
+    const marker = L.marker(
+        [latitude, longitude]
+    ).addTo(map);
+
+
+    /*
+     * Get report title from hidden HTML element.
+     */
+
+    const titleElement = document.getElementById(
+        'report-map-title'
+    );
+
+
+    /*
+     * Add popup
+     */
+
+    if (titleElement) {
+
+        const title = titleElement.textContent.trim();
+
+        if (title) {
+
+            const popup = document.createElement('span');
+            popup.textContent = title;
+
+            marker
+                .bindPopup(popup)
+                .openPopup();
+
+        }
+
+    }
+
+
+    /*
+     * Fix Leaflet rendering if the map container
+     * was not fully sized when initialized.
+     */
+
+    setTimeout(function () {
+
+        map.invalidateSize();
+
+    }, 100);
+
+});
+</script>
+
+{% endif %}
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /*
+     * ========================================================
+     * VALIDATION IMAGE PREVIEW
+     * ========================================================
+     */
+
+    const fileInput = document.querySelector(
+        'input[type="file"][name*="brgy_validation_photo"]'
+    );
+
+    const preview = document.getElementById(
+        'brgy-validation-photo-preview'
+    );
+
+
+    if (!fileInput || !preview) {
+        return;
+    }
+
+
+    fileInput.addEventListener('change', function () {
+
+        const file = this.files && this.files[0];
+
+        if (!file) {
+
+            preview.src = '';
+            preview.style.display = 'none';
+
+            return;
+        }
+
+
+        /*
+         * Only preview image files.
+         */
+
+        if (!file.type.startsWith('image/')) {
+
+            preview.src = '';
+            preview.style.display = 'none';
+
+            return;
+        }
+
+
+        /*
+         * Create temporary browser URL.
+         */
+
+        const imageUrl = URL.createObjectURL(file);
+
+        preview.src = imageUrl;
+        preview.style.display = 'block';
+
+
+        /*
+         * Clean up temporary URL after image loads.
+         */
+
+        preview.onload = function () {
+
+            URL.revokeObjectURL(imageUrl);
+
+        };
+
+    });
+
+});
+</script>
+
+{% endblock %}

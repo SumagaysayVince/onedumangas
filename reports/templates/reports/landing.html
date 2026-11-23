@@ -1,0 +1,34 @@
+{% extends 'reports/civic_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Report a concern · One Dumangas' %}{% endblock %}
+{% block civic_content %}
+<section class="civic-report-intro civic-tint">
+  <div class="civic-container">
+    <p class="civic-eyebrow">{% translate 'Municipality of Dumangas · Report Center' %}</p>
+    <h1>{% translate 'A clearer report.' %}<br>{% translate 'A better place to start.' %}</h1>
+    <p class="civic-lead">{% translate 'Tell us about a municipal concern in your community. Choose how you want to submit, and we’ll help you get the right details to the right people.' %}</p>
+    <div class="civic-report-paths">
+      {% if user.is_authenticated and user.role == 'citizen' %}
+      <article class="civic-path civic-path-featured"><i class="ti ti-send" aria-hidden="true"></i><h3>{% translate 'Submit with your account' %}</h3><p>{% translate 'You’re signed in. Add a concern to your report history and follow its status from your citizen dashboard.' %}</p><a class="civic-button" href="{% url 'citizen_submit' %}">{% translate 'Start my report' %} <span aria-hidden="true">↗</span></a><span class="civic-path-note">{% translate 'Your reports and updates, together.' %}</span></article>
+      {% else %}
+      <article class="civic-path civic-path-featured"><i class="ti ti-user-plus" aria-hidden="true"></i><h3>{% translate 'Create a citizen account' %}</h3><p>{% translate 'Submit concerns, keep a personal report history, and check status updates from your citizen dashboard.' %}</p><a class="civic-button" href="{% url 'register' %}">{% translate 'Create an account' %} <span aria-hidden="true">↗</span></a><span class="civic-path-note">{% translate 'For citizens who want to follow their reports.' %}</span></article>
+      {% endif %}
+      <article class="civic-path"><i class="ti ti-login" aria-hidden="true"></i><h3>{% translate 'Already have an account?' %}</h3><p>{% translate 'Sign in to continue with your existing account, revisit your reports, or access your staff dashboard.' %}</p><a class="civic-button civic-button-secondary" href="{% url 'login' %}">{% translate 'Sign in' %} <span aria-hidden="true">→</span></a><span class="civic-path-note">{% translate 'For citizens, barangay staff, and municipal offices.' %}</span></article>
+      <article class="civic-path"><i class="ti ti-user-question" aria-hidden="true"></i><h3>{% translate 'Report as a guest' %}</h3><p>{% translate 'Send a concern without creating an account. Include a clear location and enough detail for barangay review.' %}</p><a class="civic-button civic-button-secondary" href="{% url 'guest_report' %}">{% translate 'Continue as guest' %} <span aria-hidden="true">→</span></a><span class="civic-path-note">{% translate 'Guest submissions have no personal dashboard history.' %}</span></article>
+    </div>
+  </div>
+</section>
+<aside class="civic-safety"><div class="civic-container"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><strong>{% translate 'For non-emergency municipal concerns.' %}</strong><p>{% translate 'If there is immediate danger, contact the appropriate emergency services. Stay safe and do not enter a hazardous area to document a concern.' %}</p></div></div></aside>
+<section class="civic-section" id="how-it-works"><div class="civic-container"><div class="civic-section-heading"><div><p class="civic-eyebrow">{% translate 'A little preparation goes a long way' %}</p><h2>{% translate 'Have the useful details ready.' %}</h2></div><p>{% translate 'A clear report gives staff a better starting point for their review.' %}</p></div><div class="civic-steps"><article><div class="civic-step-top"><i class="ti ti-map-pin" aria-hidden="true"></i><span>01</span></div><h3>{% translate 'Pinpoint the location' %}</h3><p>{% translate 'Choose the barangay and add a nearby landmark, street, or map pin to help identify the site.' %}</p></article><article><div class="civic-step-top"><i class="ti ti-photo" aria-hidden="true"></i><span>02</span></div><h3>{% translate 'Describe what you see' %}</h3><p>{% translate 'Explain the concern, how it affects the area, and attach a photo when safe. Leave out sensitive personal information.' %}</p></article><article><div class="civic-step-top"><i class="ti ti-route" aria-hidden="true"></i><span>03</span></div><h3>{% translate 'Know what happens next' %}</h3><p>{% translate 'Barangay staff review local details and forward validated concerns to the LGU for assessment and action.' %}</p></article></div></div></section>
+<section class="civic-section civic-tint" id="report-categories"><div class="civic-container"><p class="civic-eyebrow">{% translate 'The concerns this portal is built for' %}</p><h2>{% translate 'Choose the closest category.' %}</h2><p class="civic-section-copy">{% translate 'These five categories cover municipal infrastructure, facilities, and development projects. Your description helps staff understand the specific concern.' %}</p><div class="civic-category-list">{% for category in category_guide %}<article class="civic-category"><i class="ti {{ category.icon }}" aria-hidden="true"></i><div><h3>{{ category.label }}</h3><p>{{ category.description }}</p></div></article>{% endfor %}</div></div></section>
+<section class="civic-cta">
+  <div class="civic-container">
+    <div>
+      <p class="civic-eyebrow">{% translate 'A shared way forward' %}</p>
+      <h2>{% translate 'Ready when you are.' %}</h2>
+      <p>{% translate 'A few clear details can help your community?s concern reach the right office.' %}</p>
+    </div>
+    <a class="civic-button" href="{% url 'guest_report' %}">{% translate 'Start a guest report' %} <span aria-hidden="true">?</span></a>
+  </div>
+</section>
+{% endblock %}

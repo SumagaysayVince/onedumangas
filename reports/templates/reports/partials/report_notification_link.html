@@ -1,0 +1,8 @@
+{% load i18n %}
+<a href="{% url 'staff_notifications' %}" class="topbar-link report-notification-link"
+   aria-label="{% if unread_report_notifications %}{% blocktranslate with count=unread_report_notifications %}Report notifications, {{ count }} unread{% endblocktranslate %}{% else %}{% translate 'Report notifications' %}{% endif %}"
+   title="{% translate 'Report notifications' %}">
+  {% include 'reports/partials/ui_icon.html' with name='bell' %}
+  <span class="report-notification-label">{% translate 'Alerts' %}</span>
+  {% if unread_report_notifications %}<span class="report-notification-count">{{ unread_report_notifications }}</span>{% endif %}
+</a>

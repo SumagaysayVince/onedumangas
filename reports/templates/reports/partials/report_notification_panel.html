@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if report_notices %}
+<section class="card report-notification-panel" aria-label="{% translate 'Report notifications' %}">
+  <div class="card-header">
+    <h2 class="card-title"><i class="ti ti-bell" aria-hidden="true"></i>{% translate 'Report notifications' %}</h2>
+    <a href="{% url 'staff_notifications' %}" class="btn">
+      {% if unread_report_notifications %}
+        {% blocktranslate with count=unread_report_notifications %}View all ({{ count }} unread){% endblocktranslate %}
+      {% else %}
+        {% translate 'View all' %}
+      {% endif %}
+    </a>
+  </div>
+  <div class="report-notification-list">
+    {% for notice in report_notices %}
+      {% include 'reports/partials/report_notification_item.html' %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

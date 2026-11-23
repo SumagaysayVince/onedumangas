@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Barangay Dashboard — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="dashboard-page dashboard-page-brgy">
+<div class="app-wrap dashboard-app dashboard-app-brgy">
+  {% include 'reports/partials/sidebar_brgy.html' with section='dashboard' show_brand=True pending_count=pending %}
+  <main class="main dashboard-main">
+    <div class="page-header dashboard-header">
+      <div>
+        <div class="page-title">
+          <i class="ti ti-building-store" style="color:var(--green);font-size:18px;vertical-align:-3px"></i>
+          {% translate 'Barangay Dashboard' %}
+        </div>
+        <div class="page-subtitle">
+          {% if user.barangay %}{% translate 'Barangay' %} {{ user.barangay }} · {% endif %}{{ user.get_full_name|default:user.username }}
+        </div>
+      </div>
+      <a href="{% url 'brgy_validate_list' %}" class="btn btn-primary">
+        <i class="ti ti-clipboard-check"></i>{% translate 'Validate reports' %}
+        {% if pending > 0 %}<span style="background:rgba(255,255,255,0.3);padding:0 6px;border-radius:8px;font-size:10px">{{ pending }}</span>{% endif %}
+      </a>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card mc-blue">
+        <div class="metric-info"><div class="metric-label">{% translate 'Total in barangay' %}</div><div class="metric-value">{{ total }}</div></div>
+        <div class="metric-icon"><i class="ti ti-clipboard-list"></i></div>
+      </div>
+      <div class="metric-card mc-red">
+        <div class="metric-info"><div class="metric-label">{% translate 'Awaiting validation' %}</div><div class="metric-value">{{ pending }}</div></div>
+        <div class="metric-icon"><i class="ti ti-exclamation-circle"></i></div>
+      </div>
+      <div class="metric-card mc-green">
+        <div class="metric-info"><div class="metric-label">{% translate 'Forwarded to LGU' %}</div><div class="metric-value">{{ forwarded }}</div></div>
+        <div class="metric-icon"><i class="ti ti-send"></i></div>
+      </div>
+      <div class="metric-card mc-amber">
+        <div class="metric-info"><div class="metric-label">{% translate 'Rejected' %}</div><div class="metric-value">{{ rejected }}</div></div>
+        <div class="metric-icon"><i class="ti ti-ban"></i></div>
+      </div>
+    </div>
+
+    {% include 'reports/partials/report_notification_panel.html' %}
+
+    {% if decision_notifications %}
+    <div class="card card-p0">
+      <div class="card-inner-header card-header" style="border-bottom:1px solid var(--gray-200)">
+        <div class="card-title">
+          <i class="ti ti-bell"></i>{% translate 'Office of the Mayor Decision Notices' %}
+          {% if unread_decision_notifications > 0 %}
+          <span class="badge badge-pending_mayor">{{ unread_decision_notifications }} {% translate 'unread' %}</span>
+          {% endif %}
+        </div>
+        <a href="{% url 'brgy_resolutions' %}" class="btn btn-sm">
+          {% translate 'View resolutions' %} <i class="ti ti-chevron-right"></i>
+        </a>
+      </div>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="{% translate 'Mayor decision notifications' %}">
+        <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:28%">{% translate 'Notice' %}</th>
+            <th style="width:30%">{% translate 'Related Report' %}</th>
+            <th style="width:16%">{% translate 'Status' %}</th>
+            <th style="width:14%">{% translate 'Received' %}</th>
+            <th style="width:12%">{% translate 'Action' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for notice in decision_notifications %}
+          <tr>
+            <td>
+              <strong>{{ notice.title }}</strong>
+              {% if not notice.is_read %}<span class="badge badge-pending_mayor" style="margin-left:6px">{% translate 'New' %}</span>{% endif %}
+              <div style="font-size:10.5px;color:var(--gray-400)">{{ notice.message|truncatewords:12 }}</div>
+            </td>
+            <td>{{ notice.resolution.report.title|truncatewords:6|default:"-" }}</td>
+            <td><span class="badge badge-{{ notice.resolution.status }}">{{ notice.resolution.get_status_display|default:"-" }}</span></td>
+            <td style="color:var(--gray-400);font-size:11px">{{ notice.created_at|date:"M j, Y g:i A" }}</td>
+            <td>
+              {% if notice.resolution_id %}
+              <a href="{% url 'brgy_resolution_detail' notice.resolution_id %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>{% translate 'View' %}
+              </a>
+              {% else %}
+              -
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Workflow card -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title"><i class="ti ti-route"></i>{% translate 'Validation Workflow' %}</div>
+      </div>
+      <div class="workflow">
+        <div class="wf-step">
+          <div class="wf-dot done"><i class="ti ti-user" style="font-size:14px"></i></div>
+          <div class="wf-label done">{% translate 'Citizen submits' %}</div>
+        </div>
+        <div class="wf-line done"></div>
+        <div class="wf-step">
+          <div class="wf-dot done"><i class="ti ti-clipboard-check" style="font-size:14px"></i></div>
+          <div class="wf-label done">{% translate 'Brgy. validates' %}</div>
+        </div>
+        <div class="wf-line"></div>
+        <div class="wf-step">
+          <div class="wf-dot"><i class="ti ti-building" style="font-size:14px;color:var(--gray-400)"></i></div>
+          <div class="wf-label">{% translate 'LGU acts' %}</div>
+        </div>
+        <div class="wf-line"></div>
+        <div class="wf-step">
+          <div class="wf-dot"><i class="ti ti-circle-check" style="font-size:14px;color:var(--gray-400)"></i></div>
+          <div class="wf-label">{% translate 'Resolved' %}</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:4px">
+        <a href="{% url 'brgy_validate_list' %}" class="btn btn-success">
+          <i class="ti ti-clipboard-check"></i>{% translate 'Go to validate reports' %}
+          {% if pending > 0 %}<span style="background:rgba(255,255,255,0.25);padding:0 6px;border-radius:8px;font-size:10px">{{ pending }}</span>{% endif %}
+        </a>
+      </div>
+    </div>
+
+    {% if resolution_updates %}
+    <div class="card card-p0">
+      <div class="card-inner-header card-header" style="border-bottom:1px solid var(--gray-200)">
+        <div class="card-title">
+          <i class="ti ti-file-certificate"></i>{% translate 'Barangay Resolution Updates' %}
+        </div>
+        <a href="{% url 'brgy_resolutions' %}" class="btn btn-sm">
+          {% translate 'View all' %} <i class="ti ti-chevron-right"></i>
+        </a>
+      </div>
+      <div class="table-responsive" tabindex="0" role="region" aria-label="{% translate 'Barangay resolution requests' %}">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:28%">{% translate 'Related Report' %}</th>
+            <th style="width:18%">{% translate 'Status' %}</th>
+            <th style="width:18%">{% translate 'Decision' %}</th>
+            <th style="width:20%">{% translate 'Last Update' %}</th>
+            <th style="width:16%">{% translate 'Details' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for res in resolution_updates %}
+          <tr>
+            <td><strong>{{ res.report.title|truncatewords:6 }}</strong></td>
+            <td><span class="badge badge-{{ res.status }}">{{ res.get_status_display }}</span></td>
+            <td>{{ res.get_mayor_decision_display|default:"-" }}</td>
+            <td style="color:var(--gray-400);font-size:11px">{{ res.updated_at|date:"M j, Y g:i A" }}</td>
+            <td>
+              <a href="{% url 'brgy_resolution_detail' res.pk %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>{% translate 'View' %}
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+    {% endif %}
+
+    {% comment %}
+    <!-- Urgent reports -->
+    {% if urgent %}
+    <div class="card card-p0">
+      <div class="card-inner-header card-header" style="border-bottom:1px solid #fde8e8;background:#fff5f5">
+        <div class="card-title" style="color:var(--red)">
+          <i class="ti ti-alert-triangle"></i>Urgent — needs immediate validation
+        </div>
+      </div>
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Reports awaiting barangay validation">
+      <table class="data-table">
+        <thead><tr>
+          <th style="width:38%">Report</th>
+          <th style="width:20%">Category</th>
+          <th style="width:18%">Priority</th>
+          <th style="width:12%">Date</th>
+          <th style="width:12%">Action</th>
+        </tr></thead>
+        <tbody>
+          {% for r in urgent %}
+          <tr>
+            <td><strong>{{ r.title }}</strong></td>
+            <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+            <td><span class="badge badge-{{ r.priority_level }}">{{ r.priority_level|capfirst }}</span></td>
+            <td style="color:var(--gray-400);font-size:11px">{{ r.created_at|date:"M j" }}</td>
+            <td>
+              <a href="{% url 'brgy_report_detail' r.pk %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>Review
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="card">
+      <div class="empty-state" style="padding:24px">
+        <i class="ti ti-circle-check" style="color:var(--green)"></i>
+        <p>No urgent reports. All caught up!</p>
+      </div>
+    </div>
+    {% endif %}
+    {% endcomment %}
+
+    <div class="card card-p0">
+      <div class="card-inner-header card-header" style="border-bottom:1px solid var(--gray-200)">
+        <div class="card-title">
+          <i class="ti ti-speakerphone"></i>{% translate 'Municipal Announcements for Your Barangay' %}
+        </div>
+        <a href="{% url 'brgy_announcements' %}" class="btn btn-sm">
+          {% translate 'View all' %} <i class="ti ti-chevron-right"></i>
+        </a>
+      </div>
+      {% if barangay_announcements %}
+      <div class="table-responsive">
+      <table class="data-table announcement-table announcement-table-compact">
+        <colgroup>
+          <col class="announcement-table-col-title">
+          <col class="announcement-table-col-type">
+          <col class="announcement-table-col-location">
+          <col class="announcement-table-col-schedule">
+          <col class="announcement-table-col-status">
+          <col class="announcement-table-col-action">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>{% translate 'Announcement' %}</th>
+            <th>{% translate 'Type' %}</th>
+            <th>{% translate 'Location' %}</th>
+            <th>{% translate 'Date Posted' %}</th>
+            <th>{% translate 'Status' %}</th>
+            <th class="announcement-action-cell">{% translate 'Details' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ann in barangay_announcements %}
+          <tr>
+            <td class="announcement-title-cell"><strong>{{ ann.title|truncatewords:8 }}</strong></td>
+            <td><span class="badge badge-cat">{{ ann.get_post_type_display }}</span></td>
+            <td class="announcement-muted-cell">{{ ann.location|default:"-" }}</td>
+            <td class="announcement-muted-cell">{{ ann.created_at|date:"M j, Y" }}</td>
+            <td>
+              {% if ann.municipal_status %}
+              <span class="badge badge-medium">{{ ann.project_status_display }}</span>
+              {% else %}
+              <span class="badge badge-resolved">{% translate 'Published' %}</span>
+              {% endif %}
+            </td>
+            <td class="announcement-action-cell">
+              <a href="{% url 'municipal_update_detail' ann.pk %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>{% translate 'View' %}
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state" style="padding:26px">
+        <i class="ti ti-speakerphone"></i>
+        <p>{% translate 'No municipal announcements are currently assigned to your barangay.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+</div>
+{% endblock %}

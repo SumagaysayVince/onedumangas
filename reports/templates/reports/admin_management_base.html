@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'reports/css/admin-management.css' %}?v=20261017">{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_admin.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap admin-management">
+  {% block admin_sidebar %}{% include 'reports/partials/sidebar_admin.html' with section='users' %}{% endblock %}
+  <main class="main">
+    {% block admin_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

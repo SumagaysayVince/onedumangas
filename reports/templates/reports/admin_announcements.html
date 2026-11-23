@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Municipal Information - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_admin.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_admin.html' with section='announcements' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Manage Municipal Information' %}</div>
+        <div class="page-subtitle">{% translate 'Create municipal programs, events, and project updates for citizens.' %}</div>
+      </div>
+      <a href="{% url 'admin_ann_create' %}" class="btn btn-navy">
+        <i class="ti ti-plus"></i>{% translate 'New post' %}
+      </a>
+    </div>
+
+    {% if announcements %}
+    <div class="announcement-feed announcement-feed-admin">
+      {% for ann in announcements %}
+      <article class="ann-card announcement-card announcement-admin-card">
+        <div class="announcement-card-main{% if not ann.image %} announcement-card-main-no-media{% endif %}">
+          {% if ann.image %}
+          <a href="{% url 'municipal_update_detail' ann.pk %}" class="announcement-media-link">
+            <img src="{{ ann.image.url }}" alt="{{ ann.title }}" class="announcement-list-image">
+          </a>
+          {% endif %}
+
+          <div class="announcement-card-content">
+            <div class="announcement-topline">
+              <span class="announcement-type">{{ ann.get_post_type_display }}</span>
+              <span class="announcement-date">
+                <i class="ti ti-calendar"></i>{{ ann.created_at|date:"F j, Y" }}
+              </span>
+              {% if ann.created_by %}
+              <span class="announcement-date">
+                <i class="ti ti-user"></i>{{ ann.created_by.username }}
+              </span>
+              {% endif %}
+            </div>
+
+            <h2 class="ann-title announcement-title">
+              {% if ann.is_published %}
+              <a href="{% url 'municipal_update_detail' ann.pk %}">{{ ann.title }}</a>
+              {% else %}
+              {{ ann.title }}
+              {% endif %}
+            </h2>
+
+            <div class="announcement-badges">
+              {% if ann.concerned_barangay %}
+              <span class="badge badge-low">{{ ann.coverage_display }}</span>
+              {% endif %}
+              {% if ann.municipal_status %}
+              <span class="badge badge-medium">{{ ann.project_status_display }}</span>
+              {% endif %}
+              {% if ann.is_published %}
+              <span class="badge badge-resolved">{% translate 'Published' %}</span>
+              {% else %}
+              <span class="badge badge-cat">{% translate 'Draft' %}</span>
+              {% endif %}
+              {% if ann.email_notification_sent %}
+              <span class="badge badge-medium">{% translate 'Email sent' %}</span>
+              {% endif %}
+            </div>
+
+            {% if ann.location or ann.schedule_date or ann.project_budget or ann.target_completion_date or ann.start_time or ann.end_time or ann.target_beneficiaries or ann.organizer or ann.contact_person %}
+            <div class="announcement-details">
+              {% if ann.location %}
+              <span class="announcement-detail-item"><i class="ti ti-map-pin"></i>{{ ann.location }}</span>
+              {% endif %}
+              {% if ann.schedule_date %}
+              <span class="announcement-detail-item"><i class="ti ti-calendar-event"></i>{{ ann.schedule_date|date:"F j, Y" }}</span>
+              {% endif %}
+              {% if ann.start_time %}
+              <span class="announcement-detail-item"><i class="ti ti-clock"></i>{{ ann.start_time|time:"g:i A" }}{% if ann.end_time %} - {{ ann.end_time|time:"g:i A" }}{% endif %}</span>
+              {% endif %}
+              {% if ann.target_beneficiaries %}
+              <span class="announcement-detail-item"><i class="ti ti-users"></i>{{ ann.target_beneficiaries|truncatewords:8 }}</span>
+              {% endif %}
+              {% if ann.organizer %}
+              <span class="announcement-detail-item"><i class="ti ti-building-community"></i>{{ ann.organizer }}</span>
+              {% endif %}
+              {% if ann.contact_person %}
+              <span class="announcement-detail-item"><i class="ti ti-phone"></i>{{ ann.contact_person }}</span>
+              {% endif %}
+              {% if ann.project_budget %}
+              <span class="announcement-detail-item"><i class="ti ti-cash"></i>&#8369;{{ ann.project_budget }}</span>
+              {% endif %}
+              {% if ann.target_completion_date %}
+              <span class="announcement-detail-item"><i class="ti ti-flag-check"></i>{% translate 'Target' %} {{ ann.target_completion_date|date:"F j, Y" }}</span>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <p class="ann-body announcement-body">{{ ann.content|truncatewords:40 }}</p>
+          </div>
+        </div>
+
+        <div class="announcement-admin-actions">
+          {% if ann.is_published %}
+          <a href="{% url 'municipal_update_detail' ann.pk %}" class="btn btn-sm btn-outline">
+            <i class="ti ti-eye"></i>{% translate 'View' %}
+          </a>
+          {% endif %}
+          <a href="{% url 'admin_ann_edit' ann.pk %}" class="btn btn-sm">
+            <i class="ti ti-edit"></i>{% translate 'Edit' %}
+          </a>
+          <form method="post"
+                action="{% url 'admin_ann_delete' ann.pk %}"
+                class="inline-form"
+                data-confirm-message="{% translate 'Delete this municipal information post?' %}"
+                onsubmit="return confirm(this.dataset.confirmMessage);">
+            {% csrf_token %}
+            <button type="submit"
+                    class="btn btn-sm btn-delete-soft"
+                    title="{% translate 'Delete' %}"
+                    aria-label="{% blocktranslate with title=ann.title %}Delete {{ title }}{% endblocktranslate %}">
+              <i class="ti ti-trash"></i>
+            </button>
+          </form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card">
+      <div class="empty-state">
+        <i class="ti ti-speakerphone"></i>
+        <p>{% translate 'No municipal information posts yet.' %}</p>
+        <a href="{% url 'admin_ann_create' %}" class="btn btn-navy" style="margin-top:10px">
+          <i class="ti ti-plus"></i>{% translate 'Create first post' %}
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

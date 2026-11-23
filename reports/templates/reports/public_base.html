@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'reports/css/civic.css' %}?v=20261119-navigation">
+{% endblock %}
+{% block topbar %}{% include 'reports/partials/public_topbar.html' %}{% endblock %}
+{% block extra_js %}<script src="{% static 'reports/js/civic.js' %}?v=20261121-language"></script>{% endblock %}

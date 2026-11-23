@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Municipal Announcements - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_brgy.html' with section='announcements' %}
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Municipal Announcements for Your Barangay' %}</div>
+        <div class="page-subtitle">
+          {% if user.barangay %}{% translate 'Published municipal programs, events, and development projects for Brgy.' %} {{ user.barangay }}.{% else %}{% translate 'Published municipal programs, events, and development projects assigned to your barangay.' %}{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-p0 announcement-table-card">
+      {% if announcements %}
+      <div class="table-responsive">
+        <table class="data-table announcement-table">
+          <colgroup>
+            <col class="announcement-table-col-title">
+            <col class="announcement-table-col-type">
+            <col class="announcement-table-col-coverage">
+            <col class="announcement-table-col-location">
+            <col class="announcement-table-col-schedule">
+            <col class="announcement-table-col-status">
+            <col class="announcement-table-col-action">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>{% translate 'Announcement' %}</th>
+              <th>{% translate 'Type' %}</th>
+              <th>{% translate 'Coverage' %}</th>
+              <th>{% translate 'Location' %}</th>
+              <th>{% translate 'Schedule' %}</th>
+              <th>{% translate 'Status' %}</th>
+              <th class="announcement-action-cell">{% translate 'Details' %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ann in announcements %}
+            <tr>
+              <td class="announcement-title-cell">
+                <strong>{{ ann.title|truncatewords:8 }}</strong>
+                <span class="announcement-cell-note">{% translate 'Posted by' %} {{ ann.created_by.username|default:"LGU Dumangas" }}</span>
+              </td>
+              <td><span class="badge badge-cat">{{ ann.get_post_type_display }}</span></td>
+              <td class="announcement-muted-cell">{{ ann.coverage_display|default:"-" }}</td>
+              <td class="announcement-muted-cell">{{ ann.location|default:"-" }}</td>
+              <td class="announcement-muted-cell">
+                {{ ann.schedule_date|date:"M j, Y"|default:"-" }}
+                {% if ann.start_time %}
+                <span class="announcement-cell-note">{{ ann.start_time|time:"g:i A" }}{% if ann.end_time %} - {{ ann.end_time|time:"g:i A" }}{% endif %}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if ann.municipal_status %}
+                <span class="badge badge-medium">{{ ann.project_status_display }}</span>
+                {% else %}
+                <span class="badge badge-resolved">{% translate 'Published' %}</span>
+                {% endif %}
+              </td>
+              <td class="announcement-action-cell">
+                <a href="{% url 'municipal_update_detail' ann.pk %}" class="btn btn-success btn-sm">
+                  <i class="ti ti-eye"></i>{% translate 'View' %}
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-speakerphone"></i>
+        <p>{% translate 'No municipal announcements are currently assigned to your barangay.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

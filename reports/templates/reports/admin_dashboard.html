@@ -1,0 +1,465 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Admin Dashboard - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_admin.html' %}{% endblock %}
+{% block body %}
+<div class="dashboard-page dashboard-page-admin">
+<div class="app-wrap dashboard-app dashboard-app-admin">
+  {% include 'reports/partials/sidebar_admin.html' with section='dashboard' show_brand=True %}
+
+  <main class="main dashboard-main admin-dashboard-main">
+    <section class="admin-command dashboard-header">
+      <div class="admin-command-copy">
+        <div class="admin-kicker"><i class="ti ti-building-community"></i>{% translate 'LGU operations' %}</div>
+        <h1>{% translate 'Admin Dashboard' %}</h1>
+        <p>{% translate 'Municipal report queue for Dumangas, Iloilo.' %}</p>
+      </div>
+      <div class="admin-command-actions">
+        <a href="{% url 'admin_all_reports' %}?status=forwarded" class="btn btn-navy">
+          <i class="ti ti-send"></i>{% translate 'Review forwarded' %}
+        </a>
+        <a href="{% url 'admin_map' %}" class="btn btn-outline">
+          <i class="ti ti-map-2"></i>{% translate 'Open map' %}
+        </a>
+        <a href="{% url 'admin_announcements' %}" class="btn">
+          <i class="ti ti-speakerphone"></i>{% translate 'Municipal info' %}
+        </a>
+      </div>
+    </section>
+
+    {% include 'reports/partials/report_notification_panel.html' %}
+
+    <div class="metric-grid admin-metric-grid">
+      <a href="{% url 'admin_all_reports' %}" class="metric-card metric-card-link mc-blue">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Total reports' %}</div>
+          <div class="metric-value">{{ total }}</div>
+          <div class="metric-note">{% translate 'All submissions' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-clipboard-list"></i></div>
+      </a>
+      <a href="{% url 'admin_all_reports' %}?status=forwarded" class="metric-card metric-card-link mc-purple">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Forwarded by Barangay' %}</div>
+          <div class="metric-value">{{ forwarded_count }}</div>
+          <div class="metric-note">{% translate 'Ready for LGU action' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-send"></i></div>
+      </a>
+      <a href="{% url 'admin_all_reports' %}?status=ongoing" class="metric-card metric-card-link mc-navy">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Ongoing' %}</div>
+          <div class="metric-value">{{ ongoing }}</div>
+          <div class="metric-note">{% translate 'Currently handled' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-tool"></i></div>
+      </a>
+      <a href="{% url 'admin_all_reports' %}?status=resolved" class="metric-card metric-card-link mc-green">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Resolved' %}</div>
+          <div class="metric-value">{{ resolved }}</div>
+          <div class="metric-note">{% translate 'Closed reports' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-circle-check"></i></div>
+      </a>
+    </div>
+
+    <div class="metric-grid admin-metric-grid analytics-metric-grid">
+      <div class="metric-card mc-red">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'High-Risk Active' %}</div>
+          <div class="metric-value">{{ performance.high_risk_count }}</div>
+          <div class="metric-note">{% translate 'High or critical unresolved reports' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-alert-triangle"></i></div>
+      </div>
+      <div class="metric-card mc-amber">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Stale Open Reports' %}</div>
+          <div class="metric-value">{{ performance.stale_count }}</div>
+          <div class="metric-note">{% translate 'Open for more than 7 days' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-clock-exclamation"></i></div>
+      </div>
+      <div class="metric-card mc-green">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Resolution Rate' %}</div>
+          <div class="metric-value">{{ performance.resolution_rate_label }}</div>
+          <div class="metric-note">{% translate 'Resolved reports against total' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-chart-arcs"></i></div>
+      </div>
+      <div class="metric-card mc-navy">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Geotagged Coverage' %}</div>
+          <div class="metric-value">{{ performance.geotagged_label }}</div>
+          <div class="metric-note">{% translate 'Reports available for map review' %}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-map-pin-check"></i></div>
+      </div>
+    </div>
+
+    <div class="row-2 dashboard-chart-grid">
+      <section class="card dashboard-chart-card">
+        <div class="card-header">
+          <div>
+            <div class="section-kicker">{% translate 'Trend analytics' %}</div>
+            <div class="card-title"><i class="ti ti-chart-line"></i>{% translate 'Six-Month Report Trend' %}</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="trend-chart" aria-label="{% translate 'Submitted and resolved reports trend' %}"></canvas>
+        </div>
+      </section>
+
+      <section class="card dashboard-chart-card">
+        <div class="card-header">
+          <div>
+            <div class="section-kicker">{% translate 'Priority indicators' %}</div>
+            <div class="card-title"><i class="ti ti-chart-pie"></i>{% translate 'Priority Distribution' %}</div>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-compact">
+          <canvas id="priority-chart" aria-label="{% translate 'Priority distribution' %}"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <div class="row-2 dashboard-insight-grid">
+      <section class="card card-p0 risk-panel">
+        <div class="card-inner-header card-header">
+          <div>
+            <div class="section-kicker">{% translate 'Risk monitoring' %}</div>
+            <div class="card-title"><i class="ti ti-shield-exclamation"></i>{% translate 'Barangay Risk Watch' %}</div>
+          </div>
+        </div>
+        {% if risk_barangays %}
+        <div class="table-responsive">
+          <table class="data-table dashboard-table compact-risk-table">
+            <thead>
+              <tr>
+                <th style="width:24%">{% translate 'Barangay' %}</th>
+                <th style="width:12%">{% translate 'Open' %}</th>
+                <th style="width:18%">{% translate 'High Risk' %}</th>
+                <th style="width:14%">{% translate 'Stale' %}</th>
+                <th style="width:15%">{% translate 'Score' %}</th>
+                <th style="width:17%">{% translate 'Level' %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in risk_barangays %}
+              <tr>
+                <td><strong>{{ item.barangay }}</strong></td>
+                <td>{{ item.reports }}</td>
+                <td>{{ item.high_priority }}</td>
+                <td>{{ item.stale }}</td>
+                <td style="font-family:var(--mono)">{{ item.score }}</td>
+                <td><span class="badge badge-{{ item.badge }}">{{ item.level }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state compact-empty">
+          <i class="ti ti-shield-check"></i>
+          <p>{% translate 'No active barangay risk items.' %}</p>
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="card performance-card">
+        <div class="card-header">
+          <div>
+            <div class="section-kicker">{% translate 'Municipal performance' %}</div>
+            <div class="card-title"><i class="ti ti-gauge"></i>{% translate 'Operations Analytics' %}</div>
+          </div>
+        </div>
+        <div class="performance-list">
+          <div class="performance-row">
+            <span>{% translate 'Active workload' %}</span>
+            <strong>{{ performance.active_count }}</strong>
+          </div>
+          <div class="performance-row">
+            <span>{% translate 'Reports filed this month' %}</span>
+            <strong>{{ performance.this_month_count }}</strong>
+          </div>
+          <div class="performance-row">
+            <span>{% translate 'Average resolution time' %}</span>
+            <strong>{{ performance.avg_resolution_label }}</strong>
+          </div>
+          <div class="performance-row">
+            <span>{% translate 'Critical active reports' %}</span>
+            <strong>{{ performance.critical_count }}</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    {% if forwarded_reports %}
+    <section class="card card-p0 queue-panel queue-panel-urgent">
+      <div class="card-inner-header card-header">
+        <div>
+          <div class="section-kicker">{% translate 'Requires action' %}</div>
+          <div class="card-title"><i class="ti ti-send"></i>{% translate 'Forwarded by Barangay' %}</div>
+        </div>
+        <a href="{% url 'admin_all_reports' %}?status=forwarded" class="btn btn-sm">
+          {% translate 'View all' %} <i class="ti ti-chevron-right"></i>
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table dashboard-table">
+          <thead>
+            <tr>
+              <th style="width:24%">{% translate 'Report' %}</th>
+              <th style="width:12%">{% translate 'Category' %}</th>
+              <th style="width:11%">{% translate 'Impact' %}</th>
+              <th style="width:9%">{% translate 'Score' %}</th>
+              <th style="width:11%">{% translate 'Priority' %}</th>
+              <th style="width:14%">{% translate 'Validated by' %}</th>
+              <th style="width:10%">{% translate 'Barangay' %}</th>
+              <th style="width:9%">{% translate 'Action' %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in forwarded_reports %}
+            <tr>
+              <td>
+                <div class="report-cell">
+                  <strong class="report-title">{{ r.title|truncatewords:5 }}</strong>
+                  <span class="report-meta">{% translate 'Anonymous' %}</span>
+                </div>
+              </td>
+              <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+              <td><span class="badge badge-cat">{{ r.get_location_impact_display|default:"-" }}</span></td>
+              <td>
+                <div class="score-wrap">
+                  <strong class="score-value">{{ r.priority_score }}</strong>
+                  <div class="score-bar-bg">
+                    <div class="score-bar-fill" style="width:{{ r.priority_score_percent }}%;background:{{ r.priority_color }}"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }}</span></td>
+              <td class="muted-cell">{{ r.validator_display_name|default:"-" }}</td>
+              <td class="muted-cell">{{ r.barangay|default:"-" }}</td>
+              <td>
+                <a href="{% url 'admin_report_detail' r.pk %}" class="btn btn-navy btn-sm">
+                  <i class="ti ti-edit"></i>{% translate 'Act now' %}
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% else %}
+    <div class="alert alert-success dashboard-alert">
+      <i class="ti ti-circle-check"></i>
+      <span>{% translate 'No reports waiting for LGU action right now. All forwarded reports have been processed.' %}</span>
+    </div>
+    {% endif %}
+
+    {% if mayor_project_queue %}
+    <section class="card card-p0 queue-panel queue-panel-projects">
+      <div class="card-inner-header card-header">
+        <div>
+          <div class="section-kicker">{% translate 'For publication' %}</div>
+          <div class="card-title"><i class="ti ti-building-community"></i>{% translate 'Mayor-Approved Projects' %}</div>
+        </div>
+        <a href="{% url 'admin_announcements' %}" class="btn btn-sm">
+          {% translate 'Municipal info' %} <i class="ti ti-chevron-right"></i>
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table dashboard-table">
+          <thead>
+            <tr>
+              <th style="width:26%">{% translate 'Project' %}</th>
+              <th style="width:14%">{% translate 'Barangay' %}</th>
+              <th style="width:20%">{% translate 'Location' %}</th>
+              <th style="width:13%">{% translate 'Budget' %}</th>
+              <th style="width:14%">{% translate 'Forwarded' %}</th>
+              <th style="width:13%">{% translate 'Action' %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for res in mayor_project_queue %}
+            <tr>
+              <td>
+                <div class="report-cell">
+                  <strong class="report-title">{{ res.project_name|default:res.report.title|truncatewords:6 }}</strong>
+                  <span class="report-meta">{% translate 'From' %} {{ res.report.title|truncatewords:6 }}</span>
+                </div>
+              </td>
+              <td class="muted-cell">{{ res.project_barangay|default:res.report.barangay|default:"-" }}</td>
+              <td class="muted-cell">{{ res.project_location|default:"-" }}</td>
+              <td>{% if res.estimated_budget %}&#8369;{{ res.estimated_budget }}{% else %}-{% endif %}</td>
+              <td class="muted-cell">{{ res.forwarded_to_mpdo_at|date:"M j, Y g:i A"|default:"-" }}</td>
+              <td>
+                <a href="{% url 'admin_ann_create' %}?resolution={{ res.pk }}" class="btn btn-success btn-sm">
+                  <i class="ti ti-speakerphone"></i>{% translate 'Post' %}
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    <div class="row-2 dashboard-summary-grid">
+      <section class="card summary-card">
+        <div class="card-header">
+          <div>
+            <div class="section-kicker">{% translate 'Distribution' %}</div>
+            <div class="card-title"><i class="ti ti-chart-bar"></i>{% translate 'Reports by Category' %}</div>
+          </div>
+        </div>
+        <div class="status-summary-list">
+          {% for item in category_counts %}
+          <div class="status-summary-row">
+            <div class="status-summary-main">
+              <span class="status-dot" style="background:{{ item.color }}"></span>
+              <span>{{ item.label }}</span>
+            </div>
+            <div class="status-summary-count">
+              <strong>{{ item.count }}</strong>
+              <span>{{ item.percent }}%</span>
+            </div>
+            <div class="status-summary-bar">
+              <span style="width:{{ item.percent }}%;background:{{ item.color }}"></span>
+            </div>
+          </div>
+          {% empty %}
+          <div class="empty-state compact-empty">
+            <i class="ti ti-chart-bar"></i>
+            <p>{% translate 'No report categories recorded yet.' %}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="card summary-card">
+        <div class="card-header">
+          <div>
+            <div class="section-kicker">{% translate 'Progress' %}</div>
+            <div class="card-title"><i class="ti ti-chart-donut"></i>{% translate 'Status Breakdown' %}</div>
+          </div>
+        </div>
+        <div class="status-summary-list">
+          {% for item in status_summary %}
+          <div class="status-summary-row">
+            <div class="status-summary-main">
+              <span class="status-dot" style="background:{{ item.color }}"></span>
+              <span>{{ item.label }}</span>
+            </div>
+            <div class="status-summary-count">
+              <strong>{{ item.count }}</strong>
+              <span>{{ item.percent }}%</span>
+            </div>
+            <div class="status-summary-bar">
+              <span style="width:{{ item.percent }}%;background:{{ item.color }}"></span>
+            </div>
+          </div>
+          {% empty %}
+          <div class="empty-state compact-empty">
+            <i class="ti ti-chart-donut"></i>
+            <p>{% translate 'No report statuses recorded yet.' %}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <section class="card card-p0 queue-panel queue-panel-priority">
+      <div class="card-inner-header card-header">
+        <div>
+          <div class="section-kicker">{% translate 'Active queue' %}</div>
+          <div class="card-title"><i class="ti ti-arrow-up-circle"></i>{% translate 'Priority-Ranked Reports' %}</div>
+        </div>
+        <a href="{% url 'admin_all_reports' %}" class="btn btn-sm">
+          <i class="ti ti-external-link"></i>{% translate 'View all' %}
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table dashboard-table">
+          <thead>
+            <tr>
+              <th style="width:4%">#</th>
+              <th style="width:22%">{% translate 'Report' %}</th>
+              <th style="width:12%">{% translate 'Category' %}</th>
+              <th style="width:10%">{% translate 'Impact' %}</th>
+              <th style="width:9%">{% translate 'Score' %}</th>
+              <th style="width:11%">{% translate 'Priority' %}</th>
+              <th style="width:12%">{% translate 'Status' %}</th>
+              <th style="width:10%">{% translate 'Barangay' %}</th>
+              <th style="width:10%">{% translate 'Action' %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in priority_reports %}
+            <tr>
+              <td>
+                <span class="rank-num {% if forloop.counter == 1 %}r1{% elif forloop.counter == 2 %}r2{% elif forloop.counter == 3 %}r3{% endif %}">
+                  {{ forloop.counter }}
+                </span>
+              </td>
+              <td>
+                <div class="report-cell">
+                  <strong class="report-title">{{ r.title|truncatewords:5 }}</strong>
+                  <span class="report-meta">{% translate 'Anonymous' %}</span>
+                </div>
+              </td>
+              <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+              <td><span class="badge badge-cat">{{ r.get_location_impact_display|default:"-" }}</span></td>
+              <td>
+                <div class="score-wrap">
+                  <strong class="score-value">{{ r.priority_score }}</strong>
+                  <div class="score-bar-bg">
+                    <div class="score-bar-fill" style="width:{{ r.priority_score_percent }}%;background:{{ r.priority_color }}"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }}</span></td>
+              <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+              <td class="muted-cell">{{ r.barangay|default:"-" }}</td>
+              <td>
+                <a href="{% url 'admin_report_detail' r.pk %}" class="btn btn-navy btn-sm">
+                  <i class="ti ti-edit"></i>{% translate 'Update' %}
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="9">
+                <div class="empty-state compact-empty">
+                  <i class="ti ti-clipboard-check"></i>
+                  <p>{% translate 'No active priority reports.' %}</p>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ dashboard_chart_data|json_script:"admin-dashboard-chart-data" }}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const chartDataElement = document.getElementById('admin-dashboard-chart-data');
+  const chartData = chartDataElement ? JSON.parse(chartDataElement.textContent) : {};
+  if (window.initAdminDashboardCharts) {
+    window.initAdminDashboardCharts(chartData);
+  }
+});
+</script>
+{% endblock %}

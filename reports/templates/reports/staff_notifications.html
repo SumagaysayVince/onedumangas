@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Report notifications - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/role_topbar.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/role_sidebar.html' with section='notifications' %}
+  <main class="main report-notifications-page">
+    <div class="page-header">
+      <div><h1 class="page-title">{% translate 'Report notifications' %}</h1><p class="page-subtitle">{% translate 'New reports and follow-up reminders for your office.' %}</p></div>
+      {% if unread_report_notifications %}
+      <form method="post" action="{% url 'read_staff_notifications' %}">{% csrf_token %}<button class="btn" type="submit">{% translate 'Mark all as read' %}</button></form>
+      {% endif %}
+    </div>
+    <nav class="report-notification-filters" aria-label="{% translate 'Notification filter' %}">
+      <a href="{% url 'staff_notifications' %}" class="btn{% if not unread_only %} btn-navy{% endif %}"{% if not unread_only %} aria-current="page"{% endif %}>{% translate 'All' %}</a>
+      <a href="{% url 'staff_notifications' %}?unread=1" class="btn{% if unread_only %} btn-navy{% endif %}"{% if unread_only %} aria-current="page"{% endif %}>{% translate 'Unread' %} ({{ unread_report_notifications|default:0 }})</a>
+    </nav>
+    <div class="card report-notification-list">
+      {% for notice in page_obj %}
+        {% include 'reports/partials/report_notification_item.html' %}
+      {% empty %}
+        <div class="empty-state"><i class="ti ti-bell-check" aria-hidden="true"></i><p>{% if unread_only %}{% translate 'No unread report notifications.' %}{% else %}{% translate 'No report notifications.' %}{% endif %}</p></div>
+      {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+    <nav class="report-notification-pagination" aria-label="{% translate 'Notification pages' %}">
+      {% if page_obj.has_previous %}<a class="btn" href="?page={{ page_obj.previous_page_number }}{% if unread_only %}&amp;unread=1{% endif %}">{% translate 'Previous' %}</a>{% endif %}
+      <span>{% blocktranslate with page=page_obj.number total=page_obj.paginator.num_pages %}Page {{ page }} of {{ total }}{% endblocktranslate %}</span>
+      {% if page_obj.has_next %}<a class="btn" href="?page={{ page_obj.next_page_number }}{% if unread_only %}&amp;unread=1{% endif %}">{% translate 'Next' %}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

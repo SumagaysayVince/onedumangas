@@ -1,0 +1,17 @@
+{% extends 'reports/public_base.html' %}
+{% load static i18n %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'reports/css/access.css' %}?v=20261119-navigation">{% endblock %}
+{% block body %}
+<div class="access-page">
+  <main class="access-main" id="main-content">
+    <section class="access-card {% block access_card_class %}{% endblock %}" aria-labelledby="access-title">
+      {% block access_content %}{% endblock %}
+      <a class="btn access-back-home" href="{% url 'home' %}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg>
+        {% translate 'Back to home' %}
+      </a>
+    </section>
+  </main>
+  <footer class="access-footer">One Dumangas <span aria-hidden="true">&middot;</span> Dumangas, Iloilo</footer>
+</div>
+{% endblock %}

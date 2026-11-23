@@ -1,0 +1,23 @@
+{% load i18n %}
+<nav class="topbar">
+  <a class="brand" href="{% url 'home' %}" aria-label="{% translate 'One Dumangas home' %}">
+    {% include 'reports/partials/system_logo.html' %}
+    <span class="brand-name">One Dumangas</span>
+    <span class="role-chip">{% translate 'Citizen' %}</span>
+  </a>
+  <div class="topbar-links">
+    <a href="{% url 'citizen_dashboard' %}" class="topbar-link {% if request.resolver_match.url_name == 'citizen_dashboard' %}active{% endif %}"><i class="ti ti-home"></i>{% translate 'Home' %}</a>
+    <a href="{% url 'citizen_announcements' %}" class="topbar-link {% if request.resolver_match.url_name == 'citizen_announcements' %}active{% endif %}"><i class="ti ti-speakerphone"></i>{% translate 'Announcements' %}</a>
+    <a href="{% url 'citizen_submit' %}" class="topbar-link {% if request.resolver_match.url_name == 'citizen_submit' %}active{% endif %}"><i class="ti ti-circle-plus" aria-hidden="true"></i>{% translate 'Report issue' %}</a>
+    <a href="{% url 'citizen_my_reports' %}" class="topbar-link {% if request.resolver_match.url_name == 'citizen_my_reports' %}active{% endif %}"><i class="ti ti-list-details"></i>{% translate 'My reports' %}</a>
+  </div>
+  <div class="topbar-right">
+    {% include 'reports/partials/language_menu.html' %}
+    <a href="{% url 'account_profile' %}" class="topbar-link staff-account-link" aria-label="{% translate 'My account' %}">{% include 'reports/partials/ui_icon.html' with name='account' %}<span>{% translate 'My account' %}</span></a>
+    <div class="user-pill">
+      <div class="user-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+      <span>{{ user.get_full_name|default:user.username }}</span>
+    </div>
+    <a href="{% url 'logout' %}" class="topbar-logout" aria-label="{% translate 'Sign out' %}">{% include 'reports/partials/ui_icon.html' with name='logout' %}<span class="topbar-action-label">{% translate 'Sign out' %}</span></a>
+  </div>
+</nav>

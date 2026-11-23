@@ -1,0 +1,21 @@
+{% load i18n %}
+<aside class="sidebar sidebar-admin">
+  {% if show_brand %}
+  <div class="dashboard-brand">
+    {% include 'reports/partials/system_logo.html' %}
+    <span><strong>One Dumangas</strong><small>{% translate 'LGU Admin' %}</small></span>
+  </div>
+  {% endif %}
+  <div class="nav-section">{% translate 'LGU Admin' %}</div>
+  <a href="{% url 'admin_dashboard' %}" class="nav-link-item{% if section == 'dashboard' %} active{% endif %}"><i class="ti ti-layout-dashboard"></i>{% translate 'Dashboard' %}</a>
+  <a href="{% url 'staff_notifications' %}" class="nav-link-item{% if section == 'notifications' %} active{% endif %}"><i class="ti ti-bell"></i>{% translate 'Report notifications' %}{% if unread_report_notifications %}<span class="nav-badge">{{ unread_report_notifications }}</span>{% endif %}</a>
+  <a href="{% url 'admin_all_reports' %}" class="nav-link-item{% if section == 'reports' %} active{% endif %}"><i class="ti ti-clipboard-list"></i>{% translate 'All reports' %}</a>
+  <a href="{% url 'admin_map' %}" class="nav-link-item{% if section == 'map' %} active{% endif %}"><i class="ti ti-map-2"></i>{% translate 'Map view' %}</a>
+  <a href="{% url 'admin_announcements' %}" class="nav-link-item{% if section == 'announcements' %} active{% endif %}"><i class="ti ti-speakerphone"></i>{% translate 'Municipal information' %}</a>
+  <div class="nav-section">{% translate 'System' %}</div>
+  <a href="{% url 'admin_user_create' %}" class="nav-link-item{% if section == 'create_account' %} active{% endif %}"><i class="ti ti-user-plus"></i>{% translate 'Create Account' %}</a>
+  <a href="{% url 'admin_users' %}" class="nav-link-item{% if section == 'users' %} active{% endif %}"><i class="ti ti-users"></i>{% translate 'User Management' %}</a>
+  <a href="{% url 'admin_activity' %}" class="nav-link-item{% if section == 'activity' %} active{% endif %}"><i class="ti ti-history"></i>{% translate 'Activity history' %}</a>
+  <a href="{% url 'account_profile' %}" class="nav-link-item{% if section == 'account' %} active{% endif %}"><i class="ti ti-user-cog"></i>{% translate 'My account' %}</a>
+  <a href="{% url 'logout' %}" class="nav-link-item nav-link-danger"><i class="ti ti-logout"></i>{% translate 'Logout' %}</a>
+</aside>

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Forwarded Reports — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_brgy.html' with section='forwarded' %}
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{% translate 'Forwarded to LGU' %}</div>
+        <div class="page-subtitle">{% translate 'Reports validated and sent to the LGU. Track their action status here.' %}</div>
+      </div>
+    </div>
+
+    <div class="card card-p0">
+      {% if reports %}
+      <div class="table-responsive" role="region" aria-label="{% translate 'Forwarded reports' %}" tabindex="0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:22%">{% translate 'Report' %}</th>
+            <th style="width:14%">{% translate 'Category' %}</th>
+            <th style="width:12%">{% translate 'Impact' %}</th>
+            <th style="width:12%">{% translate 'Priority' %}</th>
+            <th style="width:13%">{% translate 'LGU Status' %}</th>
+            <th style="width:10%">{% translate 'Validated by' %}</th>
+            <th style="width:8%">{% translate 'Date' %}</th>
+            <th style="width:9%">{% translate 'Info' %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reports %}
+          <tr>
+            <td><strong>{{ r.title|truncatewords:6 }}</strong></td>
+            <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+            <td><span class="badge badge-cat">{{ r.get_location_impact_display|default:"-" }}</span></td>
+            <td><span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }}</span></td>
+            <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+            <td style="font-size:11.5px">{{ r.validator_display_name|default:"—" }}</td>
+            <td style="color:var(--gray-400);font-size:11px">{{ r.updated_at|date:"M j, Y" }}</td>
+            <td>
+              <a href="{% url 'brgy_report_detail' r.pk %}" class="btn btn-success btn-sm">
+                <i class="ti ti-eye"></i>{% translate 'View' %}
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <i class="ti ti-send"></i>
+        <p>{% translate 'No forwarded reports yet.' %}</p>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

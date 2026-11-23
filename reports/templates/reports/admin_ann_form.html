@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% if action == 'Create' %}{% translate 'Create Municipal Information' %}{% else %}{% translate 'Edit Municipal Information' %}{% endif %} - One Dumangas{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_admin.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_admin.html' with section='announcements' %}
+  <main class="main">
+    <div style="margin-bottom:14px">
+      <a href="{% url 'admin_announcements' %}" class="btn btn-sm">
+        <i class="ti ti-arrow-left"></i>{% translate 'Back to Municipal Information' %}
+      </a>
+    </div>
+
+    <div style="max-width:820px">
+      <div class="page-header">
+        <div>
+          <div class="page-title">{% if action == 'Create' %}{% translate 'Create Municipal Information' %}{% else %}{% translate 'Edit Municipal Information' %}{% endif %}</div>
+          <div class="page-subtitle">{% translate 'Choose the announcement type first. The form will show the matching template fields.' %}</div>
+        </div>
+      </div>
+
+      {% if resolution %}
+      <div class="alert alert-success">
+        <i class="ti ti-building-community"></i>
+        <span>{% blocktranslate with title=resolution.report.title %}Project details are prefilled from the Mayor-approved barangay resolution for "{{ title }}".{% endblocktranslate %}</span>
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="form-group">
+            <label class="form-label">{% translate 'Announcement type' %} <span class="req">*</span></label>
+            {{ form.post_type }}
+            <div class="form-hint">{% translate 'Program, Event, and Development Project each use their own required fields.' %}</div>
+            {% if form.post_type.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.post_type.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="form-group" data-ann-group="all">
+            <label class="form-label" id="ann-title-label" for="{{ form.title.id_for_label }}"
+                   data-ann-label data-program="{% translate 'Program title' %}"
+                   data-event="{% translate 'Event title' %}" data-project="{% translate 'Project name' %}">
+              <span data-ann-label-text>{% translate 'Title' %}</span> <span class="req">*</span>
+            </label>
+            {{ form.title }}
+            {% if form.title.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.title.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="form-group" data-ann-group="all">
+            <label class="form-label" id="ann-coverage-label" for="{{ form.concerned_barangay.id_for_label }}"
+                   data-ann-label data-program="{% translate 'Concerned barangay or coverage area' %}"
+                   data-event="{% translate 'Concerned barangay or venue' %}" data-project="{% translate 'Concerned barangay' %}">
+              <span data-ann-label-text>{% translate 'Concerned barangay or coverage area' %}</span> <span class="req">*</span>
+            </label>
+            {{ form.concerned_barangay }}
+            {% if form.concerned_barangay.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.concerned_barangay.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="row-2" data-ann-group="date-location">
+            <div class="form-group">
+              <label class="form-label" id="ann-date-label" for="{{ form.schedule_date.id_for_label }}"
+                     data-ann-label data-program="{% translate 'Program date or schedule' %}"
+                     data-event="{% translate 'Event date' %}" data-project="{% translate 'Target start date' %}">
+                <span data-ann-label-text>{% translate 'Date / schedule' %}</span> <span class="req">*</span>
+              </label>
+              {{ form.schedule_date }}
+              {% if form.schedule_date.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.schedule_date.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="ann-location-label" for="{{ form.location.id_for_label }}"
+                     data-ann-label data-program="{% translate 'Venue or location' %}"
+                     data-event="{% translate 'Venue or location' %}" data-project="{% translate 'Project location' %}">
+                <span data-ann-label-text>{% translate 'Venue or location' %}</span> <span class="req">*</span>
+              </label>
+              {{ form.location }}
+              {% if form.location.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.location.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div data-ann-group="program">
+            <div class="form-group">
+              <label class="form-label">{% translate 'Target beneficiaries' %} <span class="req">*</span></label>
+              {{ form.target_beneficiaries }}
+              {% if form.target_beneficiaries.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.target_beneficiaries.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate 'Requirements, if applicable' %}</label>
+              {{ form.requirements }}
+              {% if form.requirements.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.requirements.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate 'Contact person or office' %} <span class="req">*</span></label>
+              {{ form.contact_person }}
+              {% if form.contact_person.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.contact_person.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div data-ann-group="event">
+            <div class="row-2">
+              <div class="form-group">
+                <label class="form-label">{% translate 'Start time' %} <span class="req">*</span></label>
+                {{ form.start_time }}
+                {% if form.start_time.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.start_time.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="form-group">
+                <label class="form-label">{% translate 'End time' %} <span class="req">*</span></label>
+                {{ form.end_time }}
+                {% if form.end_time.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.end_time.errors.0 }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate 'Organizer or responsible office' %} <span class="req">*</span></label>
+              {{ form.organizer }}
+              {% if form.organizer.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.organizer.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div data-ann-group="project">
+            <div class="row-2">
+              <div class="form-group">
+                <label class="form-label">{% translate 'Estimated budget' %}</label>
+                <div class="currency-input">
+                  <span class="currency-prefix">&#8369;</span>
+                  {{ form.project_budget }}
+                </div>
+                {% if form.project_budget.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.project_budget.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="form-group">
+                <label class="form-label">{% translate 'Target completion date' %} <span class="req">*</span></label>
+                {{ form.target_completion_date }}
+                {% if form.target_completion_date.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.target_completion_date.errors.0 }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label class="form-label">{% translate 'Project status' %} <span class="req">*</span></label>
+                {{ form.municipal_status }}
+                {% if form.municipal_status.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.municipal_status.errors.0 }}</div>{% endif %}
+              </div>
+              <div class="form-group">
+                <label class="form-label">{% translate 'Funding/status remarks' %}</label>
+                {{ form.funding_status_remarks }}
+                {% if form.funding_status_remarks.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.funding_status_remarks.errors.0 }}</div>{% endif %}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" data-ann-group="all">
+            <label class="form-label">{% translate 'Image' %}</label>
+            {{ form.image }}
+            <div class="form-hint">{% translate 'Optional image for the program, event, or project.' %}</div>
+            {% if form.image.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.image.errors.0 }}</div>{% endif %}
+            {% if form.instance.image %}
+            <img src="{{ form.instance.image.url }}" alt="{{ form.instance.title }}" class="announcement-form-preview">
+            {% endif %}
+            <img id="announcement-image-preview" alt="" class="announcement-form-preview" style="display:none">
+          </div>
+
+          <div class="form-group" data-ann-group="all">
+            <label class="form-label" id="ann-description-label" for="{{ form.content.id_for_label }}"
+                   data-ann-label data-program="{% translate 'Program description' %}"
+                   data-event="{% translate 'Event description' %}" data-project="{% translate 'Project description' %}">
+              <span data-ann-label-text>{% translate 'Description' %}</span> <span class="req">*</span>
+            </label>
+            {{ form.content }}
+            {% if form.content.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.content.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="form-group" style="display:flex;align-items:center;gap:8px" data-ann-group="all">
+            {{ form.is_published }}
+            <label for="{{ form.is_published.id_for_label }}" style="font-size:12.5px;color:var(--gray-600);font-weight:500;cursor:pointer">
+              {% translate 'Published (visible to citizens and eligible for email notification)' %}
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button type="submit" class="btn btn-navy">
+              <i class="ti ti-device-floppy"></i>{% if action == 'Create' %}{% translate 'Create post' %}{% else %}{% translate 'Edit post' %}{% endif %}
+            </button>
+            <a href="{% url 'admin_announcements' %}" class="btn">{% translate 'Cancel' %}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const typeInput = document.getElementById('id_post_type');
+  const groups = document.querySelectorAll('[data-ann-group]');
+  const labels = document.querySelectorAll('[data-ann-label]');
+
+  function syncAnnouncementTemplate() {
+    const type = typeInput ? typeInput.value : '';
+    groups.forEach(function (group) {
+      const groupName = group.getAttribute('data-ann-group');
+      const show = Boolean(type) && (
+        groupName === 'all' ||
+        groupName === 'date-location' ||
+        groupName === type
+      );
+      group.style.display = show ? '' : 'none';
+    });
+
+    labels.forEach(function (label) {
+      if (label.dataset[type]) {
+        label.querySelector('[data-ann-label-text]').textContent = label.dataset[type];
+      }
+    });
+  }
+
+  if (typeInput) {
+    typeInput.addEventListener('change', syncAnnouncementTemplate);
+    syncAnnouncementTemplate();
+  }
+});
+</script>
+{% endblock %}

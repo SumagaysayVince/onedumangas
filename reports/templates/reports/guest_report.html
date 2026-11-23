@@ -1,0 +1,147 @@
+{% extends 'reports/civic_base.html' %}
+{% load static i18n %}
+
+{% block title %}{% translate 'Guest Report - One Dumangas' %}{% endblock %}
+{% block body_class %}{{ block.super }} guest-report-page{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'reports/css/guest-report.css' %}?v=20261119-navigation">
+<link rel="stylesheet" href="{% static 'reports/css/barangay-picker.css' %}">
+{% endblock %}
+
+{% block civic_content %}
+<div class="civic-container guest-report">
+  <header class="guest-intro">
+    <div>
+      <p class="civic-eyebrow">{% translate 'Municipality of Dumangas · Report Center' %}</p>
+      <h1>{% translate 'A better community starts with your report.' %}</h1>
+      <p class="guest-lead">{% translate 'Tell us what needs attention. We’ll help get your concern to the right people.' %}</p>
+    </div>
+    <span class="guest-mode"><i class="ti ti-users" aria-hidden="true"></i>{% translate 'Reporting as guest' %}</span>
+  </header>
+
+  <form method="post" enctype="multipart/form-data" novalidate id="guest-report-form">
+    {% csrf_token %}
+    {{ form.latitude }}
+    {{ form.longitude }}
+    {{ form.non_field_errors }}
+
+    <div class="guest-form-grid">
+      <section aria-labelledby="guest-details-heading">
+        <div class="guest-section-heading">
+          <h2 id="guest-details-heading"><i class="ti ti-file-description" aria-hidden="true"></i>{% translate 'Report details' %}</h2>
+          <p>{% translate 'Fields marked' %} <span class="guest-required">*</span> {% translate 'are required.' %}</p>
+        </div>
+
+        <div class="guest-field-pair">
+          <div class="guest-field">
+            <label for="{{ form.barangay.id_for_label }}">{% translate 'Barangay' %} <span class="guest-required" aria-hidden="true">*</span></label>
+            {% include 'reports/partials/barangay_picker.html' with field=form.barangay only %}
+          </div>
+          <div class="guest-field">
+            <label for="{{ form.category.id_for_label }}">{% translate 'Category' %} <span class="guest-required" aria-hidden="true">*</span></label>
+            {{ form.category }}
+            {{ form.category.errors }}
+            {% include 'reports/partials/category_guide.html' %}
+          </div>
+        </div>
+
+        <div class="guest-field">
+          <label for="{{ form.title.id_for_label }}">{% translate 'Report title' %} <span class="guest-required" aria-hidden="true">*</span></label>
+          {{ form.title }}
+          {{ form.title.errors }}
+        </div>
+
+        <div class="guest-field">
+          <label for="{{ form.description.id_for_label }}">{% translate 'Description' %} <span class="guest-required" aria-hidden="true">*</span></label>
+          {{ form.description }}
+          {{ form.description.errors }}
+        </div>
+
+        <div class="guest-field guest-photo">
+          <div class="guest-photo-heading">
+            <label for="{{ form.photo.id_for_label }}">{% translate 'Supporting image' %}</label>
+            <span>{% translate 'Optional' %}</span>
+          </div>
+          {{ form.photo }}
+          <label class="guest-upload" for="{{ form.photo.id_for_label }}" hidden>
+            <i class="ti ti-upload guest-upload-icon" aria-hidden="true"></i>
+            <span class="guest-upload-copy">
+              <span><strong>{% translate 'Click to upload' %}</strong> {% translate 'or drag and drop' %}</span>
+              <small>{% translate 'Add a clear image to help explain your concern.' %}</small>
+            </span>
+            <span class="guest-upload-browse" aria-hidden="true">{% translate 'Browse image' %}</span>
+          </label>
+          {{ form.photo.errors }}
+          <p class="guest-upload-status" id="guest-upload-status" aria-live="polite" data-file-error="{% translate 'Choose one image file.' %}"></p>
+          <img id="photo-preview" class="report-photo-preview" alt="{% translate 'Selected photo preview' %}" style="display:none">
+        </div>
+      </section>
+
+      <section class="guest-location" aria-labelledby="guest-location-heading">
+        <div class="guest-section-heading">
+          <h2 id="guest-location-heading"><i class="ti ti-map-pin" aria-hidden="true"></i>{% translate 'Issue location' %}</h2>
+          <p>{% translate 'Help us find the right place.' %}</p>
+        </div>
+
+        <div class="guest-field">
+          <label for="{{ form.location_name.id_for_label }}">{% translate 'Location description' %} <span class="guest-field-optional">{% translate '(optional)' %}</span></label>
+          {{ form.location_name }}
+          {{ form.location_name.errors }}
+        </div>
+
+        <div id="map-control-wrapper" class="guest-map-controls">
+          <button type="button" id="map-current-location-btn" class="guest-location-button" disabled>
+            <i class="ti ti-current-location" aria-hidden="true"></i>{% translate 'Use my location' %}
+          </button>
+          <p>{% translate 'Click on the map to drop a pin.' %}</p>
+        </div>
+
+        <div id="submit-map" aria-label="{% translate 'Map of Dumangas' %}">
+          <noscript>{% translate 'Enable JavaScript to use the map, or enter a location description above.' %}</noscript>
+        </div>
+
+        <div class="guest-map-status">
+          <p id="coord-label" aria-live="polite"><i class="ti ti-map-pin" aria-hidden="true"></i> {% translate 'No location pinned yet' %}</p>
+          <button type="button" id="clear-location" class="guest-clear-pin" disabled>{% translate 'Clear pin' %}</button>
+        </div>
+        {{ form.latitude.errors }}
+        {{ form.longitude.errors }}
+      </section>
+    </div>
+
+    <div class="guest-form-footer">
+      <div class="guest-history-note">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        <div>
+          <strong>{% translate 'No account needed. Your concern still matters.' %}</strong>
+          <p>{% translate 'Guest submissions won’t appear in a personal report history.' %}</p>
+        </div>
+      </div>
+      <div class="guest-form-actions">
+        <a class="guest-back" href="{% url 'landing' %}">{% translate 'Back' %}</a>
+        <button class="civic-button guest-submit" type="submit">{% translate 'Submit guest report' %} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block civic_footer %}
+<footer class="guest-safety">
+  <div class="civic-container">
+    <i class="ti ti-alert-triangle" aria-hidden="true"></i>
+    <div>
+      <strong>{% translate 'For non-emergency municipal concerns.' %}</strong>
+      <p>{% translate 'If there is immediate danger, contact the appropriate emergency services. Stay safe when documenting a concern.' %}</p>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+
+{% block extra_js %}
+{{ block.super }}
+<script src="{% static 'reports/js/guest-report.js' %}?v=20261121-language"></script>
+<script src="{% static 'reports/js/barangay-picker.js' %}?v=20261121-language"></script>
+{% endblock %}

@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% translate 'Report Details - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_citizen.html' %}{% endblock %}
+
+{% block body %}
+<div class="app-wrap">
+  {% include 'reports/partials/sidebar_citizen.html' with section='reports' %}
+
+  <main class="main">
+    <div class="page-header">
+      <div>
+        <div class="page-title">{{ report.title }}</div>
+        <div class="page-subtitle">
+          {% translate 'Submitted' %} {{ report.created_at|date:"M j, Y g:i A" }}
+        </div>
+      </div>
+      <div class="report-detail-actions">
+        {% if can_edit %}
+        <a href="{% url 'citizen_report_edit' report.pk %}" class="btn btn-primary btn-sm">
+          <i class="ti ti-edit"></i>{% translate 'Edit' %}
+        </a>
+        {% endif %}
+        {% if can_delete %}
+        <form
+          method="post"
+          action="{% url 'citizen_report_delete' report.pk %}"
+          class="inline-form"
+          data-confirm-message="{% translate 'Delete this report? This will remove it from office dashboards and queues.' %}" onsubmit="return confirm(this.dataset.confirmMessage);"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-delete-soft btn-sm">
+            <i class="ti ti-trash"></i>{% translate 'Delete' %}
+          </button>
+        </form>
+        {% endif %}
+        <a href="{% url 'citizen_my_reports' %}" class="btn btn-sm">
+          <i class="ti ti-arrow-left"></i>{% translate 'Back' %}
+        </a>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card mc-blue">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Category' %}</div>
+          <div class="metric-value" style="font-size:16px">{{ report.short_category }}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-category"></i></div>
+      </div>
+
+      <div class="metric-card mc-amber">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Priority' %}</div>
+          <div class="metric-value" style="font-size:16px">{{ report.get_priority_level_display }}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-alert-triangle"></i></div>
+      </div>
+
+      <div class="metric-card mc-green">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Status' %}</div>
+          <div class="metric-value" style="font-size:16px">{{ report.get_status_display }}</div>
+        </div>
+        <div class="metric-icon"><i class="ti ti-progress-check"></i></div>
+      </div>
+
+      <div class="metric-card mc-purple">
+        <div class="metric-info">
+          <div class="metric-label">{% translate 'Barangay' %}</div>
+          <div class="metric-value" style="font-size:16px">
+            {{ report.barangay|default:_("Not specified") }}
+          </div>
+        </div>
+        <div class="metric-icon">
+          <i class="ti ti-map-pin"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-65">
+      <div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px">
+            <i class="ti ti-file-description"></i>{% translate 'Report information' %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">{% translate 'Description' %}</label>
+            <div class="form-control" style="height:auto;min-height:92px;white-space:pre-wrap">
+              {{ report.description|default:_("No description provided.") }}
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label class="form-label">{% translate 'Location description' %}</label>
+              <div class="form-control" style="height:auto;min-height:40px">
+                {{ report.location_name|default:_("Not specified") }}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">{% translate 'Coordinates' %}</label>
+              <div class="form-control" style="height:auto;min-height:40px;font-family:var(--mono);font-size:11px">
+                {% if report.latitude and report.longitude %}
+                  {{ report.latitude }}, {{ report.longitude }}
+                {% else %}
+                  {% translate 'No map pin submitted' %}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          {% if report.photo %}
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">{% translate 'Photo evidence' %}</label>
+            <a href="{{ report.photo.url }}" target="_blank" rel="noopener">
+              <img
+                src="{{ report.photo.url }}"
+                alt="{% blocktranslate with title=report.title %}Photo evidence for {{ title }}{% endblocktranslate %}"
+                class="report-photo-preview"
+                style="display:block;max-width:100%;border-radius:8px"
+              >
+            </a>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px">
+            <i class="ti ti-history"></i>{% translate 'Status history' %}
+          </div>
+
+          {% if actions %}
+          <div class="timeline">
+            {% for action in actions %}
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div class="tl-content">
+                <strong>{{ action.get_action_type_display }}</strong>
+                <div style="font-size:11px;color:var(--gray-400);margin-top:2px">
+                  {{ action.created_at|date:"M j, Y g:i A" }}
+                  {% if action.actor %} {% translate 'by' %} {{ action.actor.get_full_name|default:action.actor.username }}{% endif %}
+                </div>
+                {% if action.note %}
+                <p style="margin:6px 0 0;font-size:12px;color:var(--gray-600)">
+                  {{ action.note }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p style="font-size:12px;color:var(--gray-400);margin:0">
+            {% translate 'No staff updates yet. Your report is waiting for review.' %}
+          </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">
+          <i class="ti ti-map-pin"></i>{% translate 'Issue location' %}
+        </div>
+
+        {% if report.latitude and report.longitude %}
+        <div class="map-help">
+          <i class="ti ti-info-circle"></i>
+          {% translate 'This map is read-only and shows the location attached to your report.' %}
+        </div>
+        <div
+          id="citizen-detail-map"
+          data-latitude="{{ report.latitude }}"
+          data-longitude="{{ report.longitude }}"
+          data-title="{{ report.title|escape }}"
+          style="height:320px;border-radius:8px;border:1px solid var(--gray-200);overflow:hidden"
+        ></div>
+        {% else %}
+        <div class="empty-state" style="padding:28px 12px">
+          <i class="ti ti-map-off"></i>
+          <p>{% translate 'No map pin was submitted for this report.' %}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if report.latitude and report.longitude %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const mapEl = document.getElementById('citizen-detail-map');
+  if (!mapEl || typeof L === 'undefined') {
+    return;
+  }
+
+  const latitude = Number(mapEl.dataset.latitude);
+  const longitude = Number(mapEl.dataset.longitude);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    return;
+  }
+
+  function escapeHtml(value) {
+    const element = document.createElement('div');
+    element.textContent = value == null ? '' : String(value);
+    return element.innerHTML;
+  }
+
+  const title = mapEl.dataset.title || 'Report location';
+  const map = L.map('citizen-detail-map', {
+    maxZoom: window.ONE_DUMANGAS_MAP_MAX_ZOOM || 16
+  }).setView([latitude, longitude], 15);
+
+  createBaseTileLayer().addTo(map);
+  L.marker([latitude, longitude])
+    .addTo(map)
+    .bindPopup('<strong>' + escapeHtml(title) + '</strong>')
+    .openPopup();
+
+  setTimeout(function () {
+    map.invalidateSize();
+  }, 150);
+});
+</script>
+{% endif %}
+{% endblock %}

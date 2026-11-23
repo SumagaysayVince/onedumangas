@@ -1,0 +1,2770 @@
+msgid ""
+msgstr ""
+"Language: hil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid "\"%(title)s\" validated and forwarded to LGU. The LGU Admin can now act on it."
+msgstr "Nausisa kag napasa sa LGU ang “%(title)s”. Mahimo na ini aksyunan sang LGU Admin."
+
+#, python-format
+msgid "\"%(title)s\" was deleted. Office dashboards and queues have been updated."
+msgstr "Napanas ang “%(title)s”. Na-update na ang mga dashboard kag rekord sang opisina."
+
+#, python-format
+msgid "\"%(title)s\" was rejected."
+msgstr "Ginsikway ang “%(title)s”."
+
+#, python-format
+msgid "%(count)s account"
+msgid_plural "%(count)s accounts"
+msgstr[0] "%(count)s ka account"
+msgstr[1] "%(count)s ka account"
+
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s ka adlaw"
+msgstr[1] "%(count)s ka adlaw"
+
+#, python-format
+msgid "%(count)s request found."
+msgid_plural "%(count)s requests found."
+msgstr[0] "%(count)s ka pangabay ang nakita."
+msgstr[1] "%(count)s ka pangabay ang nakita."
+
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s ka adlaw"
+
+#, python-format
+msgid "%(notification)s — Report #%(report_id)s"
+msgstr "%(notification)s — Report #%(report_id)s"
+
+msgid "(optional)"
+msgstr "(opsyonal)"
+
+msgid "(you)"
+msgstr "(ikaw)"
+
+msgid "A barangay resolution can only be requested for validated reports needing formal action."
+msgstr "Mahimo lang magpangayo sang resolusyon sa barangay para sa nausisa nga report nga nagakinahanglan sang pormal nga aksyon."
+
+msgid "A better community starts with your report."
+msgstr "Sa imo report nagasugod ang mas maayo nga komunidad."
+
+msgid "A better place to start."
+msgstr "Mas maayo nga pagsugod."
+
+msgid "A clear report gives staff a better starting point for their review."
+msgstr "Mas mahapos usisaon sang kawani ang maathag nga report."
+
+msgid "A clearer report."
+msgstr "Mas maathag nga report."
+
+msgid "A few clear details can help your community?s concern reach the right office."
+msgstr "Sa pila ka maathag nga detalye, makaabot ang problema sang inyo komunidad sa husto nga opisina."
+
+msgid "A little preparation goes a long way"
+msgstr "Makabulig ang gamay nga pagpanghanda"
+
+msgid "A password recovery link was emailed to the account holder."
+msgstr "Napadala na sa tag-iya sang account ang link para ma-recover ang password."
+
+msgid "A recovery email was requested recently. Please wait before trying again."
+msgstr "May bag-o nga pangabay para sa email sa pag-recover. Maghulat antes magsulay liwat."
+
+msgid "A shared way forward"
+msgstr "Magbinuligay para sa pag-uswag"
+
+msgid "A user with that username already exists."
+msgstr "May nagagamit na sina nga username."
+
+msgid "Access your reports and community updates."
+msgstr "Tan-awa ang imo mga report kag mga update sa komunidad."
+
+msgid "Account"
+msgstr "Account"
+
+#, python-format
+msgid "Account \"%(username)s\" created."
+msgstr "Nahimo na ang account nga “%(username)s”."
+
+#, python-format
+msgid "Account \"%(username)s\" updated."
+msgstr "Na-update na ang account nga “%(username)s”."
+
+msgid "Account Status - One Dumangas"
+msgstr "Estado sang Account - One Dumangas"
+
+msgid "Account activity"
+msgstr "Aktibidad sa account"
+
+msgid "Account reactivated."
+msgstr "Naaktibo liwat ang account."
+
+msgid "Account role"
+msgstr "Katungdanan sang account"
+
+msgid "Account suspended."
+msgstr "Nasuspinde ang account."
+
+msgid "Account type"
+msgstr "Klase sang account"
+
+msgid "Act now"
+msgstr "Aksyuni subong"
+
+msgid "Action"
+msgstr "Aksyon"
+
+msgid "Action taken"
+msgstr "Ginhimo nga aksyon"
+
+msgid "Actions"
+msgstr "Mga aksyon"
+
+msgid "Active"
+msgstr "Aktibo"
+
+msgid "Active queue"
+msgstr "Mga report nga ginaasikaso"
+
+msgid "Active workload"
+msgstr "Mga buluhaton subong"
+
+msgid "Activity History - One Dumangas"
+msgstr "Rekord sang mga Aksyon - One Dumangas"
+
+msgid "Activity Log"
+msgstr "Rekord sang mga Aksyon"
+
+msgid "Activity Log — One Dumangas"
+msgstr "Rekord sang mga Aksyon — One Dumangas"
+
+msgid "Activity history"
+msgstr "Rekord sang mga aksyon"
+
+msgid "Activity log"
+msgstr "Rekord sang mga aksyon"
+
+msgid "Activity type"
+msgstr "Klase sang aktibidad"
+
+msgid "Add a clear image to help explain your concern."
+msgstr "Magdugang sang maathag nga litrato para mas mapaathag ang problema."
+
+msgid "Admin Dashboard"
+msgstr "Kabilugan nga Tan-aw sang Admin"
+
+msgid "Admin Dashboard - One Dumangas"
+msgstr "Kabilugan nga Tan-aw sang Admin - One Dumangas"
+
+msgid "Admin note (optional)"
+msgstr "Komento sang admin (opsyonal)"
+
+msgid "Admin note:"
+msgstr "Komento sang admin:"
+
+msgid "Alerts"
+msgstr "Mga pahibalo"
+
+msgid "All"
+msgstr "Tanan"
+
+msgid "All Reports"
+msgstr "Tanan nga Report"
+
+msgid "All Reports — One Dumangas"
+msgstr "Tanan nga Report — One Dumangas"
+
+msgid "All accounts"
+msgstr "Tanan nga account"
+
+msgid "All actions taken by barangay officers."
+msgstr "Tanan nga aksyon nga ginhimo sang mga opisyal sang barangay."
+
+msgid "All barangays"
+msgstr "Tanan nga barangay"
+
+msgid "All categories"
+msgstr "Tanan nga kategorya"
+
+msgid "All caught up! No reports pending validation."
+msgstr "Wala na sing report nga kinahanglan usisaon."
+
+msgid "All geotagged reports plotted by priority level. Click a pin to see details."
+msgstr "Ari sa mapa ang tanan nga report nga may pin, suno sa priyoridad. I-click ang pin para makita ang mga detalye."
+
+msgid "All priorities"
+msgstr "Tanan nga priyoridad"
+
+msgid "All reports"
+msgstr "Tanan nga report"
+
+msgid "All roles"
+msgstr "Tanan nga katungdanan"
+
+msgid "All stages"
+msgstr "Tanan nga hugna"
+
+msgid "All statuses"
+msgstr "Tanan nga estado"
+
+msgid "All submissions"
+msgstr "Tanan nga ginpasa"
+
+msgid "Already have an account?"
+msgstr "May account ka na bala?"
+
+msgid "Announcement"
+msgstr "Pahibalo"
+
+msgid "Announcement deleted."
+msgstr "Napanas ang pahibalo."
+
+msgid "Announcement type"
+msgstr "Klase sang pahibalo"
+
+msgid "Announcements"
+msgstr "Mga pahibalo"
+
+msgid "Anonymous"
+msgstr "Wala sing ngalan"
+
+msgid "Another LGU Admin must change your office role."
+msgstr "Kinahanglan nga iban nga admin sang LGU ang magbag-o sang imo katungdanan."
+
+msgid "Apply filters"
+msgstr "Gamita ang mga filter"
+
+msgid "Approval forwards project information to the LGU/MPDO for posting. The LGU updates the original report as work progresses."
+msgstr "Kon maaprubahan, ginapasa ang impormasyon sang proyekto sa LGU/MPDO para ipatik. Gina-update sang LGU ang orihinal nga report samtang nagapadayon ang obra."
+
+msgid "Approved"
+msgstr "Gin-aprubahan"
+
+msgid "Approved Project Details"
+msgstr "Mga Detalye sang Gin-aprubahan nga Proyekto"
+
+msgid "Approved by the Mayor’s Office"
+msgstr "Gin-aprubahan sang Opisina sang Alkalde"
+
+msgid "Approved project name"
+msgstr "Ngalan sang gin-aprubahan nga proyekto"
+
+msgid "Approved project scope or description"
+msgstr "Sakop ukon paglaragway sang gin-aprubahan nga proyekto"
+
+msgid "Approved: Awaiting Project Posting"
+msgstr "Gin-aprubahan: Ginapaabot ang Pagpatik sang Proyekto"
+
+msgid "Approved: Project Posted"
+msgstr "Gin-aprubahan: Ginpatik ang Proyekto"
+
+msgid "April"
+msgstr "Abril"
+
+msgid "August"
+msgstr "Agosto"
+
+msgid "Average resolution time"
+msgstr "Kasagaran nga oras sang pagsolbar"
+
+msgid "Awaiting Mayor Review"
+msgstr "Ginapaabot ang Pag-usisa sang Alkalde"
+
+msgid "Awaiting review"
+msgstr "Ginapaabot nga usisaon"
+
+msgid "Awaiting validation"
+msgstr "Ginapaabot ang pag-usisa"
+
+msgid "Back"
+msgstr "Magbalik"
+
+msgid "Back to All Reports"
+msgstr "Magbalik sa Tanan nga Report"
+
+msgid "Back to Dashboard"
+msgstr "Magbalik sa dashboard"
+
+msgid "Back to Forwarded"
+msgstr "Magbalik sa mga Napasa nga Report"
+
+msgid "Back to LGU Dashboard"
+msgstr "Magbalik sa dashboard sang LGU"
+
+msgid "Back to Mayor Dashboard"
+msgstr "Magbalik sa dashboard sang alkalde"
+
+msgid "Back to Municipal Info"
+msgstr "Magbalik sa impormasyon sang munisipyo"
+
+msgid "Back to Municipal Information"
+msgstr "Magbalik sa Impormasyon sang Munisipyo"
+
+msgid "Back to Pending Reports"
+msgstr "Magbalik sa mga Report nga Ginausisa Pa"
+
+msgid "Back to Rejected"
+msgstr "Magbalik sa mga Ginsikway nga Report"
+
+msgid "Back to Resolutions"
+msgstr "Magbalik sa mga Resolusyon"
+
+msgid "Back to accounts"
+msgstr "Magbalik sa mga account"
+
+msgid "Back to home"
+msgstr "Magbalik sa panguna nga pahina"
+
+msgid "Back to resolutions"
+msgstr "Magbalik sa mga resolusyon"
+
+msgid "Back to sign in"
+msgstr "Magbalik sa pag-sign in"
+
+msgid "Barangay"
+msgstr "Barangay"
+
+msgid "Barangay Dashboard"
+msgstr "Kabilugan nga Tan-aw sang Barangay"
+
+msgid "Barangay Dashboard — One Dumangas"
+msgstr "Kabilugan nga Tan-aw sang Barangay — One Dumangas"
+
+msgid "Barangay Desk"
+msgstr "Opisina sang Barangay"
+
+msgid "Barangay Official"
+msgstr "Opisyal sang Barangay"
+
+msgid "Barangay Resolution Updates"
+msgstr "Mga Update sa Resolusyon sang Barangay"
+
+msgid "Barangay Resolutions"
+msgstr "Mga Resolusyon sang Barangay"
+
+msgid "Barangay Resolutions - One Dumangas"
+msgstr "Mga Resolusyon sang Barangay - One Dumangas"
+
+msgid "Barangay Risk Watch"
+msgstr "Pagsubaybay sa Risgo sa Barangay"
+
+msgid "Barangay Validation Summary"
+msgstr "Sumaryo sang Pag-usisa sang Barangay"
+
+msgid "Barangay activity"
+msgstr "Mga aksyon sang barangay"
+
+msgid "Barangay assessment used in priority scoring."
+msgstr "Ang pagtasa sang barangay ginagamit sa paghatag sang puntos sang priyoridad."
+
+msgid "Barangay not assigned"
+msgstr "Wala sing barangay nga gintalana"
+
+msgid "Barangay not specified"
+msgstr "Wala ginpat-od ang barangay"
+
+msgid "Barangay remark:"
+msgstr "Komento sang barangay:"
+
+msgid "Barangay resolution"
+msgstr "Resolusyon sang barangay"
+
+msgid "Barangay resolution request sent to the concerned barangay."
+msgstr "Napadala na ang pangabay sa kaupod nga barangay."
+
+msgid "Barangay resolution requests"
+msgstr "Mga pangabay para sa resolusyon sang barangay"
+
+msgid "Barangay resolution submitted to the Office of the Mayor."
+msgstr "Napasa na ang resolusyon sang barangay sa Opisina sang Alkalde."
+
+msgid "Barangay resolutions"
+msgstr "Mga resolusyon sang barangay"
+
+msgid "Barangay staff review local details and forward validated concerns to the LGU for assessment and action."
+msgstr "Ginausisa sang kawani sang barangay ang mga detalye kag ginapasa ang napamatud-an nga mga problema sa LGU para sa pagtasa kag aksyon."
+
+msgid "Barangay validation image"
+msgstr "Litrato sang pag-usisa sang barangay"
+
+#, python-format
+msgid "Barangay validation image for %(title)s"
+msgstr "Litrato sang pag-usisa sang barangay para sa %(title)s"
+
+msgid "Barangay validation remark:"
+msgstr "Komento sa pag-usisa sang barangay:"
+
+#, python-format
+msgid "Barangay verification evidence for %(title)s"
+msgstr "Ebidensya sang pag-usisa sang barangay para sa %(title)s"
+
+msgid "Barangay verification photo"
+msgstr "Litrato sang pag-usisa sang barangay"
+
+msgid "Barangays"
+msgstr "Mga barangay"
+
+msgid "Beneficiaries"
+msgstr "Mga benepisyaryo"
+
+msgid "Brgy. review"
+msgstr "Pag-usisa sang barangay"
+
+msgid "Brgy. validates"
+msgstr "Ginausisa sang barangay"
+
+msgid "Brief title of the issue"
+msgstr "Malip-ot nga titulo sang problema"
+
+msgid "Browse image"
+msgstr "Magpili sang litrato"
+
+msgid "Budget"
+msgstr "Badyet"
+
+msgid "Cancel"
+msgstr "Kanselahon"
+
+msgid "Category"
+msgstr "Kategorya"
+
+msgid "Category Weight"
+msgstr "Bug-at sang Kategorya"
+
+msgid "Change"
+msgstr "Ilisi"
+
+msgid "Change Password - One Dumangas"
+msgstr "Ilisi ang Password - One Dumangas"
+
+msgid "Change my password"
+msgstr "Ilisi ang akon password"
+
+msgid "Check Your Email - One Dumangas"
+msgstr "Tan-awa ang Imo Email - One Dumangas"
+
+msgid "Check your email"
+msgstr "Tan-awa ang imo email"
+
+msgid "Choose New Password - One Dumangas"
+msgstr "Magpili sang Bag-o nga Password - One Dumangas"
+
+msgid "Choose a category"
+msgstr "Magpili sang kategorya"
+
+msgid "Choose a password that only you know."
+msgstr "Magpili sang password nga ikaw lang ang nakahibalo."
+
+msgid "Choose account type"
+msgstr "Pilia ang klase sang account"
+
+msgid "Choose an allowed status from the current workflow step."
+msgstr "Pilia ang ginatugutan nga estado para sa kasamtangan nga tikang."
+
+msgid "Choose one image file."
+msgstr "Magpili sang isa ka litrato."
+
+msgid "Choose the announcement type first. The form will show the matching template fields."
+msgstr "Pilia anay ang klase sang pahibalo. Makita sa form ang nagakaigo nga mga field."
+
+msgid "Choose the barangay and add a nearby landmark, street, or map pin to help identify the site."
+msgstr "Pilia ang barangay kag idugang ang malapit nga tanda, dalan, ukon pin sa mapa para makilala ang lugar."
+
+msgid "Choose the closest category."
+msgstr "Pilia ang pinakanagakaigo nga kategorya."
+
+msgid "Choose your new password"
+msgstr "Magpili sang imo bag-o nga password"
+
+msgid "Citizen"
+msgstr "Pumuluyo"
+
+msgid "Citizen Portal"
+msgstr "Portal sang Pumuluyo"
+
+msgid "Citizen submits"
+msgstr "Nagapasa ang pumuluyo"
+
+#, python-format
+msgid "Citizen-submitted evidence for %(title)s"
+msgstr "Ebidensya nga ginpasa sang pumuluyo para sa %(title)s"
+
+msgid "Citizen-submitted photo"
+msgstr "Litrato nga ginpasa sang pumuluyo"
+
+msgid "Clear"
+msgstr "Kuhaa"
+
+msgid "Clear pin"
+msgstr "Kuhaa ang pin"
+
+msgid "Click on the map or use your current location to drop a pin."
+msgstr "I-click ang mapa ukon gamita ang imo kasamtangan nga lokasyon para magbutang sang pin."
+
+msgid "Click on the map to drop a pin."
+msgstr "I-click ang mapa para magbutang sang pin."
+
+msgid "Click to upload"
+msgstr "I-click para mag-upload"
+
+msgid "Close menu"
+msgstr "Sirad-i ang menu"
+
+msgid "Close navigation menu"
+msgstr "Sirad-i ang menu"
+
+msgid "Closed reports"
+msgstr "Mga nasirad-an nga report"
+
+msgid "Completed"
+msgstr "Natapos"
+
+msgid "Completion"
+msgstr "Pagtapos"
+
+msgid "Completion date cannot be earlier than the target start date."
+msgstr "Indi mahimo nga mas temprano ang petsa sang pagtapos sangsa target nga pagsugod."
+
+msgid "Computed score"
+msgstr "Ginkalkula nga iskor"
+
+msgid "Concerned barangay"
+msgstr "Kaupod nga barangay"
+
+msgid "Concerned barangay or coverage area"
+msgstr "Kaupod nga barangay ukon lugar nga sakop"
+
+msgid "Concerned barangay or venue"
+msgstr "Kaupod nga barangay ukon lugar"
+
+msgid "Concerns involving delayed, incomplete, abandoned, or improperly implemented municipal development projects."
+msgstr "Mga problema sa mga proyekto sang munisipyo nga nalangan, wala matapos, ginpabay-an, ukon wala napatuman sing husto."
+
+msgid "Confirm each report is real, accurate, and within your jurisdiction before forwarding to the LGU."
+msgstr "Siguruha nga matuod, husto, kag sakop sang inyo barangay ang kada report antes ipasa sa LGU."
+
+msgid "Confirm password"
+msgstr "Kumpirmaha ang password"
+
+msgid "Confirm the report is real, accurate, and within your barangay. Enter your full name and a verification remark before submitting."
+msgstr "Siguruha nga matuod kag husto ang report kag sakop sang inyo barangay ang lugar. Isulat ang imo bug-os nga ngalan kag ang komento sa pag-usisa antes magpasa."
+
+msgid "Contact"
+msgstr "Kontaka"
+
+msgid "Contact person or office"
+msgstr "Tawo ukon opisina nga makontak"
+
+msgid "Continue as guest"
+msgstr "Magpadayon bilang bisita"
+
+msgid "Coordinates"
+msgstr "Mga coordinate"
+
+msgid "Could not get your current location."
+msgstr "Indi makuha ang imo kasamtangan nga lokasyon."
+
+msgid "Coverage"
+msgstr "Sakop"
+
+msgid "Create Account"
+msgstr "Maghimo sang Account"
+
+msgid "Create Account - One Dumangas"
+msgstr "Maghimo sang Account - One Dumangas"
+
+msgid "Create Municipal Information"
+msgstr "Maghimo sang Impormasyon sang Munisipyo"
+
+msgid "Create a citizen account"
+msgstr "Maghimo sang account sang pumuluyo"
+
+msgid "Create account"
+msgstr "Maghimo sang account"
+
+msgid "Create an LGU Admin, Barangay Official, or Office of the Mayor account. Barangay Officials must have a barangay assigned."
+msgstr "Maghimo sang account para sa Admin sang LGU, Opisyal sang Barangay, ukon Opisina sang Alkalde. Kinahanglan may gintalana nga barangay ang mga opisyal sang barangay."
+
+msgid "Create an account"
+msgstr "Maghimo sang account"
+
+msgid "Create citizen account"
+msgstr "Maghimo sang account sang pumuluyo"
+
+msgid "Create first post"
+msgstr "Maghimo sang una nga post"
+
+msgid "Create municipal programs, events, and project updates for citizens."
+msgstr "Magpatik sang mga programa, aktibidad, kag update sa proyekto para sa mga pumuluyo."
+
+msgid "Create post"
+msgstr "Maghimo sang post"
+
+msgid "Create your account"
+msgstr "Maghimo sang imo account"
+
+msgid "Critical"
+msgstr "Kritikal"
+
+msgid "Critical active reports"
+msgstr "Aktibo nga kritikal nga mga report"
+
+msgid "Current document"
+msgstr "Kasamtangan nga dokumento"
+
+msgid "Current password"
+msgstr "Kasamtangan nga password"
+
+msgid "Current photo evidence"
+msgstr "Kasamtangan nga litrato nga ebidensya"
+
+msgid "Current status"
+msgstr "Kasamtangan nga estado"
+
+msgid "Currently"
+msgstr "Kasamtangan"
+
+msgid "Currently handled"
+msgstr "Ginaasikaso subong"
+
+msgid "Dark mode"
+msgstr "Madulom nga tema"
+
+msgid "Dashboard"
+msgstr "Kabilugan nga Tan-aw"
+
+msgid "Dashboard — One Dumangas"
+msgstr "Dashboard — One Dumangas"
+
+msgid "Date"
+msgstr "Petsa"
+
+msgid "Date & time"
+msgstr "Petsa kag oras"
+
+msgid "Date / schedule"
+msgstr "Petsa / iskedyul"
+
+msgid "Date Posted"
+msgstr "Petsa sang Pagpatik"
+
+msgid "Date decided"
+msgstr "Petsa sang desisyon"
+
+msgid "Date filed"
+msgstr "Petsa sang pagpasa"
+
+msgid "December"
+msgstr "Disyembre"
+
+msgid "Decision"
+msgstr "Desisyon"
+
+msgid "Decision remarks"
+msgstr "Komento sa desisyon"
+
+msgid "Delete"
+msgstr "Panason"
+
+#, python-format
+msgid "Delete %(title)s"
+msgstr "Panason ang %(title)s"
+
+msgid "Delete report"
+msgstr "Panason ang report"
+
+msgid "Delete this item?"
+msgstr "Panason ini?"
+
+msgid "Delete this municipal information post?"
+msgstr "Panason ini nga post sang munisipyo?"
+
+msgid "Delete this report? This will remove it from office dashboards and queues."
+msgstr "Panason ini nga report? Madula ini sa mga dashboard kag rekord sang opisina."
+
+msgid "Denied"
+msgstr "Ginsikway"
+
+msgid "Denied by the Mayor’s Office"
+msgstr "Ginsikway sang Opisina sang Alkalde"
+
+msgid "Describe the issue in detail..."
+msgstr "Ilaragway sing detalyado ang problema..."
+
+msgid "Describe the issue, choose a category, and pin the location on the map."
+msgstr "Ilaragway ang problema, magpili sang kategorya, kag butangi sang pin ang lugar sa mapa."
+
+msgid "Describe what happened, when you noticed it, and who is affected."
+msgstr "Ilaragway kon ano ang natabo, san-o mo ini natalupangdan, kag sin-o ang apektado."
+
+msgid "Describe what you see"
+msgstr "Ilaragway ang imo nakita"
+
+msgid "Description"
+msgstr "Paglaragway"
+
+msgid "Details"
+msgstr "Mga detalye"
+
+msgid "Deterioration or structural problems involving roads, bridges, and transportation infrastructure requiring municipal intervention."
+msgstr "Pagkaguba ukon problema sa estruktura sang mga dalan, taytay, kag iban pa nga imprastraktura sa transportasyon nga kinahanglan aksyunan sang munisipyo."
+
+msgid "Development Project"
+msgstr "Proyekto para sa Pag-uswag"
+
+msgid "Distribution"
+msgstr "Pagbahin"
+
+msgid "Draft"
+msgstr "Burador"
+
+msgid "Each request appears in one stage. Approval sends the project to the LGU/MPDO for posting; the original report remains in its own work status."
+msgstr "Makita ang kada pangabay sa kasamtangan nga hugna sini. Kon maaprubahan, ipasa ang proyekto sa LGU/MPDO para ipatik. May kaugalingon gihapon nga estado ang orihinal nga report."
+
+msgid "Earlier decisions and revisions may be incomplete. This entry preserves the available saved record."
+msgstr "Posible nga kulang ang nauna nga mga desisyon kag rebisyon. Ari sa sini nga rekord ang mga detalye nga natipigan."
+
+msgid "Edit"
+msgstr "I-edit"
+
+msgid "Edit Account"
+msgstr "I-edit ang Account"
+
+msgid "Edit Municipal Information"
+msgstr "I-edit ang Impormasyon sang Munisipyo"
+
+msgid "Edit Report"
+msgstr "I-edit ang Report"
+
+msgid "Edit account"
+msgstr "I-edit ang account"
+
+msgid "Edit pending report"
+msgstr "I-edit ang report nga ginapaabot pa"
+
+msgid "Edit post"
+msgstr "I-edit ang post"
+
+msgid "Edit report"
+msgstr "I-edit ang report"
+
+msgid "Edit staff account"
+msgstr "I-edit ang account sang kawani"
+
+#, python-format
+msgid "Edit staff account %(username)s"
+msgstr "I-edit ang account ni %(username)s"
+
+msgid "Elevated"
+msgstr "Mas mataas"
+
+msgid "Email"
+msgstr "Email"
+
+#, python-format
+msgid "Email a recovery link to the saved address for %(username)s. The account holder chooses their new password. The link expires after one hour."
+msgstr "Ipadala ang link sa natipigan nga email ni %(username)s. Ang tag-iya sang account ang magapili sang bag-o nga password. Maga-expire ang link pagkatapos sang isa ka oras."
+
+msgid "Email address"
+msgstr "Email address"
+
+msgid "Email me municipal updates"
+msgstr "Ipadala sa akon email ang mga update sang munisipyo"
+
+msgid "Email sent"
+msgstr "Napadala ang email"
+
+msgid "Enable JavaScript to use the map, or enter a location description above."
+msgstr "I-enable ang JavaScript para magamit ang mapa, ukon ilaragway ang lugar sa ibabaw."
+
+msgid "End time"
+msgstr "Oras sang pagtapos"
+
+msgid "End time must be later than start time."
+msgstr "Dapat mas ulihi ang oras sang pagtapos sangsa pagsugod."
+
+msgid "Enter a number."
+msgstr "Magbutang sang numero."
+
+msgid "Enter a valid date."
+msgstr "Magbutang sang balido nga petsa."
+
+msgid "Enter a valid email address."
+msgstr "Magbutang sang balido nga email address."
+
+msgid "Enter a valid time."
+msgstr "Magbutang sang balido nga oras."
+
+msgid "Enter a valid username. This value may contain only English letters, numbers, and @/./+/-/_ characters."
+msgstr "Magbutang sang balido nga username. Gumamit lang sang mga letra sa Ingles, numero, kag @/./+/-/_."
+
+msgid "Enter a valid username. This value may contain only letters, numbers, and @/./+/-/_ characters."
+msgstr "Magbutang sang balido nga username. Gumamit lang sang mga letra, numero, kag @/./+/-/_."
+
+msgid "Enter the email address saved on your account. We will send a recovery link if the account is eligible."
+msgstr "Isulod ang email address nga naka-save sa imo account. Magapadala kami sang link kon mahimo ma-recover ang account."
+
+msgid "Enter the same password as before, for verification."
+msgstr "Isulod liwat ang amo man nga password para makumpirmar."
+
+msgid "Enter your current password and choose a new one."
+msgstr "Isulod ang kasamtangan nga password kag magpili sang bag-o."
+
+msgid "Enter your current password to save account changes."
+msgstr "Isulod ang imo kasamtangan nga password para ma-save ang mga pagbag-o sa account."
+
+msgid "Enter your password"
+msgstr "Isulod ang imo password"
+
+msgid "Enter your username"
+msgstr "Isulod ang imo username"
+
+msgid "Environmental Management & Coastal Protection"
+msgstr "Pagdumala sang Palibot kag Pagprotektar sang Baybayon"
+
+msgid "Estimated budget"
+msgstr "Ginabanta nga badyet"
+
+msgid "Event"
+msgstr "Aktibidad"
+
+msgid "Event date"
+msgstr "Petsa sang aktibidad"
+
+msgid "Event description"
+msgstr "Paglaragway sang aktibidad"
+
+msgid "Event title"
+msgstr "Titulo sang aktibidad"
+
+msgid "Existing saved record"
+msgstr "Nauna nga narekord"
+
+msgid "Explain the concern, how it affects the area, and attach a photo when safe. Leave out sensitive personal information."
+msgstr "Ipaathag ang problema kag ang epekto sini sa lugar. Maglakip sang litrato kon luwas. Indi maglakip sang sensitibo nga personal nga impormasyon."
+
+msgid "February"
+msgstr "Pebrero"
+
+msgid "Fields marked"
+msgstr "Ang mga field nga may marka nga"
+
+msgid "Filter"
+msgstr "Salain"
+
+msgid "Filter by category"
+msgstr "Salain suno sa kategorya"
+
+msgid "Filter, search, and manage all submitted reports sorted by priority."
+msgstr "Salain, pangitaa, kag dumalaa ang mga ginpasa nga report suno sa priyoridad."
+
+msgid "First name"
+msgstr "Ngalan"
+
+msgid "Flood Control & Drainage Development"
+msgstr "Pagkontrol sang Baha kag Pagpauswag sang Agianan sang Tubig"
+
+msgid "For citizens who want to follow their reports."
+msgstr "Para sa mga pumuluyo nga gusto magsubaybay sang ila mga report."
+
+msgid "For citizens, barangay staff, and municipal offices."
+msgstr "Para sa mga pumuluyo, kawani sang barangay, kag mga opisina sang munisipyo."
+
+msgid "For immediate danger, contact emergency services."
+msgstr "Kon may gilayon nga peligro, kontaka ang mga serbisyo para sa emerhensiya."
+
+msgid "For non-emergency municipal concerns."
+msgstr "Para sa mga problema sa munisipyo nga indi emerhensiya."
+
+msgid "For publication"
+msgstr "Para sa pagpatik"
+
+msgid "Forgot password?"
+msgstr "Nalimtan ang password?"
+
+msgid "Forgot your password?"
+msgstr "Nalimtan mo bala ang imo password?"
+
+msgid "Formal Action Resolution"
+msgstr "Resolusyon para sa Pormal nga Aksyon"
+
+msgid "Former user"
+msgstr "Daang user"
+
+msgid "Forwarded"
+msgstr "Napasa"
+
+msgid "Forwarded Reports — One Dumangas"
+msgstr "Mga Napasa nga Report — One Dumangas"
+
+msgid "Forwarded by Barangay"
+msgstr "Napasa sang Barangay"
+
+msgid "Forwarded reports"
+msgstr "Mga napasa nga report"
+
+msgid "Forwarded to LGU"
+msgstr "Napasa sa LGU"
+
+msgid "Frequency Factor"
+msgstr "Kadayon sang Pagreport"
+
+msgid "From"
+msgstr "Halin sa"
+
+msgid "Funding remarks"
+msgstr "Mga komento sa pondo"
+
+msgid "Funding/status remarks"
+msgstr "Mga komento parte sa pondo ukon estado"
+
+msgid "Geotagged Coverage"
+msgstr "Sakop sang mga Report nga May Pin"
+
+msgid "Give your concern a short, clear title"
+msgstr "Hatagi sang malip-ot kag maathag nga titulo ang problema"
+
+msgid "Go to validate reports"
+msgstr "Magkadto sa pag-usisa sang mga report"
+
+msgid "Guest Report - One Dumangas"
+msgstr "Report sang Bisita - One Dumangas"
+
+msgid "Guest report submitted successfully. Barangay staff will review it."
+msgstr "Napasa na ang report sang bisita. Usisaon ini sang kawani sang barangay."
+
+msgid "Guest reporter"
+msgstr "Bisita"
+
+msgid "Guest submission"
+msgstr "Report sang bisita"
+
+msgid "Guest submissions have no personal dashboard history."
+msgstr "Wala sing personal nga rekord sa dashboard ang mga report sang bisita."
+
+msgid "Guest submissions won’t appear in a personal report history."
+msgstr "Indi makita ang mga report sang bisita sa personal nga rekord sang mga report."
+
+msgid "Have the useful details ready."
+msgstr "Ihanda ang importante nga mga detalye."
+
+msgid "Help us find the right place."
+msgstr "Buligi kami nga makita ang husto nga lugar."
+
+msgid "Here's what's happening in Dumangas today."
+msgstr "Ari ang nagakatabo sa Dumangas subong."
+
+msgid "Hide barangays"
+msgstr "Tagua ang mga barangay"
+
+msgid "Hide options"
+msgstr "Tagua ang mga opsyon"
+
+msgid "High"
+msgstr "Mataas"
+
+msgid "High Impact (3)"
+msgstr "Mataas nga Epekto (3)"
+
+msgid "High Risk"
+msgstr "Mataas ang Risgo"
+
+msgid "High or critical unresolved reports"
+msgstr "Mga report nga wala pa masolbar kag mataas ukon kritikal ang priyoridad"
+
+msgid "High priority or repeated similar reports in the same barangay/category."
+msgstr "Mataas ang priyoridad ukon sulitsulit ang pareho nga report sa amo man nga barangay kag kategorya."
+
+msgid "High-Risk Active"
+msgstr "Aktibo nga mga Report nga Mataas ang Risgo"
+
+msgid "Home"
+msgstr "Panguna nga pahina"
+
+msgid "How it works"
+msgstr "Paano ini nagagana"
+
+msgid "If an eligible account matches that email address, a recovery link will be sent. Check your spam folder too. The link expires after one hour."
+msgstr "Kon may account nga mahimo ma-recover gamit ina nga email, may ipadala nga link. Tan-awa man ang spam folder. Maga-expire ang link pagkatapos sang isa ka oras."
+
+msgid "If there is immediate danger, contact the appropriate emergency services. Stay safe and do not enter a hazardous area to document a concern."
+msgstr "Kon may gilayon nga peligro, kontaka ang nagakaigo nga serbisyo para sa emerhensiya. Maghalong kag indi magsulod sa delikado nga lugar para magkuha sang ebidensya."
+
+msgid "If there is immediate danger, contact the appropriate emergency services. Stay safe when documenting a concern."
+msgstr "Kon may gilayon nga peligro, kontaka ang nagakaigo nga serbisyo para sa emerhensiya. Maghalong kon nagakuha sang ebidensya."
+
+msgid "If you recently requested a link, please wait before requesting another. If you cannot access your saved email address, contact the LGU support office for a verified recovery request."
+msgstr "Kon nagpangayo ka lang sang link, maghulat antes magpangayo liwat. Kon indi mo mabuksan ang imo email, kontaka ang LGU support office para sa beripikado nga pag-recover."
+
+msgid "Illustration of a damaged road in a Philippine community"
+msgstr "Laragway sang guba nga dalan sa isa ka komunidad sa Pilipinas"
+
+msgid "Image"
+msgstr "Litrato"
+
+msgid "Impact"
+msgstr "Epekto"
+
+msgid "Inactive"
+msgstr "Indi aktibo"
+
+msgid "Info"
+msgstr "Impormasyon"
+
+msgid "Invalid username or password."
+msgstr "Sala ang username ukon password."
+
+msgid "Issue location"
+msgstr "Lugar sang problema"
+
+msgid "January"
+msgstr "Enero"
+
+msgid "July"
+msgstr "Hulyo"
+
+msgid "June"
+msgstr "Hunyo"
+
+#, python-format
+msgid "Keep current status (%(status)s)"
+msgstr "Tipigi ang kasamtangan nga estado (%(status)s)"
+
+msgid "Know what happens next"
+msgstr "Hibalua ang masunod nga tikang"
+
+msgid "LGU Admin"
+msgstr "Admin sang LGU"
+
+msgid "LGU Status"
+msgstr "Estado sa LGU"
+
+msgid "LGU acts"
+msgstr "Nagaaksyon ang LGU"
+
+msgid "LGU follow-up needed"
+msgstr "Kinahanglan sang aksyon halin sa LGU"
+
+msgid "LGU operations"
+msgstr "Mga buluhaton sang LGU"
+
+msgid "LGU request"
+msgstr "Pangabay sang LGU"
+
+msgid "LGU request updated"
+msgstr "Na-update ang pangabay sang LGU"
+
+msgid "LGU staff will see this name on the validated report."
+msgstr "Makita sang kawani sang LGU ini nga ngalan sa nausisa nga report."
+
+msgid "Landmark, street, or purok"
+msgstr "Tanda, dalan, ukon purok"
+
+msgid "Last Update"
+msgstr "Katapusan nga Update"
+
+msgid "Last name"
+msgstr "Apelyido"
+
+msgid "Latest municipal programs, events, and project updates from the LGU of Dumangas."
+msgstr "Pinakabag-o nga mga programa, aktibidad, kag update sa proyekto halin sa LGU sang Dumangas."
+
+msgid "Less than 1 day"
+msgstr "Wala pa sing 1 ka adlaw"
+
+msgid "Level"
+msgstr "Lebel"
+
+msgid "Light mode"
+msgstr "Masanag nga tema"
+
+msgid "Locating..."
+msgstr "Ginapangita ang lokasyon..."
+
+msgid "Location"
+msgstr "Lugar"
+
+msgid "Location Impact"
+msgstr "Epekto sa Lugar"
+
+msgid "Location description"
+msgstr "Paglaragway sang lugar"
+
+msgid "Location not found. Try a more specific address or landmark."
+msgstr "Wala nakita ang lugar. Sulayi ang mas eksakto nga address ukon tanda."
+
+msgid "Location permission was denied. Please allow location access in your browser."
+msgstr "Wala gintugutan ang paggamit sang lokasyon. Tuguti ang access sa lokasyon sa imo browser."
+
+msgid "Location pinned:"
+msgstr "Nabutangan na sang pin:"
+
+msgid "Location request timed out. Please try again."
+msgstr "Naubos ang oras sa pagpangita sang lokasyon. Sulayi liwat."
+
+msgid "Location search failed. Please try again."
+msgstr "Wala nagmadinalag-on ang pagpangita sang lugar. Sulayi liwat."
+
+msgid "Log"
+msgstr "Rekord"
+
+msgid "Logout"
+msgstr "Mag-sign out"
+
+msgid "Long-term flooding problems requiring municipal drainage improvements, flood-control structures, or major rehabilitation."
+msgstr "Malawig nga problema sa pagbaha nga nagakinahanglan sang pagpaayo sang kanal, mga estruktura batok sa baha, ukon daku nga pagpaayo."
+
+msgid "Low"
+msgstr "Manubo"
+
+msgid "Low Impact (1)"
+msgstr "Manubo nga Epekto (1)"
+
+msgid "MPDO remarks / reason for request"
+msgstr "Komento sang MPDO / rason sang pangabay"
+
+msgid "MPDO remarks / reason for request:"
+msgstr "Komento sang MPDO / rason sang pangabay:"
+
+msgid "MPDO remarks / reason for requesting resolution"
+msgstr "Komento sang MPDO / rason sang pagpangayo sang resolusyon"
+
+msgid "MPDO remarks / reason:"
+msgstr "Komento sang MPDO / rason:"
+
+msgid "Main navigation"
+msgstr "Panguna nga nabigasyon"
+
+msgid "Major structural deterioration, rehabilitation, or development needs involving municipal public buildings and essential service facilities."
+msgstr "Daku nga halit ukon kinahanglanon sa pagpaayo ukon pagpauswag sang mga pampubliko nga bilding kag importante nga mga pasilidad sang munisipyo."
+
+msgid "Manage Municipal Information"
+msgstr "Dumalaa ang Impormasyon sang Munisipyo"
+
+msgid "Manage your personal details and email notification preferences. Enter your current password to save changes."
+msgstr "Dumalaa ang imo personal nga mga detalye kag mga gusto nga pahibalo sa email. Isulod ang kasamtangan nga password para ma-save ang mga pagbag-o."
+
+msgid "Map"
+msgstr "Mapa"
+
+msgid "Map View — One Dumangas"
+msgstr "Mapa — One Dumangas"
+
+msgid "Map of Dumangas"
+msgstr "Mapa sang Dumangas"
+
+msgid "Map view"
+msgstr "Mapa"
+
+msgid "March"
+msgstr "Marso"
+
+msgid "Mark all as read"
+msgstr "Markahi bilang nabasa na ang tanan"
+
+msgid "May"
+msgstr "Mayo"
+
+msgid "Mayor decision"
+msgstr "Desisyon sang alkalde"
+
+msgid "Mayor decision notifications"
+msgstr "Mga pahibalo sa desisyon sang alkalde"
+
+msgid "Mayor decision saved and the concerned barangay can now view the status."
+msgstr "Natipigan ang desisyon sang alkalde kag makita na sang kaupod nga barangay ang estado."
+
+msgid "Mayor remarks:"
+msgstr "Komento sang alkalde:"
+
+msgid "Mayor's Office"
+msgstr "Opisina sang Alkalde"
+
+msgid "Mayor-Approved Projects"
+msgstr "Mga Proyekto nga Gin-aprubahan sang Alkalde"
+
+msgid "Medium"
+msgstr "Kasagaran"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Moderate"
+msgstr "Kasagaran"
+
+msgid "Moderate Impact (2)"
+msgstr "Kasagaran nga Epekto (2)"
+
+msgid "Monitor"
+msgstr "Subaybayan"
+
+msgid "Municipal Announcements - One Dumangas"
+msgstr "Mga Pahibalo sang Munisipyo - One Dumangas"
+
+msgid "Municipal Announcements for Your Barangay"
+msgstr "Mga Pahibalo sang Munisipyo para sa Inyo Barangay"
+
+msgid "Municipal Development Project Implementation"
+msgstr "Pagpatuman sang mga Proyekto para sa Pag-uswag sang Munisipyo"
+
+msgid "Municipal Info"
+msgstr "Impormasyon sang Munisipyo"
+
+msgid "Municipal Information"
+msgstr "Impormasyon sang Munisipyo"
+
+msgid "Municipal Information - One Dumangas"
+msgstr "Impormasyon sang Munisipyo - One Dumangas"
+
+msgid "Municipal info"
+msgstr "Impormasyon sang munisipyo"
+
+msgid "Municipal information"
+msgstr "Impormasyon sang munisipyo"
+
+#, python-format
+msgid "Municipal information published. Email notifications sent to %(count)s user(s)."
+msgstr "Napatik ang impormasyon sang munisipyo. Napadala ang pahibalo sa %(count)s ka user."
+
+msgid "Municipal information saved as draft."
+msgstr "Natipigan bilang burador ang impormasyon sang munisipyo."
+
+#, python-format
+msgid "Municipal information saved, but email notification failed: %(error)s"
+msgstr "Natipigan ang impormasyon sang munisipyo, pero wala napadala ang pahibalo sa email: %(error)s"
+
+#, python-format
+msgid "Municipal information updated, but email notification failed: %(error)s"
+msgstr "Na-update ang impormasyon sang munisipyo, pero wala napadala ang pahibalo sa email: %(error)s"
+
+msgid "Municipal information updated."
+msgstr "Na-update ang impormasyon sang munisipyo."
+
+#, python-format
+msgid "Municipal information updated. Email notifications sent to %(count)s user(s)."
+msgstr "Na-update ang impormasyon sang munisipyo. Napadala ang pahibalo sa %(count)s ka user."
+
+msgid "Municipal performance"
+msgstr "Pagganap sang munisipyo"
+
+msgid "Municipal report queue for Dumangas, Iloilo."
+msgstr "Rekord sang mga report para sa munisipyo sang Dumangas, Iloilo."
+
+msgid "Municipal updates"
+msgstr "Mga update sang munisipyo"
+
+msgid "Municipality of Dumangas · Report Center"
+msgstr "Munisipalidad sang Dumangas · Sentro sang Pagreport"
+
+msgid "Municipality-wide"
+msgstr "Bug-os nga munisipyo"
+
+msgid "Municipality-wide / All Barangays"
+msgstr "Bug-os nga munisipyo / Tanan nga barangay"
+
+msgid "My Account - One Dumangas"
+msgstr "Akong Account - One Dumangas"
+
+msgid "My Reports"
+msgstr "Akong mga report"
+
+msgid "My Reports — One Dumangas"
+msgstr "Akong mga Report — One Dumangas"
+
+msgid "My account"
+msgstr "Akong account"
+
+msgid "My dashboard"
+msgstr "Akong dashboard"
+
+msgid "My recent reports"
+msgstr "Akong pinakabag-o nga mga report"
+
+msgid "My reports"
+msgstr "Akong mga report"
+
+msgid "Navigation"
+msgstr "Nabigasyon"
+
+msgid "New"
+msgstr "Bag-o"
+
+msgid "New password"
+msgstr "Bag-o nga password"
+
+msgid "New password confirmation"
+msgstr "Pagkumpirmar sang bag-o nga password"
+
+msgid "New post"
+msgstr "Bag-o nga post"
+
+msgid "New report"
+msgstr "Bag-o nga report"
+
+msgid "New report awaiting review"
+msgstr "Bag-o nga report nga ginapaabot nga usisaon"
+
+msgid "New reports and follow-up reminders for your office."
+msgstr "Mga bag-o nga report kag pahanumdom para sa inyo opisina."
+
+msgid "New status"
+msgstr "Bag-o nga estado"
+
+msgid "New to One Dumangas?"
+msgstr "Bag-o sa One Dumangas?"
+
+msgid "Next"
+msgstr "Masunod"
+
+msgid "No account activity recorded yet."
+msgstr "Wala pa sing narekord nga aktibidad sa account."
+
+msgid "No account needed. Your concern still matters."
+msgstr "Mahimo ka magreport bisan wala sing account."
+
+msgid "No accounts match your filters."
+msgstr "Wala sing account nga nagatugma sa imo mga filter."
+
+msgid "No active barangay risk items."
+msgstr "Wala sing aktibo nga risgo nga narekord sa barangay."
+
+msgid "No active priority reports."
+msgstr "Wala sing aktibo nga report nga dapat unahon."
+
+msgid "No activity recorded yet."
+msgstr "Wala pa sing aksyon nga narekord."
+
+msgid "No announcements at this time."
+msgstr "Wala sing pahibalo subong."
+
+msgid "No announcements at this time. Check back later."
+msgstr "Wala sing pahibalo subong. Magbalik sa ulihi."
+
+msgid "No barangay"
+msgstr "Wala sing barangay"
+
+msgid "No barangay resolution requests yet."
+msgstr "Wala pa sing pangabay para sa resolusyon sang barangay."
+
+msgid "No barangay verification photo."
+msgstr "Wala sing litrato sang pag-usisa sang barangay."
+
+msgid "No barangay was recorded for this report."
+msgstr "Wala sing barangay nga narekord para sa sini nga report."
+
+msgid "No changes to save."
+msgstr "Wala sing pagbag-o nga i-save."
+
+msgid "No citizen-submitted photo."
+msgstr "Wala sing litrato nga ginpasa sang pumuluyo."
+
+msgid "No description provided."
+msgstr "Wala sing ginhatag nga paglaragway."
+
+msgid "No forwarded reports yet."
+msgstr "Wala pa sing napasa nga report."
+
+msgid "No location pinned yet"
+msgstr "Wala pa sing pin sa mapa"
+
+msgid "No map coordinates were provided."
+msgstr "Wala sing ginhatag nga mga coordinate sa mapa."
+
+msgid "No map pin submitted"
+msgstr "Wala sing ginpasa nga pin sa mapa"
+
+msgid "No map pin was submitted for this report."
+msgstr "Wala sing ginpasa nga pin sa mapa para sini nga report."
+
+msgid "No matching barangays."
+msgstr "Wala sing barangay nga nagatugma."
+
+msgid "No municipal announcements are currently assigned to your barangay."
+msgstr "Wala pa sing pahibalo ang munisipyo para sa inyo barangay."
+
+msgid "No municipal information posts yet."
+msgstr "Wala pa sing impormasyon sang munisipyo nga ginpatik."
+
+msgid "No recovery email"
+msgstr "Wala sing email sa pag-recover"
+
+msgid "No rejected reports."
+msgstr "Wala sing ginsikway nga report."
+
+msgid "No repeated related reports are currently recorded."
+msgstr "Wala sing sulitsulit nga report nga may kaangtanan nga narekord subong."
+
+msgid "No report activity recorded yet."
+msgstr "Wala pa sing narekord nga aksyon sa report."
+
+msgid "No report categories recorded yet."
+msgstr "Wala pa sing narekord nga kategorya sang report."
+
+msgid "No report notifications."
+msgstr "Wala sing pahibalo sa report."
+
+msgid "No report statuses recorded yet."
+msgstr "Wala pa sing narekord nga estado sang report."
+
+msgid "No reports match your filters."
+msgstr "Wala sing report nga nagatugma sa imo mga filter."
+
+msgid "No reports waiting for LGU action right now. All forwarded reports have been processed."
+msgstr "Wala sing report nga nagahulat sang aksyon sang LGU. Naproseso na ang tanan nga napasa."
+
+msgid "No reports yet."
+msgstr "Wala pa sing report."
+
+msgid "No resolution number"
+msgstr "Wala sing numero sang resolusyon"
+
+msgid "No resolutions match these filters."
+msgstr "Wala sing resolusyon nga nagatugma sa mga filter."
+
+msgid "No review activity recorded yet."
+msgstr "Wala pa sing narekord nga pag-usisa."
+
+msgid "No staff updates yet. Your report is waiting for review."
+msgstr "Wala pa sing update halin sa kawani. Ginahulat pa nga usisaon ang imo report."
+
+msgid "No unread report notifications."
+msgstr "Wala sing pahibalo sa report nga wala pa mabasa."
+
+msgid "Not assessed"
+msgstr "Wala natasa"
+
+msgid "Not assessed yet"
+msgstr "Wala pa natasa"
+
+msgid "Not assigned"
+msgstr "Wala gin-talana"
+
+msgid "Not available"
+msgstr "Wala"
+
+msgid "Not recorded"
+msgstr "Wala narekord"
+
+msgid "Not specified"
+msgstr "Wala ginpat-od"
+
+msgid "Not submitted"
+msgstr "Wala pa napasa"
+
+msgid "Not submitted yet"
+msgstr "Wala pa ginpasa"
+
+msgid "Note"
+msgstr "Rekord"
+
+msgid "Notice"
+msgstr "Pahibalo"
+
+msgid "Notification filter"
+msgstr "Salain ang mga pahibalo"
+
+msgid "Notification pages"
+msgstr "Mga pahina sang pahibalo"
+
+msgid "November"
+msgstr "Nobyembre"
+
+msgid "Number"
+msgstr "Numero"
+
+msgid "October"
+msgstr "Oktubre"
+
+msgid "Office of the Mayor"
+msgstr "Opisina sang Alkalde"
+
+msgid "Office of the Mayor - One Dumangas"
+msgstr "Opisina sang Alkalde - One Dumangas"
+
+msgid "Office of the Mayor Decision"
+msgstr "Desisyon sang Opisina sang Alkalde"
+
+msgid "Office of the Mayor Decision Notices"
+msgstr "Mga Pahibalo sa Desisyon sang Opisina sang Alkalde"
+
+msgid "Office of the Mayor decision"
+msgstr "Desisyon sang Opisina sang Alkalde"
+
+msgid "Official resolution title"
+msgstr "Opisyal nga titulo sang resolusyon"
+
+msgid "Old password"
+msgstr "Daan nga password"
+
+msgid "One Dumangas home"
+msgstr "Panguna nga pahina sang One Dumangas"
+
+msgid "One Dumangas logo"
+msgstr "Logo sang One Dumangas"
+
+msgid "One Dumangas · Municipal Reporting"
+msgstr "One Dumangas · Pagreport sa Munisipyo"
+
+msgid "Ongoing"
+msgstr "Ginapatigayon"
+
+msgid "Only pending or rejected reports can be deleted."
+msgstr "Ang mga report nga ginahulat pa ukon ginsikway ang mahimo panason."
+
+msgid "Only pending reports can be edited. Reports already under review keep their official record."
+msgstr "Ang mga report nga ginahulat pa lang ang mahimo i-edit. Ang mga report nga ginausisa na magapabilin sa opisyal nga rekord."
+
+msgid "Only reports forwarded by the barangay or already ongoing can be updated. Resolved and rejected reports are closed."
+msgstr "Mahimo lang i-update ang mga report nga napasa sang barangay ukon ginapatigayon na. Sirado na ang mga nasolbar ukon ginsikway."
+
+msgid "Open"
+msgstr "Bukas"
+
+msgid "Open for more than 7 days"
+msgstr "Bukas sing masobra sa 7 ka adlaw"
+
+msgid "Open map"
+msgstr "Buksa ang mapa"
+
+msgid "Open navigation menu"
+msgstr "Buksa ang menu"
+
+msgid "Open resolution document"
+msgstr "Buksa ang dokumento sang resolusyon"
+
+msgid "Open saved resolution document"
+msgstr "Buksa ang natipigan nga dokumento sang resolusyon"
+
+msgid "Operations Analytics"
+msgstr "Pagtasa sang mga Buluhaton"
+
+msgid "Optional"
+msgstr "Opsyonal"
+
+msgid "Optional image for the program, event, or project."
+msgstr "Opsyonal nga litrato para sa programa, aktibidad, ukon proyekto."
+
+msgid "Optional note visible to the citizen..."
+msgstr "Opsyonal nga komento nga makita sang pumuluyo..."
+
+msgid "Optional notices about programs, events, and projects."
+msgstr "Mga opsyonal nga pahibalo parte sa mga programa, aktibidad, kag proyekto."
+
+msgid "Optional. Upload an on-site photo or supporting image from barangay verification."
+msgstr "Opsyonal. Mag-upload sang litrato sang lugar ukon sang litrato nga nakuha sa pag-usisa sang barangay."
+
+msgid "Organizer"
+msgstr "Organisador"
+
+msgid "Organizer or responsible office"
+msgstr "Organisador ukon opisina nga responsable"
+
+msgid "PDF, Word document, or image. Provide details or upload a document before submitting."
+msgstr "PDF, dokumento sa Word, ukon litrato. Ibutang ang mga detalye ukon mag-upload sang dokumento antes magpasa."
+
+#, python-format
+msgid "Page %(page)s of %(total)s"
+msgstr "Pahina %(page)s sa %(total)s"
+
+msgid "Pagination"
+msgstr "Mga pahina"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Password Updated - One Dumangas"
+msgstr "Na-update na ang Password - One Dumangas"
+
+msgid "Password confirmation"
+msgstr "Pagkumpirmar sang password"
+
+msgid "Password requirements"
+msgstr "Mga kinahanglanon sa password"
+
+msgid "Pending"
+msgstr "Ginapaabot"
+
+msgid "Pending Mayor Review"
+msgstr "Ginapaabot ang Pag-usisa sang Alkalde"
+
+msgid "Pending report reminder"
+msgstr "Pahanumdom sa report nga wala pa mausisa"
+
+msgid "Performed by"
+msgstr "Ginhimo ni"
+
+msgid "Phone"
+msgstr "Telepono"
+
+msgid "Phone number"
+msgstr "Numero sang telepono"
+
+msgid "Photo evidence"
+msgstr "Litrato nga ebidensya"
+
+#, python-format
+msgid "Photo evidence for %(title)s"
+msgstr "Litrato nga ebidensya para sa %(title)s"
+
+msgid "Pin location on map"
+msgstr "Butangi sang pin ang lugar sa mapa"
+
+msgid "Pinned Location"
+msgstr "Lugar nga May Pin"
+
+msgid "Pinpoint the location"
+msgstr "Itudlo ang eksakto nga lugar"
+
+msgid "Planned"
+msgstr "Naplano"
+
+msgid "Please state the MPDO remarks or reason for requesting the barangay resolution."
+msgstr "Isulat ang komento sang MPDO ukon ang rason sang pagpangayo sang resolusyon sa barangay."
+
+msgid "Post"
+msgstr "Ipatik"
+
+msgid "Post Development Project"
+msgstr "Ipatik ang Proyekto para sa Pag-uswag"
+
+msgid "Posted by"
+msgstr "Ginpost ni"
+
+msgid "Previous"
+msgstr "Nagligad"
+
+msgid "Priority"
+msgstr "Priyoridad"
+
+msgid "Priority Distribution"
+msgstr "Pagbahin sang Priyoridad"
+
+msgid "Priority distribution"
+msgstr "Pagbahin sang priyoridad"
+
+msgid "Priority formula"
+msgstr "Pormula sang priyoridad"
+
+msgid "Priority indicators"
+msgstr "Mga tanda sang priyoridad"
+
+msgid "Priority recommendation"
+msgstr "Ginarekomendar nga priyoridad"
+
+msgid "Priority-Ranked Reports"
+msgstr "Mga Report Suno sa Priyoridad"
+
+msgid "Program"
+msgstr "Programa"
+
+msgid "Program date"
+msgstr "Petsa sang programa"
+
+msgid "Program date or schedule"
+msgstr "Petsa ukon iskedyul sang programa"
+
+msgid "Program description"
+msgstr "Paglaragway sang programa"
+
+msgid "Program title"
+msgstr "Titulo sang programa"
+
+msgid "Program, Event, and Development Project each use their own required fields."
+msgstr "May lain-lain nga mga field nga sabton para sa Programa, Aktibidad, kag Proyekto para sa Pag-uswag."
+
+msgid "Progress"
+msgstr "Pag-uswag"
+
+msgid "Project"
+msgstr "Proyekto"
+
+msgid "Project Details"
+msgstr "Mga Detalye sang Proyekto"
+
+msgid "Project Details Sent to MPDO"
+msgstr "Mga Detalye sang Proyekto nga Ginpasa sa MPDO"
+
+msgid "Project description"
+msgstr "Paglaragway sang proyekto"
+
+#, python-format
+msgid "Project details are prefilled from the Mayor-approved barangay resolution for \"%(title)s\"."
+msgstr "Nakopya na ang mga detalye sang proyekto halin sa resolusyon sang barangay para sa “%(title)s” nga gin-aprubahan sang alkalde."
+
+msgid "Project information published"
+msgstr "Ginpatik ang impormasyon sang proyekto"
+
+msgid "Project information withdrawn"
+msgstr "Ginbawi ang impormasyon sang proyekto"
+
+msgid "Project location"
+msgstr "Lugar sang proyekto"
+
+msgid "Project location or site"
+msgstr "Lugar sang proyekto"
+
+msgid "Project name"
+msgstr "Ngalan sang proyekto"
+
+msgid "Project post"
+msgstr "Ginpatik nga proyekto"
+
+msgid "Project status"
+msgstr "Estado sang proyekto"
+
+msgid "Provide account support and review access status. Citizens manage their own personal details."
+msgstr "Maghatag sang suporta sa account kag usisaa ang access. Ang mga pumuluyo ang nagadumala sang ila personal nga mga detalye."
+
+msgid "Provide resolution details or upload a resolution document."
+msgstr "Ibutang ang mga detalye ukon mag-upload sang dokumento sang resolusyon."
+
+msgid "Public Buildings & Service Facilities Development"
+msgstr "Pagpauswag sang mga Pampubliko nga Bilding kag Pasilidad sang Serbisyo"
+
+msgid "Public Safety Structural Concerns (previous category)"
+msgstr "Mga problema sa estruktura nga may kaangtanan sa kaluwasan sang publiko (daan nga kategorya)"
+
+msgid "Published"
+msgstr "Ginpatik"
+
+msgid "Published (visible to citizens and eligible for email notification)"
+msgstr "Ipatik (makita sang mga pumuluyo kag mahimo ipadala sa email)"
+
+msgid "Published municipal programs, events, and development projects assigned to your barangay."
+msgstr "Mga ginpatik nga programa, aktibidad, kag proyekto para sa pag-uswag sang munisipyo para sa inyo barangay."
+
+msgid "Published municipal programs, events, and development projects for Brgy."
+msgstr "Mga ginpatik nga programa, aktibidad, kag proyekto para sa pag-uswag sang munisipyo para sa Brgy."
+
+msgid "Reactivate"
+msgstr "Paaktibuha liwat"
+
+msgid "Reactivate account"
+msgstr "Paaktibuha liwat ang account"
+
+msgid "Read the request and evidence, then record the Mayor's Office decision."
+msgstr "Basaha ang pangabay kag ebidensya, dayon irekord ang desisyon sang Opisina sang Alkalde."
+
+msgid "Ready for LGU action"
+msgstr "Handa na para sa aksyon sang LGU"
+
+msgid "Ready when you are."
+msgstr "Magsugod kon handa ka na."
+
+msgid "Reason for this support request"
+msgstr "Rason sang pagpangayo sang suporta"
+
+msgid "Receive email notifications"
+msgstr "Magbaton sang mga pahibalo sa email"
+
+msgid "Received"
+msgstr "Nabaton"
+
+msgid "Record a support reference or reason. Do not include passwords or sensitive report details."
+msgstr "Irekord ang reperensya ukon rason. Indi maglakip sang mga password ukon sensitibo nga detalye sang report."
+
+msgid "Records"
+msgstr "Mga rekord"
+
+msgid "Recover Account - One Dumangas"
+msgstr "I-recover ang Account - One Dumangas"
+
+msgid "Recover your account"
+msgstr "I-recover ang imo account"
+
+msgid "Reject Report"
+msgstr "Isikway ang Report"
+
+msgid "Reject if the report is inaccurate, a duplicate, out of jurisdiction, or otherwise invalid."
+msgstr "Isikway kon sala, doble, wala sa sakop sang barangay, ukon indi balido ang report."
+
+msgid "Rejected"
+msgstr "Ginsikway"
+
+msgid "Rejected Reports"
+msgstr "Mga Ginsikway nga Report"
+
+msgid "Rejected Reports — One Dumangas"
+msgstr "Mga Ginsikway nga Report — One Dumangas"
+
+msgid "Rejected by"
+msgstr "Ginsikway ni"
+
+msgid "Rejected by Barangay"
+msgstr "Ginsikway sang Barangay"
+
+msgid "Rejected reports"
+msgstr "Mga ginsikway nga report"
+
+msgid "Rejection reason"
+msgstr "Rason sang pagsikway"
+
+msgid "Related Report"
+msgstr "Nalakip nga Report"
+
+msgid "Related risk indicators"
+msgstr "Mga may kaangtanan nga tanda sang risgo"
+
+msgid "Reload this report before submitting the form."
+msgstr "I-reload ini nga report antes ipasa ang form."
+
+msgid "Remarks are required for denied or returned resolutions."
+msgstr "Kinahanglan ang komento para sa mga resolusyon nga ginsikway ukon ginbalik."
+
+msgid "Remarks:"
+msgstr "Mga komento:"
+
+msgid "Report"
+msgstr "Report"
+
+msgid "Report Center"
+msgstr "Sentro sang Pagreport"
+
+msgid "Report Details"
+msgstr "Mga Detalye sang Report"
+
+msgid "Report Details - One Dumangas"
+msgstr "Mga Detalye sang Report - One Dumangas"
+
+msgid "Report Map — Dumangas, Iloilo"
+msgstr "Mapa sang mga Report — Dumangas, Iloilo"
+
+msgid "Report Progress"
+msgstr "Pag-uswag sang Report"
+
+msgid "Report a concern"
+msgstr "Magreport sang problema"
+
+msgid "Report a concern and follow its progress."
+msgstr "Magreport sang problema kag subaybayan ang pag-uswag sini."
+
+msgid "Report a concern · One Dumangas"
+msgstr "Magreport sang problema · One Dumangas"
+
+msgid "Report a municipal concern"
+msgstr "Magreport sang problema sa munisipyo"
+
+msgid "Report activity"
+msgstr "Mga aksyon sa report"
+
+msgid "Report as a guest"
+msgstr "Magreport bilang bisita"
+
+msgid "Report deleted successfully."
+msgstr "Napanas na ang report."
+
+msgid "Report details"
+msgstr "Mga detalye sang report"
+
+msgid "Report information"
+msgstr "Impormasyon sang report"
+
+msgid "Report issue"
+msgstr "Magreport sang problema"
+
+msgid "Report location"
+msgstr "Lugar sang report"
+
+msgid "Report municipal infrastructure concerns in Dumangas, Iloilo. Find the right reporting path and learn how concerns move from barangay review to municipal action."
+msgstr "Magreport sang problema sa imprastraktura sa Dumangas, Iloilo. Hibalua kon paano magpasa kag kon paano ginausisa kag ginaaksyunan ang mga report."
+
+msgid "Report needs barangay assignment"
+msgstr "Kinahanglan italana ang report sa barangay"
+
+msgid "Report notifications"
+msgstr "Mga pahibalo sa report"
+
+msgid "Report notifications - One Dumangas"
+msgstr "Mga Pahibalo sa Report - One Dumangas"
+
+#, python-format
+msgid "Report notifications, %(count)s unread"
+msgstr "Mga pahibalo sa report, %(count)s ang wala pa mabasa"
+
+#, python-format
+msgid "Report saved with status \"%(status)s\"."
+msgstr "Natipigan ang report nga may estado nga “%(status)s”."
+
+msgid "Report status"
+msgstr "Estado sang report"
+
+msgid "Report submitted successfully."
+msgstr "Napasa na ang report."
+
+msgid "Report title"
+msgstr "Titulo sang report"
+
+msgid "Report updated. Barangay and LGU views now show the latest details."
+msgstr "Na-update na ang report. Makita na sang barangay kag LGU ang bag-o nga mga detalye."
+
+msgid "Reporter"
+msgstr "Nagreport"
+
+msgid "Reporting as guest"
+msgstr "Nagareport bilang bisita"
+
+msgid "Reports"
+msgstr "Mga report"
+
+msgid "Reports Awaiting Validation"
+msgstr "Mga Report nga Ginapaabot nga Usisaon"
+
+msgid "Reports already under review or resolved cannot be deleted by the citizen."
+msgstr "Indi mapanas sang pumuluyo ang mga report nga ginausisa na ukon nasolbar na."
+
+msgid "Reports available for map review"
+msgstr "Mga report nga makita sa mapa"
+
+msgid "Reports awaiting barangay validation"
+msgstr "Mga report nga ginapaabot nga usisaon sang barangay"
+
+msgid "Reports by Category"
+msgstr "Mga Report Suno sa Kategorya"
+
+msgid "Reports filed this month"
+msgstr "Mga report nga ginpasa sini nga bulan"
+
+msgid "Reports that did not pass barangay validation."
+msgstr "Mga report nga wala nakapasar sa pag-usisa sang barangay."
+
+msgid "Reports validated and sent to the LGU. Track their action status here."
+msgstr "Mga report nga nausisa kag napasa sa LGU. Subaybayan diri ang estado sang aksyon."
+
+msgid "Request Barangay Resolution"
+msgstr "Magpangayo sang Resolusyon sa Barangay"
+
+msgid "Request a new link"
+msgstr "Magpangayo sang bag-o nga link"
+
+msgid "Request summary"
+msgstr "Sumaryo sang pangabay"
+
+msgid "Requested by"
+msgstr "Ginpangayo ni"
+
+msgid "Required for Barangay Official accounts."
+msgstr "Kinahanglan para sa account sang opisyal sang barangay."
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "Kinahanglan. Tubtob sa 150 ka karakter. Mga letra, numero, kag @/./+/-/_ lang."
+
+msgid "Requirements"
+msgstr "Mga kinahanglanon"
+
+msgid "Requirements, if applicable"
+msgstr "Mga kinahanglanon, kon angay"
+
+msgid "Requires action"
+msgstr "Nagakinahanglan sang aksyon"
+
+msgid "Resolution"
+msgstr "Resolusyon"
+
+msgid "Resolution / Report"
+msgstr "Resolusyon / Report"
+
+msgid "Resolution History"
+msgstr "Rekord sang mga Resolusyon"
+
+msgid "Resolution Rate"
+msgstr "Porsiyento sang Nasolbar nga Report"
+
+msgid "Resolution Request - One Dumangas"
+msgstr "Pangabay para sa Resolusyon - One Dumangas"
+
+msgid "Resolution Requested from Barangay"
+msgstr "Nagpangayo sang Resolusyon sa Barangay"
+
+msgid "Resolution Status"
+msgstr "Estado sang Resolusyon"
+
+msgid "Resolution Submission"
+msgstr "Pagpasa sang Resolusyon"
+
+msgid "Resolution details"
+msgstr "Mga detalye sang resolusyon"
+
+msgid "Resolution document"
+msgstr "Dokumento sang resolusyon"
+
+msgid "Resolution history"
+msgstr "Rekord sang mga resolusyon"
+
+msgid "Resolution number"
+msgstr "Numero sang resolusyon"
+
+msgid "Resolution number, if available"
+msgstr "Numero sang resolusyon, kon may ara"
+
+msgid "Resolution requested"
+msgstr "Ginpangayo ang resolusyon"
+
+msgid "Resolution requests are available after barangay validation."
+msgstr "Mahimo magpangayo sang resolusyon pagkatapos sang pag-usisa sang barangay."
+
+msgid "Resolution title"
+msgstr "Titulo sang resolusyon"
+
+msgid "Resolutions"
+msgstr "Mga resolusyon"
+
+msgid "Resolved"
+msgstr "Nasolbar"
+
+msgid "Resolved reports against total"
+msgstr "Bahin sang kabilugan nga report nga nasolbar"
+
+msgid "Restricted account"
+msgstr "Limitado nga account"
+
+msgid "Returned for Revision"
+msgstr "Ginbalik para Bag-uhon"
+
+msgid "Returned for revision"
+msgstr "Ginbalik para bag-uhon"
+
+msgid "Review"
+msgstr "Usisaa"
+
+msgid "Review Report — One Dumangas"
+msgstr "Usisaa ang Report — One Dumangas"
+
+msgid "Review Resolution - Office of the Mayor"
+msgstr "Usisaa ang Resolusyon - Opisina sang Alkalde"
+
+msgid "Review barangay resolution"
+msgstr "Usisaa ang resolusyon sang barangay"
+
+msgid "Review barangay resolutions and follow each request through its decision and project posting."
+msgstr "Usisaa ang mga resolusyon sang barangay kag subaybayan ang kada pangabay hasta sa desisyon kag pagpatik sang proyekto."
+
+msgid "Review forwarded"
+msgstr "Usisaa ang mga napasa"
+
+msgid "Review remarks"
+msgstr "Mga komento sa pag-usisa"
+
+msgid "Review report"
+msgstr "Usisaa ang report"
+
+msgid "Review report actions and your account support history. Designated account administrators can review all account activity."
+msgstr "Usisaa ang mga aksyon sa report kag ang rekord sang suporta sa imo account. Makita sang mga gintalana nga administrador ang tanan nga aktibidad sa account."
+
+msgid "Review timeline"
+msgstr "Rekord sang pag-usisa"
+
+msgid "Review, verify, then validate or reject before forwarding to the LGU."
+msgstr "Usisaa kag pamatud-i ang kada report. Aprubahan antes ipasa sa LGU ukon isikway kon indi balido."
+
+msgid "Reviewed by"
+msgstr "Ginsusi ni"
+
+msgid "Revision"
+msgstr "Rebisyon"
+
+msgid "Risk monitoring"
+msgstr "Pagsubaybay sa risgo"
+
+msgid "Roads, Bridges & Transport Infrastructure"
+msgstr "Mga Dalan, Taytay kag Imprastraktura sang Transportasyon"
+
+msgid "Role"
+msgstr "Katungdanan"
+
+msgid "Save Decision"
+msgstr "I-save ang Desisyon"
+
+msgid "Save changes"
+msgstr "I-save ang mga pagbag-o"
+
+msgid "Save my details"
+msgstr "I-save ang akon mga detalye"
+
+msgid "Save new password"
+msgstr "I-save ang bag-o nga password"
+
+msgid "Save status update"
+msgstr "I-save ang bag-o nga estado"
+
+msgid "Schedule"
+msgstr "Iskedyul"
+
+msgid "Score"
+msgstr "Iskor"
+
+msgid "Search"
+msgstr "Magpangita"
+
+msgid "Search accounts"
+msgstr "Magpangita sang account"
+
+msgid "Search location..."
+msgstr "Magpangita sang lugar..."
+
+msgid "Search resolutions"
+msgstr "Magpangita sang resolusyon"
+
+msgid "Search title..."
+msgstr "Pangitaa ang titulo..."
+
+msgid "Searching..."
+msgstr "Nagapangita..."
+
+msgid "Select a barangay"
+msgstr "Magpili sang barangay"
+
+msgid "Select a barangay for this official."
+msgstr "Pilia ang barangay para sa sini nga opisyal."
+
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "Magpili sa mga opsyon sa lista. Wala sa lista ang %(value)s."
+
+msgid "Select announcement type"
+msgstr "Pilia ang klase sang pahibalo"
+
+msgid "Select coverage"
+msgstr "Pilia ang sakop"
+
+msgid "Select decision"
+msgstr "Magpili sang desisyon"
+
+msgid "Select location impact"
+msgstr "Pilia ang epekto sa lugar"
+
+msgid "Select or search barangays"
+msgstr "Magpili ukon magpangita sang barangay"
+
+msgid "Select project status"
+msgstr "Pilia ang estado sang proyekto"
+
+msgid "Selected barangay validation image preview"
+msgstr "Pagtan-aw sa napili nga litrato sang pag-usisa sang barangay"
+
+msgid "Selected photo preview"
+msgstr "Preview sang napili nga litrato"
+
+msgid "Send Recovery Link - One Dumangas"
+msgstr "Ipadala ang Link sa Pag-recover - One Dumangas"
+
+msgid "Send a concern without creating an account. Include a clear location and enough detail for barangay review."
+msgstr "Magreport nga wala nagahimo sang account. Ibutang ang maathag nga lugar kag bastante nga detalye para mausisa sang barangay."
+
+msgid "Send recovery link"
+msgstr "Ipadala ang link sa pag-recover"
+
+#, python-format
+msgid "Send recovery link for %(username)s"
+msgstr "Ipadala ang link sa pag-recover para kay %(username)s"
+
+msgid "September"
+msgstr "Septiyembre"
+
+msgid "Show barangays"
+msgstr "Ipakita ang mga barangay"
+
+msgid "Sign In - One Dumangas"
+msgstr "Mag-sign In - One Dumangas"
+
+msgid "Sign in"
+msgstr "Mag-sign in"
+
+msgid "Sign in to continue with your existing account, revisit your reports, or access your staff dashboard."
+msgstr "Mag-sign in gamit ang imo account para tan-awon ang imo mga report ukon buksan ang dashboard sang kawani."
+
+msgid "Sign out"
+msgstr "Mag-sign out"
+
+msgid "Significant environmental concerns involving coastal erosion, damaged seawalls, waterways, and environmental protection infrastructure."
+msgstr "Dagku nga problema sa palibot pareho sang pag-erode sang baybayon, naguba nga seawall, problema sa agianan sang tubig, kag halit sa imprastraktura nga nagaprotektar sang palibot."
+
+msgid "Similar reports"
+msgstr "Mga pareho nga report"
+
+msgid "Six-Month Report Trend"
+msgstr "Trend sang mga Report sa Anom ka Bulan"
+
+msgid "Skip to content"
+msgstr "Laktawi pakadto sa unod sang pahina"
+
+msgid "Some related risk signals are available for this barangay/category."
+msgstr "May pila ka tanda sang risgo sa sini nga barangay kag kategorya."
+
+msgid "Stage"
+msgstr "Hugna"
+
+msgid "Stage / Latest review"
+msgstr "Hugna / Pinakabag-o nga pag-usisa"
+
+msgid "Stale"
+msgstr "Dugay na nga bukas"
+
+msgid "Stale Open Reports"
+msgstr "Mga Report nga Dugay Na nga Bukas"
+
+msgid "Start a guest report"
+msgstr "Sugdi ang report bilang bisita"
+
+msgid "Start date"
+msgstr "Petsa sang pagsugod"
+
+msgid "Start my report"
+msgstr "Sugdi ang akon report"
+
+msgid "Start time"
+msgstr "Oras sang pagsugod"
+
+msgid "State the reason for rejection..."
+msgstr "Isulat ang rason sang pagsikway..."
+
+msgid "State why formal action or a barangay resolution is needed..."
+msgstr "Ipaathag kon ngaa kinahanglan ang pormal nga aksyon ukon resolusyon sang barangay..."
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status Breakdown"
+msgstr "Mga Report Suno sa Estado"
+
+msgid "Status Updated"
+msgstr "Na-update ang Estado"
+
+msgid "Status history"
+msgstr "Rekord sang mga pagbag-o sa estado"
+
+msgid "Status saved, but the notification email could not be delivered."
+msgstr "Natipigan ang estado, pero wala napadala ang pahibalo sa email."
+
+msgid "Status →"
+msgstr "Estado →"
+
+msgid "Submit"
+msgstr "Ipasa"
+
+msgid "Submit Report"
+msgstr "Magpasa sang Report"
+
+msgid "Submit an issue report"
+msgstr "Magpasa sang report parte sa problema"
+
+msgid "Submit concerns, keep a personal report history, and check status updates from your citizen dashboard."
+msgstr "Magreport sang problema, tan-awa ang imo nauna nga mga report, kag subaybayan ang mga update sa dashboard."
+
+msgid "Submit guest report"
+msgstr "Ipasa ang report bilang bisita"
+
+msgid "Submit report"
+msgstr "Ipasa ang report"
+
+msgid "Submit requested official resolutions and monitor Office of the Mayor decisions."
+msgstr "Ipasa ang ginpangayo nga opisyal nga mga resolusyon kag subaybayan ang mga desisyon sang Opisina sang Alkalde."
+
+msgid "Submit to Office of the Mayor"
+msgstr "Ipasa sa Opisina sang Alkalde"
+
+msgid "Submit with your account"
+msgstr "Magpasa gamit ang imo account"
+
+msgid "Submit your first report"
+msgstr "Ipasa ang imo una nga report"
+
+msgid "Submit your first report."
+msgstr "Ipasa ang imo una nga report."
+
+msgid "Submitted"
+msgstr "Napasa"
+
+msgid "Submitted Barangay Resolution"
+msgstr "Ginpasa nga Resolusyon sang Barangay"
+
+msgid "Submitted and resolved reports trend"
+msgstr "Trend sang mga ginpasa kag nasolbar nga report"
+
+msgid "Submitted by"
+msgstr "Ginpasa ni"
+
+msgid "Submitted details"
+msgstr "Ginpasa nga mga detalye"
+
+msgid "Submitted for Mayor review"
+msgstr "Ginpasa para usisaon sang alkalde"
+
+msgid "Summarize the barangay resolution and requested action..."
+msgstr "Isumaryo ang resolusyon sang barangay kag ang ginapangayo nga aksyon..."
+
+msgid "Supporting Decision Data"
+msgstr "Datos nga Makabulig sa Desisyon"
+
+msgid "Supporting image"
+msgstr "Kalakip nga litrato"
+
+msgid "Supporting photographs"
+msgstr "Mga kalakip nga litrato"
+
+msgid "Suspend"
+msgstr "Suspindihon"
+
+msgid "Suspend account"
+msgstr "Suspindihon ang account"
+
+msgid "Suspended"
+msgstr "Ginsuspinde"
+
+msgid "Switch color theme"
+msgstr "Ilisan ang kolor sang tema"
+
+msgid "Switch language"
+msgstr "Ilisan ang pinulongan"
+
+msgid "Switch to dark mode"
+msgstr "Magsaylo sa madulom nga tema"
+
+msgid "Switch to light mode"
+msgstr "Magsaylo sa masanag nga tema"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Target"
+msgstr "Target"
+
+msgid "Target beneficiaries"
+msgstr "Mga target nga benepisyaryo"
+
+msgid "Target beneficiaries or eligible participants"
+msgstr "Mga target nga benepisyaryo ukon kwalipikado nga partisipante"
+
+msgid "Target completion"
+msgstr "Target nga pagtapos"
+
+msgid "Target completion date"
+msgstr "Target nga petsa sang pagtapos"
+
+msgid "Target dates"
+msgstr "Mga target nga petsa"
+
+msgid "Target start date"
+msgstr "Target nga petsa sang pagsugod"
+
+msgid "Tell us about a municipal concern in your community. Choose how you want to submit, and we’ll help you get the right details to the right people."
+msgstr "Isugid sa amon ang problema sa inyo komunidad. Pilia kon paano mo gusto magreport agod makaabot ang mga detalye sa husto nga opisina."
+
+msgid "Tell us about non-emergency infrastructure issues in Dumangas, such as road damage or drainage problems. Sign in to track your reports."
+msgstr "Ireport ang mga problema sa imprastraktura sa Dumangas nga indi emerhensiya, pareho sang guba nga dalan ukon problema sa kanal. Mag-sign in para masubaybayan ang imo mga report."
+
+msgid "Tell us what needs attention. We’ll help get your concern to the right people."
+msgstr "Isugid sa amon kon ano ang dapat aksyunan. Buligan ka namon nga maipaabot ini sa husto nga opisina."
+
+msgid "The action and reason will be recorded. A notification will be sent to the saved email address when available."
+msgstr "Irekord ang aksyon kag rason. Magapadala sing pahibalo sa natipigan nga email address kon may ara."
+
+msgid "The concerns this portal is built for"
+msgstr "Mga problema nga sakop sang portal"
+
+msgid "The existing barangay resolution request was updated with the latest MPDO remarks."
+msgstr "Nadugang ang pinakabag-o nga komento sang MPDO sa kasamtangan nga pangabay."
+
+msgid "The map could not be loaded. You can still describe the location above."
+msgstr "Indi ma-load ang mapa. Mahimo mo gihapon ilaragway ang lugar sa ibabaw."
+
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Tuman ka pareho ang password sa %(verbose_name)s."
+
+msgid "The recovery email could not be sent. Please try again later."
+msgstr "Wala napadala ang email para sa pag-recover. Sulayi liwat sa ulihi."
+
+msgid "The report has a high priority signal or several related reports."
+msgstr "Mataas ang priyoridad sang report ukon may pila ka report nga may kaangtanan."
+
+msgid "The score supports the review. The Mayor's Office records its decision separately. Report scores and barangay validation records are read-only here."
+msgstr "Makabulig ang iskor sa pag-usisa. Lain nga ginarekord sang Opisina sang Alkalde ang desisyon sini. Makita diri ang mga iskor kag rekord sang barangay."
+
+msgid "The two password fields didn't match."
+msgstr "Indi pareho ang duha ka password."
+
+msgid "The two password fields didn’t match."
+msgstr "Indi pareho ang duha ka password."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "These five categories cover municipal infrastructure, facilities, and development projects. Your description helps staff understand the specific concern."
+msgstr "Sakop sang lima ka kategorya ang imprastraktura, pasilidad, kag mga proyekto para sa pag-uswag sang munisipyo. Makabulig ang imo paglaragway agod mahangpan sang kawani ang problema."
+
+msgid "This account is not eligible for email recovery. Contact the support office."
+msgstr "Indi mahimo ma-recover sa email ini nga account. Kontaka ang opisina sang suporta."
+
+msgid "This account status changed. Reload the page before trying again."
+msgstr "Nagbag-o ang estado sang account. I-reload ang pahina antes magsulay liwat."
+
+msgid "This field is required for this announcement type."
+msgstr "Kinahanglan ini sabton para sa sini nga klase sang pahibalo."
+
+msgid "This field is required when approving a resolution."
+msgstr "Kinahanglan ini sabton kon nagaapruba sang resolusyon."
+
+msgid "This field is required."
+msgstr "Kinahanglan ini sabton."
+
+msgid "This map is read-only and shows the location attached to your report."
+msgstr "Ginapakita sang mapa ang lugar nga nakalakip sa imo report. Indi ini mabag-o."
+
+msgid "This map is read-only and shows the reported location."
+msgstr "Ginapakita sang mapa ang ginreport nga lugar kag indi ini mabag-o."
+
+msgid "This password is entirely numeric."
+msgstr "Puro numero ini nga password."
+
+msgid "This password is too common."
+msgstr "Tuman ka kinaandan ini nga password."
+
+#, python-format
+msgid "This password is too short. It must contain at least %(min_length)d character."
+msgid_plural "This password is too short. It must contain at least %(min_length)d characters."
+msgstr[0] "Tuman ka malip-ot ang password. Kinahanglan sang indi magkubos sa %(min_length)d ka karakter."
+msgstr[1] "Tuman ka malip-ot ang password. Kinahanglan sang indi magkubos sa %(min_length)d ka karakter."
+
+msgid "This project is no longer waiting for publication. Review the report again."
+msgstr "Indi na nagapaabot sang pagpatik ang proyekto. Usisaa liwat ang report."
+
+msgid "This reason will be visible to the barangay and the Office of the Mayor as supporting context."
+msgstr "Makita sang barangay kag sang Opisina sang Alkalde ang rason bilang dugang nga pagpaathag."
+
+msgid "This recovery link is invalid, expired, or has already been used."
+msgstr "Indi balido, nag-expire na, ukon nagamit na ini nga link."
+
+msgid "This report has already been validated or processed."
+msgstr "Nausisa ukon naproseso na ini nga report."
+
+msgid "This report has changed or the form is outdated. Reload the report and review the latest details before saving again."
+msgstr "Nagbag-o ang report ukon daan na ang form. I-reload ang report kag usisaa ang pinakabag-o nga mga detalye antes mag-save liwat."
+
+msgid "This report has changed or the form is outdated. Reload the report and review the latest details before submitting again."
+msgstr "Nagbag-o ang report ukon daan na ang form. I-reload ang report kag usisaa ang pinakabag-o nga mga detalye antes magpasa liwat."
+
+msgid "This report is closed. Its status and recorded notes are preserved."
+msgstr "Sirado na ang report. Natipigan ang estado kag mga komento sini."
+
+msgid "This report is waiting for barangay validation before the LGU can update its status."
+msgstr "Ginapaabot pa ang pag-usisa sang barangay antes ma-update sang LGU ang estado sang report."
+
+msgid "This resolution has already been reviewed."
+msgstr "Nausisa na ini nga resolusyon."
+
+msgid "This resolution has changed or the form is outdated. Review the latest version and submit again."
+msgstr "Nagbag-o ang resolusyon ukon daan na ang form. Usisaa ang pinakabag-o nga bersyon kag ipasa liwat."
+
+msgid "This resolution has changed or the form is outdated. Review the latest version before deciding."
+msgstr "Nagbag-o ang resolusyon ukon daan na ang form. Usisaa ang pinakabag-o nga bersyon antes magdesisyon."
+
+msgid "This resolution is already submitted for Mayor review."
+msgstr "Napasa na ang resolusyon para sa pag-usisa sang alkalde."
+
+msgid "Time"
+msgstr "Oras"
+
+msgid "Time Factor"
+msgstr "Kalawigon sang Report"
+
+msgid "Time unresolved"
+msgstr "Kalawigon nga wala pa masolbar"
+
+msgid "Title"
+msgstr "Titulo"
+
+msgid "Title of the program, event, or project"
+msgstr "Titulo sang programa, aktibidad, ukon proyekto"
+
+msgid "Title, number, report, or barangay"
+msgstr "Titulo, numero, report, ukon barangay"
+
+msgid "Total in barangay"
+msgstr "Kabilugan nga report sa barangay"
+
+msgid "Total reports"
+msgstr "Kabilugan nga mga report"
+
+msgid "Track the status of all your submitted reports."
+msgstr "Subaybayan ang estado sang tanan mo nga ginpasa nga report."
+
+msgid "Trend analytics"
+msgstr "Pagtasa sang trend"
+
+msgid "Type"
+msgstr "Klase"
+
+msgid "Unassigned"
+msgstr "Wala gin-talana"
+
+msgid "Unread"
+msgstr "Wala pa mabasa"
+
+msgid "Update"
+msgstr "I-update"
+
+msgid "Update Report Status"
+msgstr "I-update ang Estado sang Report"
+
+#, python-format
+msgid "Update office access and staff details for %(username)s."
+msgstr "I-update ang access kag mga detalye ni %(username)s."
+
+msgid "Update your pending report. Barangay and LGU views use this same record."
+msgstr "I-update ang imo report nga ginahulat pa. Amo man ini ang rekord nga makita sang barangay kag LGU."
+
+msgid "Updated"
+msgstr "Katapusan nga update"
+
+msgid "Upload a clear image of the issue if available."
+msgstr "Mag-upload sang maathag nga litrato sang problema kon may ara."
+
+msgid "Upload a valid image. The file you uploaded was either not an image or a corrupted image."
+msgstr "Mag-upload sang balido nga litrato. Ang gin-upload mo nga file mahimo nga indi litrato ukon guba."
+
+msgid "Use my location"
+msgstr "Gamita ang akon lokasyon"
+
+msgid "User Management"
+msgstr "Pagdumala sang mga User"
+
+msgid "User Management - One Dumangas"
+msgstr "Pagdumala sang mga User - One Dumangas"
+
+msgid "Username"
+msgstr "Username"
+
+msgid "Users"
+msgstr "Mga gumagamit"
+
+msgid "Validate"
+msgstr "Usisaa"
+
+msgid "Validate & Forward to LGU"
+msgstr "Usisaa kag Ipasa sa LGU"
+
+msgid "Validate Reports — One Dumangas"
+msgstr "Usisaa ang mga Report — One Dumangas"
+
+msgid "Validate reports"
+msgstr "Usisaa ang mga report"
+
+msgid "Validated by"
+msgstr "Ginusisa ni"
+
+msgid "Validation Workflow"
+msgstr "Mga Tikang sa Pag-usisa"
+
+msgid "Validation image"
+msgstr "Litrato sang pag-usisa"
+
+msgid "Venue / location"
+msgstr "Lugar"
+
+msgid "Venue or location"
+msgstr "Lugar"
+
+msgid "Venue, project site, or covered area"
+msgstr "Lugar sang aktibidad, proyekto, ukon lugar nga sakop"
+
+msgid "Verification remark"
+msgstr "Komento sa pag-usisa"
+
+msgid "View"
+msgstr "Tan-awa"
+
+msgid "View all"
+msgstr "Tan-awa tanan"
+
+#, python-format
+msgid "View all (%(count)s unread)"
+msgstr "Tan-awa tanan (%(count)s ang wala pa mabasa)"
+
+msgid "View all requests"
+msgstr "Tan-awa ang tanan nga pangabay"
+
+msgid "View category descriptions"
+msgstr "Tan-awa ang paglaragway sang mga kategorya"
+
+msgid "View full update"
+msgstr "Tan-awa ang bug-os nga update"
+
+msgid "View record"
+msgstr "Tan-awa ang rekord"
+
+msgid "View report"
+msgstr "Tan-awa ang report"
+
+msgid "View resolutions"
+msgstr "Tan-awa ang mga resolusyon"
+
+msgid "View saved details"
+msgstr "Tan-awa ang mga detalye nga natipigan"
+
+msgid "Welcome back"
+msgstr "Maayong pagbalik"
+
+msgid "Welcome back,"
+msgstr "Maayong pagbalik,"
+
+#, python-format
+msgid "Welcome, %(first_name)s! Account created."
+msgstr "Maayong pag-abot, %(first_name)s! Nahimo na ang account."
+
+msgid "What you can report"
+msgstr "Mga mahimo ireport"
+
+msgid "Write the full details for citizens..."
+msgstr "Isulat ang kompleto nga detalye para sa mga pumuluyo..."
+
+msgid "You can now sign in with your new password."
+msgstr "Mahimo ka na mag-sign in gamit ang imo bag-o nga password."
+
+msgid "You do not have permission to access that page."
+msgstr "Wala ka sing permiso sa pagbukas sina nga pahina."
+
+msgid "You have no reports yet."
+msgstr "Wala ka pa sing report."
+
+msgid "Your account details have been updated."
+msgstr "Na-update na ang mga detalye sang imo account."
+
+msgid "Your browser does not support location services."
+msgstr "Wala ginasuportahan sang imo browser ang serbisyo sa lokasyon."
+
+msgid "Your full name"
+msgstr "Imo bug-os nga ngalan"
+
+msgid "Your location could not be determined."
+msgstr "Indi matudlo ang imo lokasyon."
+
+msgid "Your old password was entered incorrectly. Please enter it again."
+msgstr "Sala ang ginsulod mo nga daan nga password. Isulod ini liwat."
+
+msgid "Your password can’t be a commonly used password."
+msgstr "Magpili sang password nga indi kinaandan ginagamit."
+
+msgid "Your password can’t be entirely numeric."
+msgstr "Gumamit sang password nga may mga karakter luwas sa numero."
+
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Gumamit sang password nga lain sa imo personal nga impormasyon."
+
+msgid "Your password has been updated"
+msgstr "Na-update na ang imo password"
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Dapat may indi magkubos sa %(min_length)d ka karakter ang password."
+msgstr[1] "Dapat may indi magkubos sa %(min_length)d ka karakter ang password."
+
+msgid "Your reports and updates, together."
+msgstr "Ari tanan ang imo mga report kag update."
+
+msgid "Your role:"
+msgstr "Ang imo buluhaton:"
+
+msgid "You’re signed in. Add a concern to your report history and follow its status from your citizen dashboard."
+msgstr "Naka-sign in ka na. Magpasa sang report kag subaybayan ang estado sini sa imo dashboard."
+
+msgid "apr"
+msgstr "abr"
+
+msgid "are required."
+msgstr "kinahanglan sabton."
+
+msgid "aug"
+msgstr "ago"
+
+msgid "by"
+msgstr "ni"
+
+msgid "dec"
+msgstr "dis"
+
+msgid "e.g. 1,000.00"
+msgstr "Hal. 1,000.00"
+
+msgid "e.g. Near the market, Purok 3"
+msgstr "Hal. Malapit sa merkado, Purok 3"
+
+msgid "e.g. Verified on-site — confirmed accurate location..."
+msgstr "Hal. Ginsusi sa lugar kag napamatud-an ang lokasyon..."
+
+msgid "email address"
+msgstr "email address"
+
+msgid "feb"
+msgstr "peb"
+
+msgid "first name"
+msgstr "ngalan"
+
+msgid "in this barangay and category"
+msgstr "sa sini nga barangay kag kategorya"
+
+msgid "jan"
+msgstr "ene"
+
+msgid "jul"
+msgstr "hul"
+
+msgid "jun"
+msgstr "hun"
+
+msgid "last name"
+msgstr "apelyido"
+
+msgid "mar"
+msgstr "mar"
+
+msgid "may"
+msgstr "may"
+
+msgid "nov"
+msgstr "nob"
+
+msgid "oct"
+msgstr "okt"
+
+msgid "or drag and drop"
+msgstr "ukon i-drag kag i-drop"
+
+msgid "points"
+msgstr "puntos"
+
+msgid "pts"
+msgstr "puntos"
+
+msgid "reactivation restores sign-in access."
+msgstr "Maka-sign in liwat ang account kon mapaaktibo liwat."
+
+msgid "report"
+msgstr "report"
+
+msgid "reports"
+msgstr "report"
+
+msgid "sep"
+msgstr "sep"
+
+msgid "suspension prevents sign-in and keeps existing reports and records."
+msgstr "Indi maka-sign in ang ginsuspinde nga account. Matipigan ang mga report kag rekord sini."
+
+msgid "to"
+msgstr "hasta"
+
+msgid "unread"
+msgstr "wala pa mabasa"
+
+msgid "username"
+msgstr "username"
+

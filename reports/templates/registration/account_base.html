@@ -1,0 +1,30 @@
+{% extends 'reports/public_base.html' %}
+{% load static %}
+{% block extra_css %}
+  {% if not user.is_authenticated %}{{ block.super }}{% endif %}
+  <link rel="stylesheet" href="{% static 'reports/css/account.css' %}?v=20261119-navigation">
+{% endblock %}
+{% block topbar %}
+  {% if user.is_authenticated %}
+    {% include 'reports/partials/role_topbar.html' %}
+  {% else %}
+    {{ block.super }}
+  {% endif %}
+{% endblock %}
+{% block body %}
+  {% if user.is_authenticated %}
+  <div class="app-wrap">
+    {% include 'reports/partials/role_sidebar.html' with section='account' %}
+    <main class="main" id="main-content">
+  {% else %}
+    <main id="main-content">
+  {% endif %}
+      <div class="account-page">
+        <div class="card">{% block account_content %}{% endblock %}</div>
+      </div>
+    </main>
+  {% if user.is_authenticated %}</div>{% endif %}
+{% endblock %}
+{% block extra_js %}
+  {% if not user.is_authenticated %}{{ block.super }}{% endif %}
+{% endblock %}

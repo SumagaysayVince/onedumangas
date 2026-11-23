@@ -1,0 +1,10 @@
+{% load i18n %}
+<details class="report-category-guide">
+  <summary>{% translate 'View category descriptions' %}</summary>
+  <dl>
+    {% for category in form.category_guide %}
+    <dt>{{ category.label }}</dt>
+    <dd>{{ category.description }}</dd>
+    {% endfor %}
+  </dl>
+</details>

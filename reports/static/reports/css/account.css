@@ -1,0 +1,15 @@
+.account-page { width: min(820px, calc(100% - 48px)); margin: 40px auto 48px; }
+.app-wrap .account-page { width: min(820px, 100%); margin: 0 auto; }
+.account-page .page-subtitle { margin: 12px 0 24px; }
+.account-page p { margin: 16px 0; line-height: 1.6; }
+.account-page .form-hint { margin-top: 6px; font-size: 13px; color: var(--gray-600); }
+.account-page .form-hint ul { padding-left: 20px; }
+.account-page input:not([type=checkbox]):not([type=hidden]) {
+  display: block; width: 100%; padding: 12px; border: 1px solid var(--gray-300);
+  border-radius: 8px; background: var(--surface); color: var(--gray-800); font: inherit;
+}
+.account-page .admin-checkbox { display: flex; align-items: center; gap: 8px; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) {
+  .account-page { width: calc(100% - 28px); margin-top: 24px; }
+}

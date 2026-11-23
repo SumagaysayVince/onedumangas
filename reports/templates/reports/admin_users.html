@@ -1,0 +1,65 @@
+{% extends 'reports/admin_management_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'User Management - One Dumangas' %}{% endblock %}
+{% block admin_content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">{% translate 'User Management' %}</h1>
+    <p class="page-subtitle">{% translate 'Provide account support and review access status. Citizens manage their own personal details.' %}</p>
+  </div>
+  <a href="{% url 'admin_user_create' %}" class="btn btn-navy"><i class="ti ti-user-plus"></i>{% translate 'Create Account' %}</a>
+</div>
+<form method="get" class="card admin-user-filters">
+  <div class="form-group">
+    <label class="form-label" for="user-search">{% translate 'Search accounts' %}</label>
+    <input id="user-search" name="search" class="form-control" placeholder="{% translate 'Username' %}" value="{{ search }}">
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="user-role">{% translate 'Role' %}</label>
+    <select id="user-role" name="role" class="form-control">
+      <option value="">{% translate 'All roles' %}</option>
+      {% for value, label in role_choices %}<option value="{{ value }}"{% if filter_role == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="user-status">{% translate 'Status' %}</label>
+    <select id="user-status" name="status" class="form-control">
+      <option value="">{% translate 'All accounts' %}</option>
+      <option value="active"{% if filter_status == 'active' %} selected{% endif %}>{% translate 'Active' %}</option>
+      <option value="inactive"{% if filter_status == 'inactive' %} selected{% endif %}>{% translate 'Inactive' %}</option>
+    </select>
+  </div>
+  <div class="admin-filter-actions"><button class="btn btn-navy" type="submit">{% translate 'Filter' %}</button><a href="{% url 'admin_users' %}" class="btn">{% translate 'Clear' %}</a></div>
+</form>
+<div class="card card-p0">
+  <div class="card-inner-header"><strong>{% blocktranslate count count=page_obj.paginator.count %}{{ count }} account{% plural %}{{ count }} accounts{% endblocktranslate %}</strong></div>
+  {% if page_obj %}
+  <div class="table-responsive">
+    <table class="data-table admin-user-table">
+      <thead><tr><th scope="col">{% translate 'Account' %}</th><th scope="col">{% translate 'Role' %}</th><th scope="col">{% translate 'Barangay' %}</th><th scope="col">{% translate 'Status' %}</th><th scope="col">{% translate 'Actions' %}</th></tr></thead>
+      <tbody>
+        {% for account in page_obj %}
+        <tr>
+          <td><strong>{{ account.username }}{% if account.pk == user.pk %} {% translate '(you)' %}{% endif %}</strong><small>{{ account.recovery_email_hint }}</small></td>
+          <td><span class="badge badge-cat">{{ account.get_role_display }}</span></td>
+          <td>{{ account.barangay|default:_('Not assigned') }}</td>
+          <td>{% if account.is_active %}<span class="badge badge-resolved">{% translate 'Active' %}</span>{% else %}<span class="badge badge-rejected">{% translate 'Suspended' %}</span>{% endif %}</td>
+          <td>
+            <div class="admin-row-actions">
+              {% if account.pk == user.pk %}<a class="btn btn-sm" href="{% url 'account_profile' %}">{% translate 'My account' %}</a>{% endif %}
+              {% if account.can_manage %}<a class="btn btn-sm" href="{% url 'admin_user_edit' account.pk %}" aria-label="{% blocktranslate with username=account.username %}Edit staff account {{ username }}{% endblocktranslate %}">{% translate 'Edit staff account' %}</a>{% endif %}
+              {% if account.can_support %}
+                {% if account.is_active %}<a class="btn btn-sm btn-outline" href="{% url 'admin_user_password' account.pk %}" aria-label="{% blocktranslate with username=account.username %}Send recovery link for {{ username }}{% endblocktranslate %}">{% translate 'Send recovery link' %}</a>{% endif %}
+                {% if account.can_change_status %}<a class="btn btn-sm" href="{% url 'admin_user_status' account.pk %}">{% if account.is_active %}{% translate 'Suspend' %}{% else %}{% translate 'Reactivate' %}{% endif %}</a>{% endif %}
+              {% elif account.pk != user.pk %}<span class="form-hint">{% translate 'Restricted account' %}</span>{% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<div class="empty-state"><i class="ti ti-users"></i><p>{% translate 'No accounts match your filters.' %}</p></div>{% endif %}
+</div>
+{% include 'reports/partials/admin_pagination.html' %}
+{% endblock %}

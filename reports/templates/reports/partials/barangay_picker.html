@@ -1,0 +1,22 @@
+{% load i18n %}
+<div data-barangay-picker
+     data-none="{% translate 'No barangay' %}"
+     data-no-matches="{% translate 'No matching barangays.' %}"
+     data-show="{% translate 'Show barangays' %}"
+     data-hide="{% translate 'Hide barangays' %}">
+  <div data-barangay-native>{{ field }}</div>
+  <div class="barangay-combobox" hidden>
+    <div class="barangay-input">
+      <input type="text" id="{{ field.id_for_label }}_search" class="form-control" role="combobox"
+             aria-autocomplete="list" aria-expanded="false" aria-controls="{{ field.id_for_label }}_options"
+             autocomplete="off" spellcheck="false" placeholder="{% translate 'Select or search barangays' %}">
+      <button type="button" class="barangay-toggle" tabindex="-1" aria-label="{% translate 'Show barangays' %}"
+              aria-controls="{{ field.id_for_label }}_options"></button>
+    </div>
+    <div class="barangay-popup" hidden>
+      <ul id="{{ field.id_for_label }}_options" class="barangay-options" role="listbox" aria-label="{% translate 'Barangays' %}" tabindex="-1"></ul>
+      <p class="barangay-status" role="status"></p>
+    </div>
+  </div>
+  {{ field.errors }}
+</div>

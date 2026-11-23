@@ -1,0 +1,19 @@
+{% extends 'reports/civic_base.html' %}
+{% load static i18n %}
+
+{% block title %}{% translate 'One Dumangas · Municipal Reporting' %}{% endblock %}
+{% block body_class %}{{ block.super }} civic-home{% endblock %}
+
+{% block civic_content %}
+<section class="civic-hero civic-tint">
+  <div class="civic-container civic-two-column">
+    <div class="civic-hero-copy">
+      <h1>{% translate 'Report a municipal concern' %}</h1>
+      <p class="civic-lead">{% translate 'Tell us about non-emergency infrastructure issues in Dumangas, such as road damage or drainage problems. Sign in to track your reports.' %}</p>
+      <a class="civic-button" href="{% url 'landing' %}">{% translate 'Report a concern' %} <span aria-hidden="true">↗</span></a>
+      <p class="civic-fine"><i class="ti ti-shield-check" aria-hidden="true"></i> {% translate 'For immediate danger, contact emergency services.' %}</p>
+    </div>
+    <img class="civic-hero-photo" src="{% static 'images/civic-road.png' %}" alt="{% translate 'Illustration of a damaged road in a Philippine community' %}" width="1536" height="1024" fetchpriority="high">
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% load i18n %}
+<article class="report-notification-item{% if not notice.is_read %} is-unread{% endif %}">
+  <div class="report-notification-content">
+    <h3>{% blocktranslate with notification=notice.get_notification_type_display report_id=notice.report_id %}{{ notification }} — Report #{{ report_id }}{% endblocktranslate %}</h3>
+    <p>{{ notice.report.barangay|default:_('Barangay not assigned') }} &middot; {{ notice.report.get_category_display }}</p>
+    <div class="report-notification-meta">
+      <time datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|date:'M j, Y g:i A' }}</time>
+      <span class="badge badge-{{ notice.report.status }}">{{ notice.report.get_status_display }}</span>
+      {% if not notice.is_read %}<span class="badge badge-cat">{% translate 'Unread' %}</span>{% endif %}
+    </div>
+  </div>
+  <form method="post" action="{% url 'open_staff_notification' notice.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn">{% translate 'Review report' %} <span class="notification-sr-only">#{{ notice.report_id }}</span></button>
+  </form>
+</article>

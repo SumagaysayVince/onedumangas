@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block title %}{% translate 'Dashboard — One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_citizen.html' %}{% endblock %}
+{% block body %}
+<div class="dashboard-page dashboard-page-citizen">
+<div class="app-wrap dashboard-app dashboard-app-citizen">
+  {% include 'reports/partials/sidebar_citizen.html' with section='dashboard' show_brand=True %}
+  <main class="main dashboard-main">
+    <div class="page-header dashboard-header">
+      <div><div class="page-title">{% translate 'Welcome back,' %} {{ user.get_full_name|default:user.username }} 👋</div>
+      <div class="page-subtitle">{% translate 'Here\'s what\'s happening in Dumangas today.' %}</div></div>
+      <a href="{% url 'citizen_submit' %}" class="btn btn-primary"><i class="ti ti-plus"></i>{% translate 'New report' %}</a>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card mc-blue"><div class="metric-info"><div class="metric-label">{% translate 'Total reports' %}</div><div class="metric-value">{{ total }}</div></div><div class="metric-icon"><i class="ti ti-clipboard-list"></i></div></div>
+      <div class="metric-card mc-amber"><div class="metric-info"><div class="metric-label">{% translate 'Pending' %}</div><div class="metric-value">{{ pending }}</div></div><div class="metric-icon"><i class="ti ti-clock"></i></div></div>
+      <div class="metric-card mc-purple"><div class="metric-info"><div class="metric-label">{% translate 'Ongoing' %}</div><div class="metric-value">{{ ongoing }}</div></div><div class="metric-icon"><i class="ti ti-tool"></i></div></div>
+      <div class="metric-card mc-green"><div class="metric-info"><div class="metric-label">{% translate 'Resolved' %}</div><div class="metric-value">{{ resolved }}</div></div><div class="metric-icon"><i class="ti ti-circle-check"></i></div></div>
+    </div>
+
+    <div class="card card-p0">
+      <div class="card-inner-header card-header"><div class="card-title"><i class="ti ti-list-details"></i>{% translate 'My recent reports' %}</div></div>
+      {% if my_reports %}
+      <div class="table-responsive" tabindex="0" role="region" aria-label="{% translate 'My recent reports' %}">
+      <table class="data-table">
+        <thead><tr><th style="width:30%">{% translate 'Title' %}</th><th style="width:18%">{% translate 'Category' %}</th><th style="width:16%">{% translate 'Priority' %}</th><th style="width:16%">{% translate 'Status' %}</th><th style="width:20%">{% translate 'Actions' %}</th></tr></thead>
+        <tbody>
+        {% for r in my_reports %}
+        <tr>
+          <td><strong>{{ r.title|truncatewords:5 }}</strong></td>
+          <td><span class="badge badge-cat">{{ r.short_category }}</span></td>
+          <td><span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }}</span></td>
+          <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+          <td class="citizen-report-actions">
+            <div class="report-action-group">
+              <a href="{% url 'citizen_report_detail' r.pk %}" class="btn btn-sm" title="{% translate 'View report' %}"><i class="ti ti-eye"></i></a>
+              {% if r.status == 'pending' %}
+              <a href="{% url 'citizen_report_edit' r.pk %}" class="btn btn-sm" title="{% translate 'Edit pending report' %}"><i class="ti ti-edit"></i></a>
+              {% endif %}
+              {% if r.status == 'pending' or r.status == 'rejected' %}
+              <form
+                method="post"
+                action="{% url 'citizen_report_delete' r.pk %}"
+                class="inline-form"
+                data-confirm-message="{% translate 'Delete this report? This will remove it from office dashboards and queues.' %}" onsubmit="return confirm(this.dataset.confirmMessage);"
+              >
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-delete-soft" title="{% translate 'Delete report' %}"><i class="ti ti-trash"></i></button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="empty-state"><i class="ti ti-clipboard"></i><p>{% translate 'No reports yet.' %} <a href="{% url 'citizen_submit' %}" style="color:var(--blue)">{% translate 'Submit your first report.' %}</a></p></div>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-title"><i class="ti ti-speakerphone"></i>{% translate 'Municipal updates' %}</div></div>
+      {% for ann in announcements %}
+      <article class="ann-card announcement-card announcement-card-compact">
+        {% if ann.image %}
+        <a href="{% url 'municipal_update_detail' ann.pk %}" class="announcement-media-link">
+          <img src="{{ ann.image.url }}" alt="{{ ann.title }}" class="announcement-card-image">
+        </a>
+        {% endif %}
+        <div class="announcement-card-content">
+          <div class="announcement-topline">
+            <span class="announcement-type">{{ ann.get_post_type_display }}</span>
+            <span class="announcement-date">{{ ann.created_at|date:"M j, Y" }}</span>
+          </div>
+          <h3 class="ann-title announcement-title">
+            <a href="{% url 'municipal_update_detail' ann.pk %}">{{ ann.title }}</a>
+          </h3>
+          <p class="ann-body announcement-body">{{ ann.content|truncatewords:20 }}</p>
+          <div class="announcement-actions">
+            <a href="{% url 'municipal_update_detail' ann.pk %}" class="btn btn-sm btn-outline">
+              <i class="ti ti-eye"></i>{% translate 'View' %}
+            </a>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <p style="font-size:12px;color:var(--gray-400)">{% translate 'No announcements at this time.' %}</p>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+</div>
+{% endblock %}

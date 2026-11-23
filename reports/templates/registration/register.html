@@ -1,0 +1,66 @@
+{% extends 'registration/access_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Create Account - One Dumangas' %}{% endblock %}
+{% block access_card_class %}access-card-register{% endblock %}
+{% block access_content %}
+<div class="access-heading">
+  <h1 id="access-title">{% translate 'Create your account' %}</h1>
+  <p>{% translate 'Report a concern and follow its progress.' %}</p>
+</div>
+<form class="access-form" method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="access-error-summary" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="access-field-grid">
+    <div class="access-field">
+      <label for="{{ form.first_name.id_for_label }}">{% translate 'First name' %} <span class="access-required" aria-hidden="true">*</span></label>
+      {{ form.first_name }}
+      {% for error in form.first_name.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="access-field">
+      <label for="{{ form.last_name.id_for_label }}">{% translate 'Last name' %} <span class="access-required" aria-hidden="true">*</span></label>
+      {{ form.last_name }}
+      {% for error in form.last_name.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+  </div>
+  <div class="access-field">
+    <label for="{{ form.username.id_for_label }}">{% translate 'Username' %} <span class="access-required" aria-hidden="true">*</span></label>
+    {{ form.username }}
+    {% for error in form.username.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+  </div>
+  <div class="access-field-grid">
+    <div class="access-field">
+      <label for="{{ form.email.id_for_label }}">{% translate 'Email address' %} <span class="access-required" aria-hidden="true">*</span></label>
+      {{ form.email }}
+      {% for error in form.email.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="access-field">
+      <label for="{{ form.phone.id_for_label }}">{% translate 'Phone number' %} <span class="access-optional">{% translate '(optional)' %}</span></label>
+      {{ form.phone }}
+      {% for error in form.phone.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+  </div>
+  <div class="access-field-grid">
+    <div class="access-field">
+      <label for="{{ form.password1.id_for_label }}">{% translate 'Password' %} <span class="access-required" aria-hidden="true">*</span></label>
+      {{ form.password1 }}
+      {% for error in form.password1.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="access-field">
+      <label for="{{ form.password2.id_for_label }}">{% translate 'Confirm password' %} <span class="access-required" aria-hidden="true">*</span></label>
+      {{ form.password2 }}
+      {% for error in form.password2.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+  </div>
+  <details class="access-password-help"{% if form.password1.errors or form.password2.errors %} open{% endif %}>
+    <summary>{% translate 'Password requirements' %}</summary>
+    <div>{{ form.password1.help_text|safe }}</div>
+  </details>
+  <label class="access-notifications" for="{{ form.receive_email_notifications.id_for_label }}">
+    {{ form.receive_email_notifications }}
+    <span><strong>{% translate 'Email me municipal updates' %}</strong><small>{% translate 'Optional notices about programs, events, and projects.' %}</small></span>
+  </label>
+  {% for error in form.receive_email_notifications.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
+  <button type="submit" class="btn access-submit">{% translate 'Create citizen account' %}</button>
+</form>
+<p class="access-switch">{% translate 'Already have an account?' %} <a href="{% url 'login' %}">{% translate 'Sign in' %}</a></p>
+{% endblock %}

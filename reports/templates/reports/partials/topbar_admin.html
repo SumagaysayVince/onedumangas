@@ -1,0 +1,25 @@
+{% load i18n %}
+<nav class="topbar topbar-admin">
+  <a class="brand" href="{% url 'home' %}" aria-label="{% translate 'One Dumangas home' %}">
+    {% include 'reports/partials/system_logo.html' %}
+    <span class="brand-name">One Dumangas</span>
+    <span class="role-chip">{% translate 'LGU Admin' %}</span>
+  </a>
+  <div class="topbar-links">
+    <a href="{% url 'admin_dashboard' %}" class="topbar-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}"><i class="ti ti-layout-dashboard"></i>{% translate 'Dashboard' %}</a>
+    <a href="{% url 'admin_all_reports' %}" class="topbar-link {% if request.resolver_match.url_name == 'admin_all_reports' %}active{% endif %}"><i class="ti ti-clipboard-list"></i>{% translate 'Reports' %}</a>
+    <a href="{% url 'admin_map' %}" class="topbar-link {% if request.resolver_match.url_name == 'admin_map' %}active{% endif %}"><i class="ti ti-map-2"></i>{% translate 'Map' %}</a>
+    <a href="{% url 'admin_announcements' %}" class="topbar-link {% if request.resolver_match.url_name == 'admin_announcements' %}active{% endif %}"><i class="ti ti-speakerphone"></i>{% translate 'Announcements' %}</a>
+    <a href="{% url 'admin_users' %}" class="topbar-link {% if '/admin-lgu/users/' in request.path %}active{% endif %}"><i class="ti ti-users"></i>{% translate 'Users' %}</a>
+  </div>
+  <div class="topbar-right">
+    {% include 'reports/partials/language_menu.html' %}
+    {% include 'reports/partials/report_notification_link.html' %}
+    <a href="{% url 'account_profile' %}" class="topbar-link staff-account-link" aria-label="{% translate 'My account' %}">{% include 'reports/partials/ui_icon.html' with name='account' %}<span>{% translate 'My account' %}</span></a>
+    <div class="user-pill">
+      <div class="user-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
+      <span>{{ user.username }}</span>
+    </div>
+    <a href="{% url 'logout' %}" class="topbar-logout" aria-label="{% translate 'Sign out' %}">{% include 'reports/partials/ui_icon.html' with name='logout' %}<span class="topbar-action-label">{% translate 'Sign out' %}</span></a>
+  </div>
+</nav>

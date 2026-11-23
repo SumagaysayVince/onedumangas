@@ -1,0 +1,19 @@
+{% extends 'reports/admin_management_base.html' %}
+{% load i18n %}
+{% block title %}{% translate 'Account Status - One Dumangas' %}{% endblock %}
+{% block admin_content %}
+<div class="page-header"><div>
+  <h1 class="page-title">{% if account.is_active %}{% translate 'Suspend account' %}{% else %}{% translate 'Reactivate account' %}{% endif %}</h1>
+  <p class="page-subtitle">{{ account.username }}: {% if account.is_active %}{% translate 'suspension prevents sign-in and keeps existing reports and records.' %}{% else %}{% translate 'reactivation restores sign-in access.' %}{% endif %} {% translate 'The action and reason will be recorded. A notification will be sent to the saved email address when available.' %}</p>
+</div></div>
+<div class="card admin-account-form">
+  <form method="post">
+    {% csrf_token %}
+    {% include 'reports/partials/admin_form_fields.html' %}
+    <div class="admin-row-actions">
+      <button type="submit" class="btn btn-navy">{% if account.is_active %}{% translate 'Suspend account' %}{% else %}{% translate 'Reactivate account' %}{% endif %}</button>
+      <a href="{% url 'admin_users' %}" class="btn">{% translate 'Cancel' %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

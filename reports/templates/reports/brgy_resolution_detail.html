@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'reports/css/mayor.css' %}?v=20261112-resolution-history">{% endblock %}
+{% block title %}{% translate 'Resolution Request - One Dumangas' %}{% endblock %}
+{% block topbar %}{% include 'reports/partials/topbar_brgy.html' %}{% endblock %}
+{% block body %}
+<div class="app-wrap resolution-page">
+  {% include 'reports/partials/sidebar_brgy.html' with section='resolutions' %}
+
+  <main class="main">
+    <div style="margin-bottom:14px">
+      <a href="{% url 'brgy_resolutions' %}" class="btn btn-sm">
+        <i class="ti ti-arrow-left"></i>{% translate 'Back to Resolutions' %}
+      </a>
+    </div>
+
+    <div class="row-65">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-file-description"></i>{% translate 'Related Report' %}</div>
+            <span class="badge badge-{{ resolution.report.priority_level }}">{{ resolution.report.get_priority_level_display }} - {{ resolution.report.priority_score }} {% translate 'pts' %}</span>
+          </div>
+          <h5 style="font-size:15px;font-weight:600;margin-bottom:12px">{{ resolution.report.title }}</h5>
+          <table class="info-table">
+            <tr><td>{% translate 'Barangay' %}</td><td>{{ resolution.report.barangay|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Category' %}</td><td>{{ resolution.report.get_category_display }}</td></tr>
+            <tr><td>{% translate 'Report status' %}</td><td><span class="badge badge-{{ resolution.report.status }}">{{ resolution.report.get_status_display }}</span></td></tr>
+            <tr><td>{% translate 'Location Impact' %}</td><td>{{ resolution.report.get_location_impact_display|default:_("Not assessed") }}</td></tr>
+            <tr><td>{% translate 'Location' %}</td><td>{{ resolution.report.location_name|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Validated by' %}</td><td>{{ resolution.report.validator_display_name|default:"-" }}</td></tr>
+          </table>
+          {% if resolution.mpdo_remarks %}
+          <div class="alert alert-info" style="margin-top:10px">
+            <i class="ti ti-message-circle"></i>
+            <span><strong>{% translate 'MPDO remarks / reason for request:' %}</strong> {{ resolution.mpdo_remarks }}</span>
+          </div>
+          {% endif %}
+          <hr style="border:none;border-top:1px solid var(--gray-200);margin:12px 0">
+          <div style="font-size:12px;font-weight:600;margin-bottom:6px">{% translate 'Description' %}</div>
+          <p style="font-size:12.5px;color:var(--gray-600);line-height:1.6;background:var(--gray-50);padding:10px 12px;border-radius:var(--radius-md)">
+            {{ resolution.report.description }}
+          </p>
+          {% if resolution.report.brgy_note %}
+          <div class="alert alert-success" style="margin-top:10px">
+            <i class="ti ti-circle-check"></i>
+            <span><strong>{% translate 'Barangay validation remark:' %}</strong> {{ resolution.report.brgy_note }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if resolution.mayor_decision %}
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i class="ti ti-gavel"></i>{% translate 'Office of the Mayor Decision' %}</div>
+            <span class="badge badge-{{ resolution.status }}">{{ resolution.get_status_display }}</span>
+          </div>
+          <table class="info-table">
+            <tr><td>{% translate 'Decision' %}</td><td>{{ resolution.get_mayor_decision_display }}</td></tr>
+            <tr><td>{% translate 'Reviewed by' %}</td><td>{{ resolution.reviewed_by.username|default:_("Office of the Mayor") }}</td></tr>
+            <tr><td>{% translate 'Date decided' %}</td><td>{{ resolution.decided_at|date:"F j, Y g:i A"|default:"-" }}</td></tr>
+          </table>
+          {% if resolution.mayor_remarks %}
+          <div class="alert alert-info" style="margin-top:10px">
+            <i class="ti ti-message-circle"></i>
+            <span><strong>{% translate 'Remarks:' %}</strong> {{ resolution.mayor_remarks }}</span>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+        {% include 'reports/partials/resolution_history.html' %}
+      </div>
+
+      <div>
+        <div class="card" style="border-color:#a5d6a7">
+          <div class="card-header">
+            <div class="card-title" style="color:var(--green)"><i class="ti ti-file-certificate"></i>{% translate 'Resolution Submission' %}</div>
+            <span class="badge badge-{{ resolution.status }}">{{ resolution.get_status_display }}</span>
+          </div>
+          {% if can_submit %}
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.resolution_version }}
+            <div class="form-group">
+              <label class="form-label">{% translate 'Resolution title' %}</label>
+              {{ form.resolution_title }}
+              {% if form.resolution_title.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.resolution_title.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate 'Resolution number' %}</label>
+              {{ form.resolution_number }}
+              {% if form.resolution_number.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.resolution_number.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate 'Resolution details' %}</label>
+              {{ form.resolution_details }}
+              {% if form.resolution_details.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.resolution_details.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="form-group">
+              <label class="form-label">{% translate 'Resolution document' %}</label>
+              {{ form.resolution_document }}
+              <div class="form-hint">{% translate 'PDF, Word document, or image. Provide details or upload a document before submitting.' %}</div>
+              {% if form.resolution_document.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.resolution_document.errors.0 }}</div>{% endif %}
+              {% if resolution.resolution_document %}
+              <a href="{{ resolution.resolution_document.url }}" target="_blank" rel="noopener" class="btn btn-sm" style="margin-top:8px">
+                <i class="ti ti-paperclip"></i>{% translate 'Current document' %}
+              </a>
+              {% endif %}
+            </div>
+            <button type="submit" class="btn btn-success" style="width:100%;justify-content:center">
+              <i class="ti ti-send"></i>{% translate 'Submit to Office of the Mayor' %}
+            </button>
+          </form>
+          {% else %}
+          <table class="info-table">
+            <tr><td>{% translate 'Title' %}</td><td>{{ resolution.resolution_title|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Number' %}</td><td>{{ resolution.resolution_number|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Submitted by' %}</td><td>{{ resolution.submitted_by.username|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Submitted' %}</td><td>{{ resolution.submitted_at|date:"F j, Y g:i A"|default:"-" }}</td></tr>
+          </table>
+          {% if resolution.resolution_details %}
+          <div style="font-size:12px;font-weight:600;margin:12px 0 6px">{% translate 'Resolution details' %}</div>
+          <p style="font-size:12.5px;color:var(--gray-600);line-height:1.6;background:var(--gray-50);padding:10px 12px;border-radius:var(--radius-md)">
+            {{ resolution.resolution_details }}
+          </p>
+          {% endif %}
+          {% if resolution.resolution_document %}
+          <a href="{{ resolution.resolution_document.url }}" target="_blank" rel="noopener" class="btn btn-success" style="margin-top:8px">
+            <i class="ti ti-paperclip"></i>{% translate 'Open resolution document' %}
+          </a>
+          {% endif %}
+          {% endif %}
+        </div>
+
+        {% if resolution.project_name %}
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px"><i class="ti ti-building-community"></i>{% translate 'Approved Project Details' %}</div>
+          <table class="info-table">
+            <tr><td>{% translate 'Project' %}</td><td>{{ resolution.project_name }}</td></tr>
+            <tr><td>{% translate 'Barangay' %}</td><td>{{ resolution.project_barangay|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Location' %}</td><td>{{ resolution.project_location|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Budget' %}</td><td>{% if resolution.estimated_budget %}₱{{ resolution.estimated_budget }}{% else %}-{% endif %}</td></tr>
+            <tr><td>{% translate 'Start date' %}</td><td>{{ resolution.target_start_date|date:"F j, Y"|default:"-" }}</td></tr>
+            <tr><td>{% translate 'Completion' %}</td><td>{{ resolution.target_completion_date|date:"F j, Y"|default:"-" }}</td></tr>
+          </table>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}
