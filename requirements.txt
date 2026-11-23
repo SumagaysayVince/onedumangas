@@ -2,3 +2,5 @@ Django==5.2.18
 Pillow==12.2.0
 psycopg[binary]>=3.2,<4
 django-storages[s3]>=1.14,<2
+gunicorn==27.0.1; sys_platform != "win32"
+whitenoise==6.12.0

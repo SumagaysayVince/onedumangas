@@ -71,8 +71,8 @@ DEBUG = env_bool('DEBUG', True)
 # LGU staff use the custom dashboard. The maintenance interface is opt-in in production.
 ENABLE_DJANGO_ADMIN = env_bool('ENABLE_DJANGO_ADMIN', DEBUG)
 
-ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', '*')
-CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS')
+ALLOWED_HOSTS = env_list('ALLOWED_HOSTS', os.environ.get('RENDER_EXTERNAL_HOSTNAME') or '*')
+CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', os.environ.get('RENDER_EXTERNAL_URL', ''))
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -99,6 +99,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+if not DEBUG:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
 
 ROOT_URLCONF = 'onedumangas.urls'
 
@@ -269,7 +272,7 @@ DEFAULT_FROM_EMAIL = os.environ.get(
     'DEFAULT_FROM_EMAIL',
     EMAIL_HOST_USER or 'One Dumangas LGU <no-reply@onedumangas.local>',
 )
-SITE_URL = os.environ.get('SITE_URL', 'http://127.0.0.1:8000')
+SITE_URL = os.environ.get('SITE_URL', os.environ.get('RENDER_EXTERNAL_URL') or 'http://127.0.0.1:8000')
 PASSWORD_RESET_TIMEOUT = 3600
 REPORT_PENDING_REMINDER_HOURS = int(os.environ.get('REPORT_PENDING_REMINDER_HOURS', '24'))
 REPORT_PENDING_ESCALATION_HOURS = int(os.environ.get('REPORT_PENDING_ESCALATION_HOURS', '72'))
