@@ -82,7 +82,7 @@ html:has(.civic-site),body:has(> .civic-site) { height:auto; min-height:100%; ov
 .civic-cta h2 { font-size:43px; }
 .civic-cta p:not(.civic-eyebrow) { margin-top:17px; font-size:14px; }
 .civic-footer { background:var(--civic-deep); color:#b8cad6; padding:12px 0; }
-.civic-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; min-height:40px; font-size:13px; }
+.civic-footer-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 20px; min-height:40px; font-size:13px; text-align:center; }
 /* The report center uses the same visual language and existing submission paths. */
 .civic-report-intro { padding:65px 0 70px; }
 .civic-report-intro h1 { max-width:750px; font-size:58px; }

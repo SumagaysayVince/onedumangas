@@ -2768,3 +2768,36 @@ msgstr "wala pa mabasa"
 msgid "username"
 msgstr "username"
 
+#, python-format
+msgid "Barangay %(barangay)s office"
+msgstr "Opisina sang Barangay %(barangay)s"
+
+msgid "Last updated"
+msgstr "Katapusan nga pag-update"
+
+msgid "LGU office"
+msgstr "Opisina sang LGU"
+
+msgid "LGU office for assignment"
+msgstr "Opisina sang LGU para sa pagtalana"
+
+msgid "Next office"
+msgstr "Masunod nga opisina"
+
+msgid "No further action"
+msgstr "Wala na sang sunod nga aksyon"
+
+msgid "No photo was attached to this report."
+msgstr "Wala sing litrato nga ginlakip sa sini nga report."
+
+msgid "Report reference"
+msgstr "Numero sang report"
+
+msgid "Check the highlighted fields"
+msgstr "Usisaa ang mga field nga ginmarkahan"
+
+msgid "Pin map center"
+msgstr "Butangi sang pin ang tunga sang mapa"
+
+msgid "Tap the map, or move it and pin the center."
+msgstr "I-tap ang mapa, ukon ihulag ini kag butangi sang pin ang tunga."

@@ -1,6 +1,7 @@
 from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
 from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
+from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
@@ -8,6 +9,9 @@ from django.urls import reverse
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.utils.translation import gettext as _
+
+
+OFFICE_ACCOUNT_ROLES = ('admin', 'barangay', 'mayor')
 
 
 def is_account_administrator(actor):
@@ -21,7 +25,7 @@ def can_manage_user(actor, account):
     # Citizen profiles are managed by their owners, including for account administrators.
     return (
         actor.is_authenticated and actor.is_active and actor.role == 'admin'
-        and account.role in ('admin', 'barangay', 'mayor')
+        and account.role in OFFICE_ACCOUNT_ROLES
         and (actor.is_superuser or not (account.is_staff or account.is_superuser))
     )
 
@@ -83,9 +87,11 @@ def send_account_status_email(account, active):
 
 def log_user_change(actor, account, message, *, created=False):
     # Reuse the existing audit table; the custom interface needs no schema changes.
-    LogEntry.objects.log_actions(
-        user_id=actor.pk,
-        queryset=[account],
+    LogEntry.objects.create(
+        user=actor,
+        content_type=ContentType.objects.get_for_model(account, for_concrete_model=False),
+        object_id=str(account.pk),
+        object_repr=str(account)[:200],
         action_flag=ADDITION if created else CHANGE,
         change_message=message,
     )

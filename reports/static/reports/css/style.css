@@ -2338,7 +2338,6 @@ button:focus-visible,
   overflow:hidden;
   border:1px solid rgba(255,255,255,0.12);
   border-radius:8px;
-  background-image:url("/static/images/landing-report-action.png");
   background-position:center;
   background-size:cover;
   box-shadow:var(--shadow-lg);
@@ -5233,9 +5232,6 @@ body:has(.citisen-redesign) .public-register-btn {
   margin-bottom:14px;
   overflow:hidden;
   border-radius:7px;
-  background-image:
-    linear-gradient(90deg, rgba(12,21,34,0.86) 0%, rgba(12,21,34,0.70) 48%, rgba(12,21,34,0.24) 100%),
-    url("/static/images/landing-report-action.png");
   background-position:center;
   background-size:cover;
   box-shadow:0 16px 32px rgba(35,47,67,0.16);
@@ -5712,9 +5708,6 @@ body:has(.citisen-redesign) .public-register-btn {
   min-height:360px;
   overflow:hidden;
   border-radius:7px;
-  background-image:
-    linear-gradient(90deg, rgba(12,21,34,0.88) 0%, rgba(12,21,34,0.72) 50%, rgba(12,21,34,0.26) 100%),
-    url("/static/images/landing-report-action.png");
   background-position:center;
   background-size:cover;
   box-shadow:0 16px 32px rgba(35,47,67,0.16);

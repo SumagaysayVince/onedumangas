@@ -130,11 +130,11 @@
         <div class="card-inner-header card-header">
           <div>
             <div class="section-kicker">{% translate 'Risk monitoring' %}</div>
-            <div class="card-title"><i class="ti ti-shield-exclamation"></i>{% translate 'Barangay Risk Watch' %}</div>
+            <h2 class="card-title" id="admin-risk-heading"><i class="ti ti-shield-exclamation" aria-hidden="true"></i>{% translate 'Barangay Risk Watch' %}</h2>
           </div>
         </div>
         {% if risk_barangays %}
-        <div class="table-responsive">
+        <div class="table-responsive" role="region" aria-labelledby="admin-risk-heading" tabindex="0">
           <table class="data-table dashboard-table compact-risk-table">
             <thead>
               <tr>
@@ -201,13 +201,13 @@
       <div class="card-inner-header card-header">
         <div>
           <div class="section-kicker">{% translate 'Requires action' %}</div>
-          <div class="card-title"><i class="ti ti-send"></i>{% translate 'Forwarded by Barangay' %}</div>
+          <h2 class="card-title" id="admin-forwarded-heading"><i class="ti ti-send" aria-hidden="true"></i>{% translate 'Forwarded by Barangay' %}</h2>
         </div>
         <a href="{% url 'admin_all_reports' %}?status=forwarded" class="btn btn-sm">
           {% translate 'View all' %} <i class="ti ti-chevron-right"></i>
         </a>
       </div>
-      <div class="table-responsive">
+      <div class="table-responsive" role="region" aria-labelledby="admin-forwarded-heading" tabindex="0">
         <table class="data-table dashboard-table">
           <thead>
             <tr>
@@ -266,13 +266,13 @@
       <div class="card-inner-header card-header">
         <div>
           <div class="section-kicker">{% translate 'For publication' %}</div>
-          <div class="card-title"><i class="ti ti-building-community"></i>{% translate 'Mayor-Approved Projects' %}</div>
+          <h2 class="card-title" id="admin-projects-heading"><i class="ti ti-building-community" aria-hidden="true"></i>{% translate 'Mayor-Approved Projects' %}</h2>
         </div>
         <a href="{% url 'admin_announcements' %}" class="btn btn-sm">
           {% translate 'Municipal info' %} <i class="ti ti-chevron-right"></i>
         </a>
       </div>
-      <div class="table-responsive">
+      <div class="table-responsive" role="region" aria-labelledby="admin-projects-heading" tabindex="0">
         <table class="data-table dashboard-table">
           <thead>
             <tr>
@@ -378,13 +378,13 @@
       <div class="card-inner-header card-header">
         <div>
           <div class="section-kicker">{% translate 'Active queue' %}</div>
-          <div class="card-title"><i class="ti ti-arrow-up-circle"></i>{% translate 'Priority-Ranked Reports' %}</div>
+          <h2 class="card-title" id="admin-priority-heading"><i class="ti ti-arrow-up-circle" aria-hidden="true"></i>{% translate 'Priority-Ranked Reports' %}</h2>
         </div>
         <a href="{% url 'admin_all_reports' %}" class="btn btn-sm">
           <i class="ti ti-external-link"></i>{% translate 'View all' %}
         </a>
       </div>
-      <div class="table-responsive">
+      <div class="table-responsive" role="region" aria-labelledby="admin-priority-heading" tabindex="0">
         <table class="data-table dashboard-table">
           <thead>
             <tr>

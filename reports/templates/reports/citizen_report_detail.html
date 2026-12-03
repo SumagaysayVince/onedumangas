@@ -1,190 +1,139 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load i18n l10n static %}
 
 {% block title %}{% translate 'Report Details - One Dumangas' %}{% endblock %}
 {% block topbar %}{% include 'reports/partials/topbar_citizen.html' %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'reports/css/citizen-report-detail.css' %}">{% endblock %}
 
 {% block body %}
 <div class="app-wrap">
   {% include 'reports/partials/sidebar_citizen.html' with section='reports' %}
 
-  <main class="main">
-    <div class="page-header">
-      <div>
-        <div class="page-title">{{ report.title }}</div>
-        <div class="page-subtitle">
-          {% translate 'Submitted' %} {{ report.created_at|date:"M j, Y g:i A" }}
+  <main class="main citizen-report-detail" id="main-content">
+    <a href="{% url 'citizen_my_reports' %}" class="citizen-detail-back">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i>{% translate 'My Reports' %}
+    </a>
+
+    <section class="card citizen-detail-summary" aria-labelledby="citizen-report-title">
+      <div class="citizen-detail-heading">
+        <div>
+          <p class="citizen-detail-reference">{% translate 'Report reference' %} <span>#{{ report.pk|unlocalize }}</span></p>
+          <h1 id="citizen-report-title">{{ report.title }}</h1>
         </div>
-      </div>
-      <div class="report-detail-actions">
-        {% if can_edit %}
-        <a href="{% url 'citizen_report_edit' report.pk %}" class="btn btn-primary btn-sm">
-          <i class="ti ti-edit"></i>{% translate 'Edit' %}
-        </a>
-        {% endif %}
-        {% if can_delete %}
-        <form
-          method="post"
-          action="{% url 'citizen_report_delete' report.pk %}"
-          class="inline-form"
-          data-confirm-message="{% translate 'Delete this report? This will remove it from office dashboards and queues.' %}" onsubmit="return confirm(this.dataset.confirmMessage);"
-        >
-          {% csrf_token %}
-          <button type="submit" class="btn btn-delete-soft btn-sm">
-            <i class="ti ti-trash"></i>{% translate 'Delete' %}
-          </button>
-        </form>
-        {% endif %}
-        <a href="{% url 'citizen_my_reports' %}" class="btn btn-sm">
-          <i class="ti ti-arrow-left"></i>{% translate 'Back' %}
-        </a>
-      </div>
-    </div>
-
-    <div class="metric-grid">
-      <div class="metric-card mc-blue">
-        <div class="metric-info">
-          <div class="metric-label">{% translate 'Category' %}</div>
-          <div class="metric-value" style="font-size:16px">{{ report.short_category }}</div>
-        </div>
-        <div class="metric-icon"><i class="ti ti-category"></i></div>
-      </div>
-
-      <div class="metric-card mc-amber">
-        <div class="metric-info">
-          <div class="metric-label">{% translate 'Priority' %}</div>
-          <div class="metric-value" style="font-size:16px">{{ report.get_priority_level_display }}</div>
-        </div>
-        <div class="metric-icon"><i class="ti ti-alert-triangle"></i></div>
-      </div>
-
-      <div class="metric-card mc-green">
-        <div class="metric-info">
-          <div class="metric-label">{% translate 'Status' %}</div>
-          <div class="metric-value" style="font-size:16px">{{ report.get_status_display }}</div>
-        </div>
-        <div class="metric-icon"><i class="ti ti-progress-check"></i></div>
-      </div>
-
-      <div class="metric-card mc-purple">
-        <div class="metric-info">
-          <div class="metric-label">{% translate 'Barangay' %}</div>
-          <div class="metric-value" style="font-size:16px">
-            {{ report.barangay|default:_("Not specified") }}
-          </div>
-        </div>
-        <div class="metric-icon">
-          <i class="ti ti-map-pin"></i>
-        </div>
-      </div>
-    </div>
-
-    <div class="row-65">
-      <div>
-        <div class="card">
-          <div class="card-title" style="margin-bottom:12px">
-            <i class="ti ti-file-description"></i>{% translate 'Report information' %}
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">{% translate 'Description' %}</label>
-            <div class="form-control" style="height:auto;min-height:92px;white-space:pre-wrap">
-              {{ report.description|default:_("No description provided.") }}
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label class="form-label">{% translate 'Location description' %}</label>
-              <div class="form-control" style="height:auto;min-height:40px">
-                {{ report.location_name|default:_("Not specified") }}
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">{% translate 'Coordinates' %}</label>
-              <div class="form-control" style="height:auto;min-height:40px;font-family:var(--mono);font-size:11px">
-                {% if report.latitude and report.longitude %}
-                  {{ report.latitude }}, {{ report.longitude }}
-                {% else %}
-                  {% translate 'No map pin submitted' %}
-                {% endif %}
-              </div>
-            </div>
-          </div>
-
-          {% if report.photo %}
-          <div class="form-group" style="margin-bottom:0">
-            <label class="form-label">{% translate 'Photo evidence' %}</label>
-            <a href="{{ report.photo.url }}" target="_blank" rel="noopener">
-              <img
-                src="{{ report.photo.url }}"
-                alt="{% blocktranslate with title=report.title %}Photo evidence for {{ title }}{% endblocktranslate %}"
-                class="report-photo-preview"
-                style="display:block;max-width:100%;border-radius:8px"
-              >
-            </a>
-          </div>
+        {% if can_edit or can_delete %}
+        <div class="citizen-detail-actions">
+          {% if can_edit %}
+          <a href="{% url 'citizen_report_edit' report.pk %}" class="btn btn-primary btn-sm">
+            <i class="ti ti-edit" aria-hidden="true"></i>{% translate 'Edit' %}
+          </a>
+          {% endif %}
+          {% if can_delete %}
+          <form method="post" action="{% url 'citizen_report_delete' report.pk %}" class="inline-form"
+                data-confirm-message="{% translate 'Delete this report? This will remove it from office dashboards and queues.' %}"
+                onsubmit="return confirm(this.dataset.confirmMessage);">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-delete-soft btn-sm">
+              <i class="ti ti-trash" aria-hidden="true"></i>{% translate 'Delete' %}
+            </button>
+          </form>
           {% endif %}
         </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:12px">
-            <i class="ti ti-history"></i>{% translate 'Status history' %}
-          </div>
-
-          {% if actions %}
-          <div class="timeline">
-            {% for action in actions %}
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-content">
-                <strong>{{ action.get_action_type_display }}</strong>
-                <div style="font-size:11px;color:var(--gray-400);margin-top:2px">
-                  {{ action.created_at|date:"M j, Y g:i A" }}
-                  {% if action.actor %} {% translate 'by' %} {{ action.actor.get_full_name|default:action.actor.username }}{% endif %}
-                </div>
-                {% if action.note %}
-                <p style="margin:6px 0 0;font-size:12px;color:var(--gray-600)">
-                  {{ action.note }}
-                </p>
-                {% endif %}
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-          {% else %}
-          <p style="font-size:12px;color:var(--gray-400);margin:0">
-            {% translate 'No staff updates yet. Your report is waiting for review.' %}
-          </p>
-          {% endif %}
-        </div>
+        {% endif %}
       </div>
-
-      <div class="card">
-        <div class="card-title" style="margin-bottom:12px">
-          <i class="ti ti-map-pin"></i>{% translate 'Issue location' %}
+      <dl class="citizen-detail-overview">
+        <div>
+          <dt>{% translate 'Status' %}</dt>
+          <dd><span class="badge badge-{{ report.status }}">{{ report.get_status_display }}</span></dd>
         </div>
+        <div>
+          <dt>{% translate 'Next office' %}</dt>
+          <dd>{{ next_office }}</dd>
+        </div>
+        <div>
+          <dt>{% translate 'Last updated' %}</dt>
+          <dd><time datetime="{{ report.updated_at|date:'c' }}">{{ report.updated_at|date:"M j, Y g:i A" }}</time></dd>
+        </div>
+      </dl>
+    </section>
 
+    <div class="citizen-detail-grid">
+      <section class="card citizen-detail-card" aria-labelledby="citizen-report-location">
+        <h2 class="card-title" id="citizen-report-location"><i class="ti ti-map-pin" aria-hidden="true"></i>{% translate 'Issue location' %}</h2>
         {% if report.latitude and report.longitude %}
-        <div class="map-help">
-          <i class="ti ti-info-circle"></i>
-          {% translate 'This map is read-only and shows the location attached to your report.' %}
-        </div>
         <div
           id="citizen-detail-map"
-          data-latitude="{{ report.latitude }}"
-          data-longitude="{{ report.longitude }}"
+          class="citizen-detail-media"
+          role="region"
+          aria-labelledby="citizen-report-location"
+          data-latitude="{{ report.latitude|unlocalize }}"
+          data-longitude="{{ report.longitude|unlocalize }}"
           data-title="{{ report.title|escape }}"
-          style="height:320px;border-radius:8px;border:1px solid var(--gray-200);overflow:hidden"
         ></div>
         {% else %}
-        <div class="empty-state" style="padding:28px 12px">
-          <i class="ti ti-map-off"></i>
+        <div class="citizen-detail-media citizen-detail-empty">
+          <i class="ti ti-map-off" aria-hidden="true"></i>
           <p>{% translate 'No map pin was submitted for this report.' %}</p>
         </div>
         {% endif %}
-      </div>
+        {% if report.location_name or report.latitude and report.longitude %}
+        <div class="citizen-detail-location-meta">
+          {% if report.location_name %}<p>{{ report.location_name }}</p>{% endif %}
+          {% if report.latitude and report.longitude %}
+          <p class="citizen-detail-coordinates"><span>{% translate 'Coordinates' %}</span> {{ report.latitude|unlocalize }}, {{ report.longitude|unlocalize }}</p>
+          {% endif %}
+        </div>
+        {% endif %}
+      </section>
+
+      <section class="card citizen-detail-card" aria-labelledby="citizen-report-photo">
+        <h2 class="card-title" id="citizen-report-photo"><i class="ti ti-photo" aria-hidden="true"></i>{% translate 'Photo evidence' %}</h2>
+        {% if report.photo %}
+        {% with photo_url=report.photo.url %}
+        <a href="{{ photo_url }}" class="citizen-detail-media" target="_blank" rel="noopener">
+          <img src="{{ photo_url }}" alt="{% blocktranslate with title=report.title %}Photo evidence for {{ title }}{% endblocktranslate %}" loading="lazy">
+        </a>
+        {% endwith %}
+        {% else %}
+        <div class="citizen-detail-media citizen-detail-empty">
+          <i class="ti ti-photo-off" aria-hidden="true"></i>
+          <p>{% translate 'No photo was attached to this report.' %}</p>
+        </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <div class="citizen-detail-grid">
+      <section class="card citizen-detail-card" aria-labelledby="citizen-report-information">
+        <h2 class="card-title" id="citizen-report-information"><i class="ti ti-file-description" aria-hidden="true"></i>{% translate 'Report information' %}</h2>
+        <p class="citizen-detail-description">{{ report.description|default:_("No description provided.") }}</p>
+        <dl class="citizen-detail-facts">
+          <div><dt>{% translate 'Category' %}</dt><dd>{{ report.get_category_display }}</dd></div>
+          <div><dt>{% translate 'Priority' %}</dt><dd><span class="badge badge-{{ report.priority_level }}">{{ report.get_priority_level_display }}</span></dd></div>
+          <div><dt>{% translate 'Barangay' %}</dt><dd>{{ report.barangay|default:_("Not specified") }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="card citizen-detail-card" aria-labelledby="citizen-report-history">
+        <h2 class="card-title" id="citizen-report-history"><i class="ti ti-history" aria-hidden="true"></i>{% translate 'Status history' %}</h2>
+        <ol class="timeline citizen-detail-history">
+          {% for action in actions %}
+          <li class="tl-item">
+            <strong>{{ action.get_action_type_display }}</strong>
+            <div class="citizen-detail-history-meta">
+              <time datetime="{{ action.created_at|date:'c' }}">{{ action.created_at|date:"M j, Y g:i A" }}</time>
+              {% if action.actor %} {% translate 'by' %} {{ action.actor.get_full_name|default:action.actor.username }}{% endif %}
+            </div>
+            {% if action.note %}<p>{{ action.note }}</p>{% endif %}
+          </li>
+          {% endfor %}
+          <li class="tl-item">
+            <strong>{% translate 'Submitted' %}</strong>
+            <div class="citizen-detail-history-meta">
+              <time datetime="{{ report.created_at|date:'c' }}">{{ report.created_at|date:"M j, Y g:i A" }}</time>
+            </div>
+          </li>
+        </ol>
+      </section>
     </div>
   </main>
 </div>

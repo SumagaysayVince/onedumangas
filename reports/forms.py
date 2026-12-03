@@ -287,6 +287,7 @@ class GuestReportForm(ReportCategoryFormMixin, forms.ModelForm):
     latitude  = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     longitude = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     barangay  = forms.ChoiceField(
+        label=_('Barangay'),
         choices=BARANGAY_CHOICES,
         required=True,
         widget=forms.Select(attrs={'class': 'form-control'}),
@@ -296,6 +297,13 @@ class GuestReportForm(ReportCategoryFormMixin, forms.ModelForm):
         model  = Report
         fields = ['barangay', 'title', 'category', 'description',
                   'photo', 'location_name', 'latitude', 'longitude']
+        labels = {
+            'title': _('Report title'),
+            'category': _('Category'),
+            'description': _('Description'),
+            'photo': _('Supporting image'),
+            'location_name': _('Location description'),
+        }
         widgets = {
             'title':         forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('Give your concern a short, clear title')}),
             'category':      forms.Select(attrs={'class': 'form-control'}),

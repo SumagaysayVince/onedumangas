@@ -140,6 +140,7 @@
     }
 
     const clearButton = byId('clear-location');
+    const pinCenterButton = byId('pin-map-center');
     if (!isLeafletReady()) {
       console.error('Leaflet is not loaded.');
       if (clearButton) {
@@ -155,7 +156,8 @@
       center: DUMANGAS_CENTER,
       zoom: 13,
       maxZoom: SAFE_MAP_MAX_ZOOM,
-      zoomControl: true
+      zoomControl: true,
+      scrollWheelZoom: !pinCenterButton
     });
 
     mapEl.dataset.leafletInitialized = 'true';
@@ -311,6 +313,14 @@
     if (locationButton) {
       locationButton.disabled = false;
       locationButton.addEventListener('click', useCurrentLocation);
+    }
+    if (pinCenterButton) {
+      pinCenterButton.disabled = false;
+      pinCenterButton.closest('.guest-map-controls').hidden = false;
+      pinCenterButton.addEventListener('click', function () {
+        const center = submitMap.getCenter();
+        placeMarker(center.lat, center.lng);
+      });
     }
 
     if (clearButton) {
@@ -503,8 +513,7 @@
   }
 
   function applyDashboardChartTheme(chart) {
-    const textColor = cssVar('--gray-600', '#4c5c70');
-    const mutedColor = cssVar('--gray-400', '#748397');
+    const textColor = cssVar('--brand-ink', '#294b63');
     const gridColor = cssVar('--gray-200', '#d9e2ec');
     const surfaceColor = cssVar('--surface', '#ffffff');
 
@@ -516,7 +525,7 @@
       Object.keys(chart.options.scales).forEach(function (key) {
         const scale = chart.options.scales[key];
         if (scale.ticks) {
-          scale.ticks.color = key === 'y' ? mutedColor : textColor;
+          scale.ticks.color = textColor;
         }
         if (scale.grid) {
           scale.grid.color = key === 'x' ? 'transparent' : gridColor;
@@ -563,8 +572,8 @@
                 backgroundColor: 'rgba(36, 99, 168, 0.12)',
                 tension: 0.35,
                 fill: true,
-                pointRadius: 3,
-                pointHoverRadius: 5
+                pointRadius: 4,
+                pointHoverRadius: 6
               },
               {
                 label: uiText('resolved', 'Resolved'),
@@ -572,11 +581,13 @@
                   return item.resolved;
                 }),
                 borderColor: cssVar('--green', '#247a53'),
+                borderDash: [6, 4],
                 backgroundColor: 'rgba(36, 122, 83, 0.10)',
                 tension: 0.35,
                 fill: true,
-                pointRadius: 3,
-                pointHoverRadius: 5
+                pointStyle: 'rectRot',
+                pointRadius: 4,
+                pointHoverRadius: 6
               }
             ]
           },
@@ -588,9 +599,8 @@
               legend: {
                 position: 'bottom',
                 labels: {
-                  color: cssVar('--gray-600', '#4c5c70'),
-                  boxWidth: 10,
-                  font: { size: 11 }
+                  usePointStyle: true,
+                  font: { size: 13, weight: '600' }
                 }
               },
               tooltip: {
@@ -603,12 +613,12 @@
             },
             scales: {
               x: {
-                ticks: { color: cssVar('--gray-600', '#4c5c70'), font: { size: 10 } },
+                ticks: { font: { size: 12 } },
                 grid: { display: false }
               },
               y: {
                 beginAtZero: true,
-                ticks: { precision: 0, color: cssVar('--gray-400', '#748397'), font: { size: 10 } },
+                ticks: { precision: 0, font: { size: 12 } },
                 grid: { color: cssVar('--gray-200', '#d9e2ec') }
               }
             }
@@ -648,9 +658,8 @@
               legend: {
                 position: 'bottom',
                 labels: {
-                  color: cssVar('--gray-600', '#4c5c70'),
-                  boxWidth: 10,
-                  font: { size: 11 }
+                  boxWidth: 12,
+                  font: { size: 13, weight: '600' }
                 }
               },
               tooltip: {

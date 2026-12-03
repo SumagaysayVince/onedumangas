@@ -1,5 +1,12 @@
 .env
+.env.*
+!.env.example
 *.pyc
 __pycache__/
 db.sqlite3
 staticfiles/
+media/
+*.log
+/_codex_artifacts/
+/landing-desktop.png
+/landing-mobile.png

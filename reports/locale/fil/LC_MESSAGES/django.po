@@ -2768,3 +2768,36 @@ msgstr "hindi pa nababasa"
 msgid "username"
 msgstr "username"
 
+#, python-format
+msgid "Barangay %(barangay)s office"
+msgstr "Tanggapan ng Barangay %(barangay)s"
+
+msgid "Last updated"
+msgstr "Huling update"
+
+msgid "LGU office"
+msgstr "Tanggapan ng LGU"
+
+msgid "LGU office for assignment"
+msgstr "Tanggapan ng LGU para sa pagtatalaga"
+
+msgid "Next office"
+msgstr "Susunod na tanggapan"
+
+msgid "No further action"
+msgstr "Wala nang susunod na aksyon"
+
+msgid "No photo was attached to this report."
+msgstr "Walang larawang kalakip ang ulat na ito."
+
+msgid "Report reference"
+msgstr "Numero ng ulat"
+
+msgid "Check the highlighted fields"
+msgstr "Suriin ang mga minarkahang field"
+
+msgid "Pin map center"
+msgstr "Markahan ang gitna ng mapa"
+
+msgid "Tap the map, or move it and pin the center."
+msgstr "I-tap ang mapa, o igalaw ito at markahan ang gitna."

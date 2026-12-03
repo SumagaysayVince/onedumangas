@@ -6,7 +6,7 @@
 
 {% block extra_css %}
 {{ block.super }}
-<link rel="stylesheet" href="{% static 'reports/css/guest-report.css' %}?v=20261119-navigation">
+<link rel="stylesheet" href="{% static 'reports/css/guest-report.css' %}?v=20261124-form-accessibility">
 <link rel="stylesheet" href="{% static 'reports/css/barangay-picker.css' %}">
 {% endblock %}
 
@@ -25,7 +25,24 @@
     {% csrf_token %}
     {{ form.latitude }}
     {{ form.longitude }}
-    {{ form.non_field_errors }}
+    {% if form.errors %}
+    <section class="guest-error-summary" id="guest-error-summary" tabindex="-1" aria-labelledby="guest-error-heading">
+      <h2 id="guest-error-heading">{% translate 'Check the highlighted fields' %}</h2>
+      {{ form.non_field_errors }}
+      <ul class="guest-error-links">
+        {% for field in form.visible_fields %}
+          {% for error in field.errors %}
+          <li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>
+          {% endfor %}
+        {% endfor %}
+        {% for field in form.hidden_fields %}
+          {% for error in field.errors %}
+          <li><a href="#guest-location-heading">{% translate 'Issue location' %}: {{ error }}</a></li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
     <div class="guest-form-grid">
       <section aria-labelledby="guest-details-heading">
@@ -81,7 +98,7 @@
 
       <section class="guest-location" aria-labelledby="guest-location-heading">
         <div class="guest-section-heading">
-          <h2 id="guest-location-heading"><i class="ti ti-map-pin" aria-hidden="true"></i>{% translate 'Issue location' %}</h2>
+          <h2 id="guest-location-heading" tabindex="-1"><i class="ti ti-map-pin" aria-hidden="true"></i>{% translate 'Issue location' %}</h2>
           <p>{% translate 'Help us find the right place.' %}</p>
         </div>
 
@@ -91,14 +108,19 @@
           {{ form.location_name.errors }}
         </div>
 
-        <div id="map-control-wrapper" class="guest-map-controls">
-          <button type="button" id="map-current-location-btn" class="guest-location-button" disabled>
-            <i class="ti ti-current-location" aria-hidden="true"></i>{% translate 'Use my location' %}
-          </button>
-          <p>{% translate 'Click on the map to drop a pin.' %}</p>
+        <div id="map-control-wrapper" class="guest-map-controls" hidden>
+          <div class="guest-map-actions">
+            <button type="button" id="map-current-location-btn" class="guest-location-button" disabled>
+              <i class="ti ti-current-location" aria-hidden="true"></i>{% translate 'Use my location' %}
+            </button>
+            <button type="button" id="pin-map-center" class="guest-location-button" disabled>
+              <i class="ti ti-map-pin" aria-hidden="true"></i>{% translate 'Pin map center' %}
+            </button>
+          </div>
+          <p id="guest-map-instructions">{% translate 'Tap the map, or move it and pin the center.' %}</p>
         </div>
 
-        <div id="submit-map" aria-label="{% translate 'Map of Dumangas' %}">
+        <div id="submit-map" role="region" aria-label="{% translate 'Map of Dumangas' %}" aria-describedby="guest-map-instructions">
           <noscript>{% translate 'Enable JavaScript to use the map, or enter a location description above.' %}</noscript>
         </div>
 
@@ -142,6 +164,6 @@
 
 {% block extra_js %}
 {{ block.super }}
-<script src="{% static 'reports/js/guest-report.js' %}?v=20261121-language"></script>
+<script src="{% static 'reports/js/guest-report.js' %}?v=20261124-form-accessibility"></script>
 <script src="{% static 'reports/js/barangay-picker.js' %}?v=20261121-language"></script>
 {% endblock %}

@@ -5,9 +5,10 @@ import re
 from unittest.mock import patch
 
 from django.contrib import admin as django_admin
-from django.contrib.admin.models import LogEntry
+from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
 from django.contrib.auth.models import Permission
 from django.contrib.auth.tokens import default_token_generator
+from django.contrib.contenttypes.models import ContentType
 from django.core import mail
 from django.core.cache import cache
 from django.core.management import call_command, CommandError
@@ -35,7 +36,10 @@ class UserManagementTests(TestCase):
             'resident', password=cls.password, email='resident@example.com',
             first_name='Private', last_name='Resident', phone='09123456789',
         )
-        cls.official = User.objects.create_user('official', password=cls.password, role='barangay', barangay='Bacay', email='official@example.com')
+        cls.official = User.objects.create_user(
+            'official', password=cls.password, role='barangay', barangay='Bacay',
+            email='official@example.com', first_name='Private', last_name='Staff', phone='09123456780',
+        )
         cls.mayor = User.objects.create_user('mayor', password=cls.password, role='mayor')
         cls.owner = User.objects.create_superuser('system-owner', email='owner@example.com', password=cls.password, role='admin')
 
@@ -73,24 +77,39 @@ class UserManagementTests(TestCase):
     def recovery_path(self):
         return re.search(r'https://portal\.example(\S+)', mail.outbox[-1].body).group(1)
 
-    def test_directory_hides_personal_details_and_citizen_edit_actions(self):
+    def test_directory_lists_only_office_accounts_and_hides_personal_details(self):
+        User.objects.create_user('legacy-account', role='legacy')
         response = self.client.get(reverse('admin_users'))
-        self.assertContains(response, 'resident')
-        self.assertContains(response, 'r***@***')
-        for private in ('Private Resident', self.citizen.email, self.citizen.phone):
+        self.assertCountEqual(
+            response.context['page_obj'],
+            [self.admin, self.manager, self.official, self.mayor, self.owner],
+        )
+        self.assertEqual(response.context['page_obj'].paginator.count, 5)
+        self.assertNotContains(response, self.citizen.username)
+        self.assertNotContains(response, '<option value="citizen">')
+        self.assertContains(response, 'o***@***')
+        for private in (self.official.get_full_name(), self.official.email, self.official.phone):
             self.assertNotContains(response, private)
         self.assertNotContains(response, reverse('admin_user_edit', args=[self.citizen.pk]))
         self.assertContains(response, reverse('admin_user_create'))
         self.assertContains(response, 'Create Account')
-        self.assertContains(response, self.support_url())
-        self.assertContains(response, self.support_url('admin_user_status'))
+        self.assertNotContains(response, self.support_url())
+        self.assertNotContains(response, self.support_url('admin_user_status'))
 
     def test_directory_search_cannot_probe_names_or_email_addresses(self):
-        for search in (self.citizen.email, 'Private Resident', self.citizen.phone):
-            response = self.client.get(reverse('admin_users'), {'search': search})
-            self.assertEqual(list(response.context['page_obj']), [])
-        response = self.client.get(reverse('admin_users'), {'search': 'resident', 'role': 'citizen', 'status': 'active'})
-        self.assertEqual(list(response.context['page_obj']), [self.citizen])
+        for search in (self.official.email, self.official.get_full_name(), self.official.phone):
+            with self.subTest(search=search):
+                response = self.client.get(reverse('admin_users'), {'search': search})
+                self.assertEqual(list(response.context['page_obj']), [])
+
+    def test_directory_filters_stay_within_office_roles(self):
+        url = reverse('admin_users')
+        for filters in ({'search': self.citizen.username}, {'role': 'citizen'}):
+            with self.subTest(filters=filters):
+                response = self.client.get(url, filters)
+                self.assertEqual(list(response.context['page_obj']), [])
+        response = self.client.get(url, {'search': self.official.username, 'role': 'barangay', 'status': 'active'})
+        self.assertEqual(list(response.context['page_obj']), [self.official])
 
     def test_regular_admin_cannot_edit_citizen_or_protected_accounts_through_direct_urls(self):
         protected = User.objects.create_user('protected-office', role='admin', is_staff=True)
@@ -122,7 +141,11 @@ class UserManagementTests(TestCase):
                 self.assertFalse(account.is_staff)
                 self.assertFalse(account.is_superuser)
                 self.assertFalse(account.has_perm('reports.change_user'))
-                self.assertTrue(LogEntry.objects.filter(user=self.admin, object_id=str(account.pk), action_flag=1).exists())
+                entry = LogEntry.objects.get(user=self.admin, object_id=str(account.pk))
+                self.assertEqual(entry.content_type, ContentType.objects.get_for_model(account))
+                self.assertEqual(entry.action_flag, ADDITION)
+                self.assertEqual(entry.object_repr, str(account))
+                self.assertEqual(entry.change_message, f'Created account with role: {account.get_role_display()}.')
                 self.assertTrue(Client().login(username=account.username, password=self.password))
 
     def test_regular_admin_creation_rejects_citizen_and_unknown_roles(self):
@@ -572,8 +595,12 @@ class UserManagementTests(TestCase):
         self.assertFalse(User.objects.filter(username='new-account').exists())
 
     def test_activity_scopes_account_entries_and_keeps_report_history(self):
-        LogEntry.objects.log_actions(
-            user_id=self.manager.pk, queryset=[self.citizen], action_flag=2,
+        LogEntry.objects.create(
+            user=self.manager,
+            content_type=ContentType.objects.get_for_model(self.citizen),
+            object_id=str(self.citizen.pk),
+            object_repr=str(self.citizen),
+            action_flag=CHANGE,
             change_message='Restricted account administration detail.',
         )
         self.request_link()

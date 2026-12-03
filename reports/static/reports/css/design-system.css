@@ -366,6 +366,36 @@ html:has(body.system-ui), body.system-ui {
   background:var(--brand-soft);
 }
 :root[data-theme] .system-ui .metric-note { color:var(--brand-muted); font-weight:400; font-size:13px; line-height:1.6; }
+
+:root[data-theme] .system-ui .admin-dashboard-main .metric-label {
+  color: var(--brand-ink);
+  font-size: 14px;
+  line-height: 1.35;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-theme] .system-ui .admin-dashboard-main .metric-card .metric-value {
+  font-size: clamp(32px, 3.2vw, 42px);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme] .system-ui .app-wrap .admin-dashboard-main .card-title { font-weight: 600; }
+:root[data-theme] .system-ui .admin-dashboard-main .dashboard-table { font-size: 14px; }
+:root[data-theme] .system-ui .admin-dashboard-main .dashboard-table th {
+  color: var(--brand-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root[data-theme] .system-ui .admin-dashboard-main .dashboard-table :is(.badge, .report-meta, .muted-cell) { font-size: 12px; }
+:root[data-theme] .system-ui .admin-dashboard-main .table-responsive:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: -3px;
+}
+
 .system-ui .data-table { table-layout:auto; }
 .system-ui :is(.data-table,.info-table) :is(th,td),
 .system-ui .data-table :is(.report-title,.report-meta) {

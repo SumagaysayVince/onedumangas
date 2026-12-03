@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: one-dumangas
+    runtime: python
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    buildCommand: >-
+      : "${DATABASE_URL:?Set the Supabase session pooler URL}"
+      "${SECRET_KEY:?Set a Django secret key}"
+      "${SUPABASE_PROJECT_REF:?Set the Supabase project reference}"
+      "${SUPABASE_STORAGE_BUCKET:?Set the Supabase storage bucket}"
+      "${SUPABASE_STORAGE_REGION:?Set the Supabase storage region}"
+      "${SUPABASE_STORAGE_ACCESS_KEY_ID:?Set the Supabase storage access key ID}"
+      "${SUPABASE_STORAGE_SECRET_ACCESS_KEY:?Set the Supabase storage secret access key}"
+      && python -m pip install -r requirements.txt
+      && python manage.py collectstatic --noinput
+      && python manage.py migrate --noinput
+    startCommand: 'python -m gunicorn onedumangas.wsgi:application --bind "0.0.0.0:$PORT"'
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: ENABLE_DJANGO_ADMIN
+        value: "false"
+      - key: USE_SUPABASE_STORAGE
+        value: "true"
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.dummy.EmailBackend
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_PROJECT_REF
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        sync: false
+      - key: SUPABASE_STORAGE_REGION
+        sync: false
+      - key: SUPABASE_STORAGE_ACCESS_KEY_ID
+        sync: false
+      - key: SUPABASE_STORAGE_SECRET_ACCESS_KEY
+        sync: false

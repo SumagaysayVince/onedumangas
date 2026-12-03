@@ -1,6 +1,23 @@
 (function () {
   'use strict';
 
+  const errorSummary = document.getElementById('guest-error-summary');
+  if (errorSummary) {
+    document.addEventListener('DOMContentLoaded', () => errorSummary.focus(), { once: true });
+    errorSummary.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href^="#"]');
+      const field = link && document.getElementById(link.hash.slice(1));
+      if (!field) {
+        return;
+      }
+
+      const picker = field.closest('[data-barangay-picker]');
+      const visibleField = picker?.querySelector('.barangay-combobox:not([hidden]) [role="combobox"]');
+      event.preventDefault();
+      (visibleField || field).focus();
+    });
+  }
+
   const input = document.getElementById('id_photo');
   const upload = document.querySelector('.guest-upload');
   const status = document.getElementById('guest-upload-status');

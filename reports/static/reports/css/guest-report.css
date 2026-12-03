@@ -155,6 +155,23 @@
 .guest-report .errorlist { margin: 5px 0 0; padding: 0; list-style: none; }
 .guest-report .errorlist, .guest-upload-status.has-error { color: var(--guest-error); font-size: 13px; }
 
+.guest-error-summary {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--guest-error);
+  border-inline-start-width: 4px;
+  border-radius: 6px;
+  background: var(--civic-surface);
+}
+
+.civic-site .guest-error-summary h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0; }
+.guest-error-links { margin: 7px 0 0; padding-inline-start: 20px; }
+.guest-error-links a { color: var(--guest-error); text-decoration: underline; text-underline-offset: 3px; }
+.guest-error-summary:focus,
+.guest-section-heading h2:focus,
+.guest-location #submit-map:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.guest-photo { position: relative; }
 .guest-photo-heading {
   display: flex;
   align-items: center;
@@ -230,15 +247,19 @@
 .guest-photo .report-photo-preview { max-width: min(100%, 360px); margin-top: 8px; }
 
 .guest-map-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 16px;
+  display: grid;
+  gap: 8px;
   margin-block: 12px 16px;
 }
 
+.guest-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .guest-map-controls p { font-size: 12px; }
-.guest-location-button { justify-content: flex-start; min-width: 172px; min-height: 36px; cursor: pointer; }
+.guest-location-button { min-height: 44px; text-align: start; cursor: pointer; }
 .guest-location-button:hover:enabled { border-color: var(--blue); }
 .guest-location-button:disabled { cursor: default; }
 
@@ -284,6 +305,7 @@
   white-space: nowrap;
 }
 
+.guest-clear-pin { min-height: 44px; }
 .guest-clear-pin:disabled { cursor: default; }
 .guest-clear-pin:hover:enabled, .guest-back:hover { text-decoration: underline; }
 
@@ -342,7 +364,7 @@
   .guest-location { padding: 24px 0 0; border: 0; border-top: 1px solid var(--guest-border); }
   .guest-report .guest-field .form-control { font-size: 16px; }
   .guest-report .report-category-guide summary { min-height: 36px; font-size: 12px; }
-  .guest-location-button, .guest-clear-pin { min-height: 44px; }
+  .guest-location #submit-map { height: 270px; }
   .guest-form-footer { flex-wrap: wrap; gap: 16px; }
   .guest-form-actions { width: 100%; justify-content: space-between; }
 }
@@ -353,6 +375,7 @@
   .guest-field > .guest-upload { gap: 11px; padding: 16px 13px; }
   .guest-upload-icon { flex-basis: 38px; height: 38px; }
   .guest-upload-browse { display: none; }
+  .guest-map-actions .guest-location-button { flex: 1 1 auto; }
   .guest-form-actions { gap: 14px; }
   .guest-form-actions .guest-submit { min-width: 0; }
 }

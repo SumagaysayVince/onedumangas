@@ -3,10 +3,7 @@
 {% block title %}{% translate 'User Management - One Dumangas' %}{% endblock %}
 {% block admin_content %}
 <div class="page-header">
-  <div>
-    <h1 class="page-title">{% translate 'User Management' %}</h1>
-    <p class="page-subtitle">{% translate 'Provide account support and review access status. Citizens manage their own personal details.' %}</p>
-  </div>
+  <h1 class="page-title">{% translate 'User Management' %}</h1>
   <a href="{% url 'admin_user_create' %}" class="btn btn-navy"><i class="ti ti-user-plus"></i>{% translate 'Create Account' %}</a>
 </div>
 <form method="get" class="card admin-user-filters">

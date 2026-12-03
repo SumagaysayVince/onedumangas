@@ -23,7 +23,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from .models import User, Report, Announcement, AdminAction, BarangayResolution, BarangayNotification
-from .report_notifications import visible_report_notifications
+from .report_notifications import barangay_recipients, visible_report_notifications
 from .report_priorities import refresh_report_priorities
 from .report_workflow import ADMIN_NEXT_STATUS, ReportChanged, check_report_version
 from .resolution_workflow import (
@@ -36,7 +36,7 @@ from .forms import (RegisterForm, LoginForm, ReportForm, GuestReportForm,
                     MUNICIPALITY_WIDE, AdminUserCreateForm, AdminUserEditForm,
                     ProfileForm, AccountSupportForm, AccountStatusForm, RecoverySetPasswordForm)
 from .notifications import send_municipal_update_email, create_barangay_mayor_decision_notification
-from .user_management import (can_manage_user, can_support_user, is_account_administrator,
+from .user_management import (OFFICE_ACCOUNT_ROLES, can_manage_user, can_support_user, is_account_administrator,
                               log_user_change, masked_email, send_recovery_email,
                               send_account_status_email)
 
@@ -297,15 +297,24 @@ def citizen_my_reports(request):
 @login_required
 @role_required('citizen', refresh_priorities=True)
 def citizen_report_detail(request, pk):
-    report  = get_object_or_404(Report, pk=pk, citizen=request.user)
-    actions = report.actions.all()
-    return render(request, 'reports/citizen_report_detail.html',
-                  {
-                      'report': report,
-                      'actions': actions,
-                      'can_edit': citizen_can_edit_report(report),
-                      'can_delete': citizen_can_delete_report(report),
-                  })
+    report = get_object_or_404(Report, pk=pk, citizen=request.user)
+    if report.status == 'pending':
+        if barangay_recipients(report).exists():
+            next_office = _('Barangay %(barangay)s office') % {'barangay': report.barangay.strip()}
+        else:
+            next_office = _('LGU office for assignment')
+    elif report.status in ('forwarded', 'ongoing'):
+        next_office = _('LGU office')
+    else:
+        next_office = _('No further action')
+
+    return render(request, 'reports/citizen_report_detail.html', {
+        'report': report,
+        'actions': report.actions.select_related('actor'),
+        'next_office': next_office,
+        'can_edit': citizen_can_edit_report(report),
+        'can_delete': citizen_can_delete_report(report),
+    })
 
 
 @login_required
@@ -920,7 +929,7 @@ def admin_dashboard(request):
 @login_required
 @role_required('admin')
 def admin_users(request):
-    accounts = User.objects.only(
+    accounts = User.objects.filter(role__in=OFFICE_ACCOUNT_ROLES).only(
         'pk', 'username', 'role', 'barangay', 'email', 'is_active', 'is_staff', 'is_superuser',
     ).order_by('username', 'pk')
     search = request.GET.get('search', '').strip()
@@ -945,7 +954,7 @@ def admin_users(request):
     return render(request, 'reports/admin_users.html', {
         'page_obj': page, 'pagination_query': query.urlencode(),
         'search': search, 'filter_role': role, 'filter_status': status,
-        'role_choices': User.ROLE_CHOICES,
+        'role_choices': [choice for choice in User.ROLE_CHOICES if choice[0] in OFFICE_ACCOUNT_ROLES],
     })
 
 
