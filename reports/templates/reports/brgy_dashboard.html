@@ -219,7 +219,7 @@
 
     <div class="card card-p0">
       <div class="card-inner-header card-header" style="border-bottom:1px solid var(--gray-200)">
-        <div class="card-title">
+        <div class="card-title" id="barangay-dashboard-announcements-heading">
           <i class="ti ti-speakerphone"></i>{% translate 'Municipal Announcements for Your Barangay' %}
         </div>
         <a href="{% url 'brgy_announcements' %}" class="btn btn-sm">
@@ -227,7 +227,7 @@
         </a>
       </div>
       {% if barangay_announcements %}
-      <div class="table-responsive">
+      <div class="table-responsive" role="region" aria-labelledby="barangay-dashboard-announcements-heading" tabindex="0">
       <table class="data-table announcement-table announcement-table-compact">
         <colgroup>
           <col class="announcement-table-col-title">

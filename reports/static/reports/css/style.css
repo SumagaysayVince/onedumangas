@@ -142,7 +142,8 @@ img { max-width:100% }
 .card-inner-header { padding:14px 16px; border-bottom:1px solid var(--gray-200) }
 
 /* ── TABLES ───────────────────────────────────────────────────────────────── */
-.data-table { width:100%; border-collapse:collapse; font-size:12px; table-layout:fixed }
+.data-table { width:100%; border-collapse:collapse; font-size:12px; table-layout:auto }
+.data-table-wide { --table-min-width:960px }
 .data-table th { text-align:left; padding:9px 12px; font-weight:700; color:var(--gray-400); border-bottom:1px solid var(--gray-200); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; background:var(--gray-50) }
 .data-table td { padding:11px 12px; border-bottom:1px solid var(--gray-200); vertical-align:middle; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .data-table tr:last-child td { border-bottom:none }
@@ -325,7 +326,7 @@ textarea[readonly] { background:var(--gray-50); color:var(--gray-600) }
 
 /* ── INFO TABLE ───────────────────────────────────────────────────────────── */
 .info-table { width:100%; font-size:12px }
-.info-table td:first-child { color:var(--gray-400); width:120px; font-weight:500; padding:4px 0; vertical-align:top }
+.info-table td:first-child { color:var(--gray-400); width:var(--info-label-width, 120px); font-weight:500; padding:4px 0; vertical-align:top }
 .info-table td:last-child  { color:var(--gray-800); padding:4px 0 4px 8px }
 
 .report-photo-block { margin-top:16px; padding:12px; border:1px solid var(--gray-200); border-radius:var(--radius-md); background:var(--gray-50) }
@@ -398,14 +399,14 @@ textarea[readonly] { background:var(--gray-50); color:var(--gray-600) }
 .dashboard-summary-grid { margin-bottom:14px }
 .summary-card { min-height:260px }
 .summary-card .card-header { margin-bottom:10px }
-.dashboard-table { min-width:860px }
 .report-cell { display:grid; gap:3px; min-width:0 }
 .report-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--gray-800) }
 .report-meta { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10.5px; color:var(--gray-400) }
 .muted-cell { font-size:11.5px; color:var(--gray-600) }
 .dashboard-alert { margin-bottom:14px }
 .table-responsive { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch }
-.table-responsive .data-table { min-width:720px }
+/* Resolve percentage columns against the full table width inside the scroll area. */
+.table-responsive > .data-table { width:max(100%, var(--table-min-width, 720px)) }
 .analytics-metric-grid { margin-bottom:14px }
 .dashboard-chart-grid,
 .dashboard-insight-grid { margin-bottom:14px; align-items:stretch }
@@ -420,7 +421,7 @@ textarea[readonly] { background:var(--gray-50); color:var(--gray-600) }
   display:block; width:100% !important; height:100% !important
 }
 .risk-panel { overflow:hidden }
-.compact-risk-table { min-width:620px }
+.compact-risk-table { --table-min-width:640px }
 .performance-card { min-height:260px }
 .performance-list { display:grid; gap:9px }
 .performance-row {
@@ -582,8 +583,6 @@ textarea[readonly] { background:var(--gray-50); color:var(--gray-600) }
   .map-search-btn,
   .map-location-btn { width:100% }
   #submit-map { height:330px }
-  .data-table { display:block; overflow-x:auto; table-layout:auto; white-space:nowrap }
-  .table-responsive .data-table { display:table; overflow:visible; table-layout:fixed }
   .admin-command { padding:16px; margin-bottom:12px }
   .admin-command h1 { font-size:23px }
   .admin-command-actions,
@@ -1044,8 +1043,7 @@ button:focus-visible,
 }
 
 .brgy-validation-table {
-  table-layout:fixed;
-  min-width:980px;
+  --table-min-width:980px;
 }
 
 .brgy-validation-col-report { width:26% }
@@ -1361,12 +1359,11 @@ button:focus-visible,
 }
 
 .announcement-table {
-  table-layout:fixed;
-  min-width:980px;
+  --table-min-width:980px;
 }
 
 .announcement-table-compact {
-  min-width:900px;
+  --table-min-width:900px;
 }
 
 .announcement-table-col-title { width:28% }
@@ -3683,19 +3680,6 @@ button:focus-visible,
     -webkit-overflow-scrolling:touch;
   }
 
-  .data-table {
-    display:table;
-    min-width:680px;
-    table-layout:auto;
-    white-space:normal;
-  }
-
-  .dashboard-table,
-  .announcement-table,
-  .brgy-validation-table {
-    min-width:760px;
-  }
-
   .data-table th,
   .data-table td {
     overflow:visible;
@@ -3918,10 +3902,6 @@ button:focus-visible,
 
   .btn {
     white-space:normal;
-  }
-
-  .data-table {
-    min-width:620px;
   }
 }
 

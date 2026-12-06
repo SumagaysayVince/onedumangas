@@ -9,7 +9,7 @@
   <main class="main">
     <div class="page-header">
       <div>
-        <div class="page-title">{% translate 'Municipal Announcements for Your Barangay' %}</div>
+        <div class="page-title" id="barangay-announcements-heading">{% translate 'Municipal Announcements for Your Barangay' %}</div>
         <div class="page-subtitle">
           {% if user.barangay %}{% translate 'Published municipal programs, events, and development projects for Brgy.' %} {{ user.barangay }}.{% else %}{% translate 'Published municipal programs, events, and development projects assigned to your barangay.' %}{% endif %}
         </div>
@@ -18,7 +18,7 @@
 
     <div class="card card-p0 announcement-table-card">
       {% if announcements %}
-      <div class="table-responsive">
+      <div class="table-responsive" role="region" aria-labelledby="barangay-announcements-heading" tabindex="0">
         <table class="data-table announcement-table">
           <colgroup>
             <col class="announcement-table-col-title">

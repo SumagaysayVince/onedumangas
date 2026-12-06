@@ -3,7 +3,7 @@
 {% block title %}{% translate 'User Management - One Dumangas' %}{% endblock %}
 {% block admin_content %}
 <div class="page-header">
-  <h1 class="page-title">{% translate 'User Management' %}</h1>
+  <h1 class="page-title" id="admin-users-heading">{% translate 'User Management' %}</h1>
   <a href="{% url 'admin_user_create' %}" class="btn btn-navy"><i class="ti ti-user-plus"></i>{% translate 'Create Account' %}</a>
 </div>
 <form method="get" class="card admin-user-filters">
@@ -31,7 +31,7 @@
 <div class="card card-p0">
   <div class="card-inner-header"><strong>{% blocktranslate count count=page_obj.paginator.count %}{{ count }} account{% plural %}{{ count }} accounts{% endblocktranslate %}</strong></div>
   {% if page_obj %}
-  <div class="table-responsive">
+  <div class="table-responsive" role="region" aria-labelledby="admin-users-heading" tabindex="0">
     <table class="data-table admin-user-table">
       <thead><tr><th scope="col">{% translate 'Account' %}</th><th scope="col">{% translate 'Role' %}</th><th scope="col">{% translate 'Barangay' %}</th><th scope="col">{% translate 'Status' %}</th><th scope="col">{% translate 'Actions' %}</th></tr></thead>
       <tbody>

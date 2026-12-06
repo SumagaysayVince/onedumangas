@@ -8,7 +8,7 @@
   <main class="main">
     <div class="page-header">
       <div>
-        <div class="page-title">{% translate 'Reports Awaiting Validation' %}</div>
+        <div class="page-title" id="barangay-validation-heading">{% translate 'Reports Awaiting Validation' %}</div>
         <div class="page-subtitle">{% translate 'Review, verify, then validate or reject before forwarding to the LGU.' %}</div>
       </div>
     </div>
@@ -22,7 +22,7 @@
 
     <div class="card card-p0">
       {% if reports %}
-      <div class="table-responsive">
+      <div class="table-responsive" role="region" aria-labelledby="barangay-validation-heading" tabindex="0">
       <table class="data-table brgy-validation-table">
         <colgroup>
           <col class="brgy-validation-col-report">

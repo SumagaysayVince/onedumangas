@@ -3,14 +3,14 @@
 {% block title %}{% translate 'Activity History - One Dumangas' %}{% endblock %}
 {% block admin_sidebar %}{% include 'reports/partials/sidebar_admin.html' with section='activity' %}{% endblock %}
 {% block admin_content %}
-<div class="page-header"><div><h1 class="page-title">{% translate 'Activity history' %}</h1><p class="page-subtitle">{% translate 'Review report actions and your account support history. Designated account administrators can review all account activity.' %}</p></div></div>
+<div class="page-header"><div><h1 class="page-title" id="admin-activity-heading">{% translate 'Activity history' %}</h1><p class="page-subtitle">{% translate 'Review report actions and your account support history. Designated account administrators can review all account activity.' %}</p></div></div>
 <nav class="admin-activity-tabs" aria-label="{% translate 'Activity type' %}">
   <a href="{% url 'admin_activity' %}" class="btn{% if kind == 'accounts' %} btn-navy{% endif %}"{% if kind == 'accounts' %} aria-current="page"{% endif %}>{% translate 'Account activity' %}</a>
   <a href="{% url 'admin_activity' %}?kind=reports" class="btn{% if kind == 'reports' %} btn-navy{% endif %}"{% if kind == 'reports' %} aria-current="page"{% endif %}>{% translate 'Report activity' %}</a>
 </nav>
 <div class="card card-p0">
   {% if page_obj %}
-  <div class="table-responsive">
+  <div class="table-responsive" role="region" aria-labelledby="admin-activity-heading" tabindex="0">
     <table class="data-table admin-activity-table">
       <thead><tr><th scope="col">{% translate 'Date' %}</th><th scope="col">{% translate 'Performed by' %}</th><th scope="col">{% if kind == 'reports' %}{% translate 'Report' %}{% else %}{% translate 'Account' %}{% endif %}</th><th scope="col">{% translate 'Action' %}</th></tr></thead>
       <tbody>

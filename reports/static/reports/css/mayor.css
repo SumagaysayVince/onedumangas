@@ -6,13 +6,12 @@
 .resolution-filters label { display:block; margin-bottom:7px; font-size:12px; font-weight:500; }
 .resolution-filters .form-control { width:100%; min-height:44px; }
 .resolution-page .data-table td { vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
-.resolution-page .data-table { min-width:740px; }
+.resolution-page .data-table { --table-min-width:740px; }
 .resolution-page .badge { white-space:normal; line-height:1.5; }
 .resolution-text { font-size:13px; line-height:1.8; overflow-wrap:anywhere; }
 .resolution-request-heading { margin:0 0 8px; font-size:20px; line-height:1.4; overflow-wrap:anywhere; }
-.resolution-page .info-table { width:100%; table-layout:fixed; }
+.resolution-page .info-table { width:100%; table-layout:fixed; --info-label-width:35%; }
 .resolution-page .info-table td { overflow-wrap:anywhere; }
-.resolution-page .info-table td:first-child { width:35%; }
 .resolution-page .row-65 > * { min-width:0; }
 .resolution-page .decision-panel { position:static; }
 .resolution-page .decision-panel .form-control { width:100%; }

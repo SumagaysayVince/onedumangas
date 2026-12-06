@@ -85,7 +85,6 @@
   .info-table { max-width:100%; }
   .table-responsive { max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; }
   .table-responsive:focus-visible { outline:3px solid var(--blue); outline-offset:-3px; }
-  .data-table { min-width:760px; table-layout:auto; }
 
   .btn, button, .topbar-link, .topbar-logout, .nav-link-item,
   .citisen-rail-nav a, .theme-toggle { min-height:44px; }

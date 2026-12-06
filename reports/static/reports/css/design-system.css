@@ -396,8 +396,9 @@ html:has(body.system-ui), body.system-ui {
   outline-offset: -3px;
 }
 
-.system-ui .data-table { table-layout:auto; }
-.system-ui :is(.data-table,.info-table) :is(th,td),
+.system-ui .data-table th { white-space:normal; overflow-wrap:normal; }
+.system-ui .data-table td,
+.system-ui .info-table td,
 .system-ui .data-table :is(.report-title,.report-meta) {
   white-space:normal;
   overflow-wrap:anywhere;
@@ -626,6 +627,7 @@ html:has(body.system-ui), body.system-ui {
   :root[data-theme] .system-ui .card { padding:22px; }
   :root[data-theme] .system-ui .card.card-p0 { padding:0; }
   :root[data-theme] .system-ui .card-inner-header { padding:18px 22px; }
+  :root[data-theme] .system-ui .data-table :is(th,td) { padding-inline:12px; }
   :root[data-theme] .system-ui .btn-sm { min-height:44px; }
   :root[data-theme] .system-ui .form-control { font-size:16px; }
   :root[data-theme] .system-ui .public-main { padding:28px 18px 36px; }
