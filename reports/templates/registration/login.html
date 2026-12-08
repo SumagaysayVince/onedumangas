@@ -17,7 +17,7 @@
   </div>
   <div class="access-field">
     <div class="access-label-row"><label for="{{ form.password.id_for_label }}">{% translate 'Password' %}</label><a href="{% url 'password_reset' %}">{% translate 'Forgot password?' %}</a></div>
-    {{ form.password }}
+    {% include 'registration/password_input.html' with field=form.password only %}
     {% for error in form.password.errors %}<p class="access-error" role="alert">{{ error }}</p>{% endfor %}
   </div>
   <button type="submit" class="btn access-submit">{% translate 'Sign in' %}</button>

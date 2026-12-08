@@ -6,6 +6,10 @@
 
   const DUMANGAS_CENTER = [10.8215809, 122.712398];
   const THEME_KEY = 'oneDumangasTheme';
+  const SATELLITE_TILE_URL =
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+  const SATELLITE_ATTRIBUTION =
+    'Source: <a href="https://goto.arcgisonline.com/maps/World_Imagery">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community';
   const SAFE_MAP_MAX_ZOOM = 16;
   const TILE_URL =
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
@@ -62,12 +66,72 @@
     return Math.min(Number.isFinite(value) ? value : SAFE_MAP_MAX_ZOOM, SAFE_MAP_MAX_ZOOM);
   }
 
-  function createBaseTileLayer() {
-    return L.tileLayer(TILE_URL, {
+  function createBaseTileLayer(url = TILE_URL, attribution = TILE_ATTRIBUTION) {
+    return L.tileLayer(url, {
       maxZoom: SAFE_MAP_MAX_ZOOM,
       maxNativeZoom: SAFE_MAP_MAX_ZOOM,
-      attribution: TILE_ATTRIBUTION
+      attribution
     });
+  }
+
+  function createSatellitePlaceLabels(map, loadLocations) {
+    const labels = L.layerGroup();
+    let places = [];
+
+    function render() {
+      labels.clearLayers();
+      const zoom = map.getZoom();
+      const bounds = map.getBounds();
+      const tooltips = [];
+
+      for (const place of places) {
+        const coordinates = [place.latitude, place.longitude];
+        if (zoom < place.labelZoom || !bounds.contains(coordinates)) continue;
+
+        const text = document.createElement('span');
+        text.textContent = place.mapLabel || place.name;
+        const tooltip = L.tooltip({
+          pane: 'overlayPane',
+          direction: 'center',
+          className: 'satellite-place-label',
+          opacity: 1
+        }).setLatLng(coordinates).setContent(text);
+        labels.addLayer(tooltip);
+        tooltips.push(tooltip);
+      }
+
+      const container = map.getContainer();
+      const mapBox = container.getBoundingClientRect();
+      const occupied = Array.from(container.querySelectorAll('.leaflet-control'), control => control.getBoundingClientRect());
+      const positioned = tooltips.map(tooltip => ({ tooltip, box: tooltip.getElement().getBoundingClientRect() }));
+      const gap = 4;
+
+      for (const { tooltip, box } of positioned) {
+        const clipped = box.left < mapBox.left || box.top < mapBox.top || box.right > mapBox.right || box.bottom > mapBox.bottom;
+        const overlaps = occupied.some(other => box.left < other.right + gap && box.right > other.left - gap
+          && box.top < other.bottom + gap && box.bottom > other.top - gap);
+        if (clipped || overlaps) {
+          labels.removeLayer(tooltip);
+        } else {
+          occupied.push(box);
+        }
+      }
+    }
+
+    labels.on('add', function () {
+      map.on('moveend', render);
+      loadLocations().then(function (locations) {
+        places = locations.filter(place => place.labelZoom).sort((a, b) => a.labelZoom - b.labelZoom);
+        if (map.hasLayer(labels)) render();
+      }).catch(function (error) {
+        console.warn('Could not load satellite place labels.', error);
+      });
+    });
+    labels.on('remove', function () {
+      map.off('moveend', render);
+      labels.clearLayers();
+    });
+    return labels;
   }
 
   function setLoading(button, html) {
@@ -92,34 +156,42 @@
     }
   }
 
-  function ensureSubmitMapControls(mapEl) {
-    if (byId('map-control-wrapper')) {
-      return;
+  function normalizeLocationName(name) {
+    return name.normalize('NFKD').toLowerCase()
+      .replace(/\p{Mark}/gu, '')
+      .replace(/[^\p{Letter}\p{Number}]+/gu, ' ')
+      .trim()
+      .replace(/\bbrgy\b/g, 'barangay')
+      .replace(/\brd$/g, 'road')
+      .replace(/\bst$/g, 'street');
+  }
+
+  function findReportLocations(locations, query) {
+    const name = normalizeLocationName(query);
+    if (!name) return [];
+
+    const words = name.split(' ');
+    const localWords = words.filter(word => word !== 'dumangas' && word !== 'iloilo');
+    const terms = localWords.length ? localWords : words;
+    const matches = [];
+
+    for (const location of locations) {
+      const names = [location.name, ...(location.aliases || [])].map(normalizeLocationName);
+      const nameWords = names.join(' ').split(' ');
+      if (names.includes(name)) {
+        matches.push({ location, rank: 0 });
+      } else if (terms.every(term => nameWords.includes(term))) {
+        matches.push({ location, rank: 1 });
+      } else if (terms.every(term => nameWords.includes(term) || (
+        /^\p{Letter}{2,}$/u.test(term) && nameWords.some(word => word.startsWith(term))
+      ))) {
+        matches.push({ location, rank: 2 });
+      }
     }
 
-    const wrapper = document.createElement('div');
-    wrapper.id = 'map-control-wrapper';
-    wrapper.style.marginBottom = '12px';
-    wrapper.innerHTML = `
-      <div class="map-control-bar">
-        <input
-          type="text"
-          id="map-search-input"
-          class="map-search-input"
-        >
-        <button type="button" id="map-search-btn" class="map-search-btn">
-          <i class="ti ti-search"></i>
-          ${escapeHtml(uiText('search', 'Search'))}
-        </button>
-        <button type="button" id="map-current-location-btn" class="map-location-btn">
-          <i class="ti ti-current-location"></i>
-          ${escapeHtml(uiText('useLocation', 'Use my location'))}
-        </button>
-      </div>
-    `;
-
-    wrapper.querySelector('input').placeholder = uiText('searchLocation', 'Search location...');
-    mapEl.parentNode.insertBefore(wrapper, mapEl);
+    const exact = matches.filter(match => match.rank === 0);
+    return (exact.length ? exact : matches.sort((a, b) => a.rank - b.rank))
+      .slice(0, 5).map(match => match.location);
   }
 
   function initSubmitMap() {
@@ -141,6 +213,7 @@
 
     const clearButton = byId('clear-location');
     const pinCenterButton = byId('pin-map-center');
+    const searchControls = byId('map-search-controls');
     if (!isLeafletReady()) {
       console.error('Leaflet is not loaded.');
       if (clearButton) {
@@ -149,8 +222,6 @@
       }
       return;
     }
-
-    ensureSubmitMapControls(mapEl);
 
     submitMap = L.map('submit-map', {
       center: DUMANGAS_CENTER,
@@ -161,9 +232,42 @@
     });
 
     mapEl.dataset.leafletInitialized = 'true';
-    createBaseTileLayer().addTo(submitMap);
+    const streetLayer = createBaseTileLayer().addTo(submitMap);
+    const satelliteTiles = createBaseTileLayer(SATELLITE_TILE_URL, SATELLITE_ATTRIBUTION);
+    const satelliteLayer = searchControls ? L.layerGroup([
+      satelliteTiles,
+      createSatellitePlaceLabels(submitMap, loadLocations)
+    ]) : satelliteTiles;
+    const mapTypes = L.control.layers({
+      [escapeHtml(uiText('streetMap', 'Street'))]: streetLayer,
+      [escapeHtml(uiText('satelliteMap', 'Satellite'))]: satelliteLayer
+    }, {}, { collapsed: false }).addTo(submitMap);
+    const mapTypesControl = mapTypes.getContainer();
+    mapTypesControl.setAttribute('role', 'group');
+    mapTypesControl.setAttribute('aria-label', uiText('mapType', 'Map type'));
+    let pinVersion = 0;
+    let locationsRequest = null;
 
-    function updateCoordinateLabel(latText, lngText) {
+    function loadLocations() {
+      if (!locationsRequest) {
+        const request = new AbortController();
+        const timeout = setTimeout(function () { request.abort(); }, 10000);
+        locationsRequest = fetch(searchControls.dataset.locationsUrl, { signal: request.signal })
+          .then(function (response) {
+            if (!response.ok) throw new Error(`Could not load the location index: ${response.status}`);
+            return response.json();
+          })
+          .then(data => data.locations)
+          .catch(function (error) {
+            locationsRequest = null;
+            throw error;
+          })
+          .finally(() => clearTimeout(timeout));
+      }
+      return locationsRequest;
+    }
+
+    function updateCoordinateLabel(latText, lngText, name) {
       const label = byId('coord-label');
       if (!label) {
         return;
@@ -172,12 +276,12 @@
       label.innerHTML = `
         <i class="ti ti-map-pin" aria-hidden="true"></i>
         ${escapeHtml(uiText('locationPinned', 'Location pinned:'))}
-        <strong>${latText}, ${lngText}</strong>
+        <strong>${name ? `${escapeHtml(name)} · ` : ''}${latText}, ${lngText}</strong>
       `;
       label.style.color = 'var(--green)';
     }
 
-    function placeMarker(lat, lng) {
+    function placeMarker(lat, lng, name = '') {
       if (!isUsableCoordinate(lat, lng)) {
         console.error('Invalid map coordinates:', lat, lng);
         return;
@@ -187,6 +291,7 @@
       const longitude = Number(lng);
       const latText = latitude.toFixed(6);
       const lngText = longitude.toFixed(6);
+      pinVersion += 1;
 
       latInput.value = latText;
       lngInput.value = lngText;
@@ -204,60 +309,100 @@
         submitMarker.setLatLng([latitude, longitude]);
       }
 
-      updateCoordinateLabel(latText, lngText);
+      updateCoordinateLabel(latText, lngText, name);
       if (clearButton) {
         clearButton.disabled = false;
       }
-      submitMap.setView([latitude, longitude], safeMapZoom(Math.max(submitMap.getZoom(), 15)));
+      const zoom = name ? SAFE_MAP_MAX_ZOOM : Math.max(submitMap.getZoom(), 15);
+      submitMap.setView([latitude, longitude], safeMapZoom(zoom));
       submitMarker
         .bindPopup(`
-          <strong>${escapeHtml(uiText('reportLocation', 'Report location'))}</strong><br>
+          <strong>${escapeHtml(name || uiText('reportLocation', 'Report location'))}</strong><br>
           <span style="font-size:11px">${latText}, ${lngText}</span>
         `)
         .openPopup();
     }
 
-    async function searchLocation() {
-      const input = byId('map-search-input');
-      const query = input ? input.value.trim() : '';
-
-      if (!query) {
+    function initLocationSearch() {
+      if (!searchControls) {
         return;
       }
+      const input = byId('map-search-input');
+      const button = byId('map-search-btn');
+      const status = byId('map-search-status');
+      const results = byId('map-search-results');
+      let pendingSearch = null;
 
-      const resetButton = setLoading(
-        byId('map-search-btn'),
-        `<i class="ti ti-loader-2"></i> ${escapeHtml(uiText('searching', 'Searching...'))}`
-      );
+      function selectLocation(location) {
+        status.textContent = '';
+        placeMarker(location.latitude, location.longitude, location.name);
+      }
 
-      try {
-        const params = new URLSearchParams({
-          format: 'json',
-          q: query,
-          limit: '1'
+      function displayResults(locations) {
+        status.textContent = uiText('chooseMapLocation', 'Choose a result to pin it on the map.');
+        locations.forEach(function (location) {
+          const item = document.createElement('li');
+          const result = document.createElement('button');
+          result.className = 'btn map-search-result';
+          result.type = 'button';
+          result.textContent = location.name;
+          result.addEventListener('click', function () { selectLocation(location); });
+          item.append(result);
+          results.append(item);
         });
-        const response = await fetch(
-          `https://nominatim.openstreetmap.org/search?${params.toString()}`
-        );
+      }
 
-        if (!response.ok) {
-          throw new Error(`Search request failed: ${response.status}`);
-        }
-
-        const data = await response.json();
-        if (!data.length) {
-          alert(uiText('locationNotFound', 'Location not found. Try a more specific address or landmark.'));
+      async function searchLocation() {
+        const query = input.value.trim();
+        if (!query || pendingSearch) {
           return;
         }
 
-        submitMap.setView([Number(data[0].lat), Number(data[0].lon)], safeMapZoom(16));
-        placeMarker(data[0].lat, data[0].lon);
-      } catch (error) {
-        console.error('Location search failed:', error);
-        alert(uiText('locationSearchFailed', 'Location search failed. Please try again.'));
-      } finally {
-        resetButton();
+        const request = Symbol();
+        pendingSearch = request;
+        const version = ++pinVersion;
+        results.replaceChildren();
+        status.textContent = uiText('searching', 'Searching...');
+
+        try {
+          const locationIndex = await loadLocations();
+          if (pendingSearch !== request) {
+            return;
+          }
+
+          const locations = findReportLocations(locationIndex, query);
+          if (!locations.length) {
+            status.textContent = uiText('locationNotFound', 'No mapped location found. Try a nearby landmark or place the pin on the map.');
+          } else if (locations.length === 1 && version === pinVersion) {
+            selectLocation(locations[0]);
+          } else {
+            displayResults(locations);
+          }
+        } catch {
+          if (pendingSearch === request) {
+            status.textContent = uiText('locationSearchFailed', 'Location search failed. Please try again.');
+          }
+        } finally {
+          if (pendingSearch === request) {
+            pendingSearch = null;
+          }
+        }
       }
+
+      button.addEventListener('click', searchLocation);
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          searchLocation();
+        }
+      });
+      input.addEventListener('input', function () {
+        pendingSearch = null;
+        status.textContent = '';
+        results.replaceChildren();
+      });
+      submitMap.attributionControl.addAttribution('<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap</a>');
+      searchControls.hidden = false;
     }
 
     function useCurrentLocation() {
@@ -271,12 +416,14 @@
         `<i class="ti ti-loader-2"></i> ${escapeHtml(uiText('locating', 'Locating...'))}`
       );
 
+      const version = ++pinVersion;
       navigator.geolocation.getCurrentPosition(
         function (position) {
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          submitMap.setView([lat, lng], safeMapZoom(17));
-          placeMarker(lat, lng);
+          if (version === pinVersion) {
+            const { latitude, longitude } = position.coords;
+            submitMap.setView([latitude, longitude], safeMapZoom(17));
+            placeMarker(latitude, longitude);
+          }
           resetButton();
         },
         function (error) {
@@ -302,13 +449,8 @@
       placeMarker(event.latlng.lat, event.latlng.lng);
     });
 
-    const searchButton = byId('map-search-btn');
     const locationButton = byId('map-current-location-btn');
-    const searchInput = byId('map-search-input');
-
-    if (searchButton) {
-      searchButton.addEventListener('click', searchLocation);
-    }
+    initLocationSearch();
 
     if (locationButton) {
       locationButton.disabled = false;
@@ -327,6 +469,7 @@
       const label = byId('coord-label');
       const unpinnedLabel = label.innerHTML;
       clearButton.addEventListener('click', function () {
+        pinVersion += 1;
         submitMarker.remove();
         submitMarker = null;
         latInput.value = '';
@@ -334,15 +477,6 @@
         label.innerHTML = unpinnedLabel;
         label.style.removeProperty('color');
         clearButton.disabled = true;
-      });
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter') {
-          event.preventDefault();
-          searchLocation();
-        }
       });
     }
 

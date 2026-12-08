@@ -108,7 +108,9 @@
           {{ form.location_name.errors }}
         </div>
 
-        <div id="map-control-wrapper" class="guest-map-controls" hidden>
+        {% include 'reports/partials/report_location_search.html' only %}
+
+        <div class="guest-map-controls" hidden>
           <div class="guest-map-actions">
             <button type="button" id="map-current-location-btn" class="guest-location-button" disabled>
               <i class="ti ti-current-location" aria-hidden="true"></i>{% translate 'Use my location' %}

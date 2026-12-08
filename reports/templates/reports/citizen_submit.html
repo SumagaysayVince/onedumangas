@@ -83,9 +83,10 @@
           <div class="form-group">
             <label class="form-label">{% translate 'Location description' %}</label>{{ form.location_name }}
           </div>
+          {% include 'reports/partials/report_location_search.html' with show_current_location=True only %}
           <p class="map-help"><i class="ti ti-info-circle"></i> {% translate 'Click on the map or use your current location to drop a pin.' %}</p>
           <div id="submit-map"></div>
-          <div class="coord-label" id="coord-label">
+          <div class="coord-label" id="coord-label" aria-live="polite">
             <i class="ti ti-map-pin"></i> {% translate 'No location pinned yet' %}
           </div>
         </div>

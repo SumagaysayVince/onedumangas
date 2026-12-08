@@ -1,0 +1,18 @@
+{% load i18n static %}
+<div id="map-search-controls" class="map-search-controls" role="search" aria-labelledby="map-search-label"
+     data-locations-url="{% static 'reports/data/dumangas-locations.json' %}?v=20261208-satellite-labels" hidden>
+  <label id="map-search-label" class="form-label" for="map-search-input">{% translate 'Search location' %}</label>
+  <div class="map-control-bar">
+    <input type="search" id="map-search-input" class="map-search-input" maxlength="160" autocomplete="off" enterkeyhint="search" placeholder="{% translate 'Barangay, street, or landmark' %}">
+    <button type="button" id="map-search-btn" class="map-search-btn">
+      <i class="ti ti-search" aria-hidden="true"></i>{% translate 'Search' %}
+    </button>
+    {% if show_current_location %}
+    <button type="button" id="map-current-location-btn" class="map-location-btn">
+      <i class="ti ti-current-location" aria-hidden="true"></i>{% translate 'Use my location' %}
+    </button>
+    {% endif %}
+  </div>
+  <p id="map-search-status" class="map-search-status" role="status"></p>
+  <ul id="map-search-results" class="map-search-results"></ul>
+</div>

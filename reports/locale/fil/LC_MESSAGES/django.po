@@ -408,6 +408,9 @@ msgstr "Ebidensya ng pagsusuri ng barangay para sa %(title)s"
 msgid "Barangay verification photo"
 msgstr "Larawan ng pagsusuri ng barangay"
 
+msgid "Barangay, street, or landmark"
+msgstr "Barangay, kalye, o palatandaan"
+
 msgid "Barangays"
 msgstr "Mga barangay"
 
@@ -461,6 +464,9 @@ msgstr "Pumili ng kategorya"
 
 msgid "Choose a password that only you know."
 msgstr "Pumili ng password na ikaw lang ang nakakaalam."
+
+msgid "Choose a result to pin it on the map."
+msgstr "Pumili ng resulta para lagyan ito ng pin sa mapa."
 
 msgid "Choose account type"
 msgstr "Piliin ang uri ng account"
@@ -964,8 +970,14 @@ msgstr "Narito ang mga nangyayari sa Dumangas ngayon."
 msgid "Hide barangays"
 msgstr "Itago ang mga barangay"
 
+msgid "Hide confirmation password"
+msgstr "Itago ang password sa pagkumpirma"
+
 msgid "Hide options"
 msgstr "Itago ang mga opsyon"
+
+msgid "Hide password"
+msgstr "Itago ang password"
 
 msgid "High"
 msgstr "Mataas"
@@ -1159,6 +1171,9 @@ msgstr "Mapa — One Dumangas"
 
 msgid "Map of Dumangas"
 msgstr "Mapa ng Dumangas"
+
+msgid "Map type"
+msgstr "Uri ng mapa"
 
 msgid "Map view"
 msgstr "Mapa"
@@ -1376,6 +1391,9 @@ msgstr "Wala pang pin sa mapa"
 
 msgid "No map coordinates were provided."
 msgstr "Walang ibinigay na mga coordinate sa mapa."
+
+msgid "No mapped location found. Try a nearby landmark or place the pin on the map."
+msgstr "Walang nahanap na lokasyon sa mapa. Subukan ang malapit na palatandaan o maglagay ng pin sa mapa."
 
 msgid "No map pin submitted"
 msgstr "Walang isinumiteng pin sa mapa"
@@ -2078,6 +2096,9 @@ msgstr "Mga Kalsada, Tulay at Imprastraktura ng Transportasyon"
 msgid "Role"
 msgstr "Tungkulin"
 
+msgid "Satellite"
+msgstr "Satelayt"
+
 msgid "Save Decision"
 msgstr "I-save ang Desisyon"
 
@@ -2105,8 +2126,8 @@ msgstr "Maghanap"
 msgid "Search accounts"
 msgstr "Maghanap ng account"
 
-msgid "Search location..."
-msgstr "Maghanap ng lokasyon..."
+msgid "Search location"
+msgstr "Maghanap ng lokasyon"
 
 msgid "Search resolutions"
 msgstr "Maghanap ng resolusyon"
@@ -2169,6 +2190,12 @@ msgstr "Setyembre"
 
 msgid "Show barangays"
 msgstr "Ipakita ang mga barangay"
+
+msgid "Show confirmation password"
+msgstr "Ipakita ang password sa pagkumpirma"
+
+msgid "Show password"
+msgstr "Ipakita ang password"
 
 msgid "Sign In - One Dumangas"
 msgstr "Mag-sign In - One Dumangas"
@@ -2244,6 +2271,9 @@ msgstr "Na-save ang kalagayan, pero hindi naipadala ang abiso sa email."
 
 msgid "Status →"
 msgstr "Kalagayan →"
+
+msgid "Street"
+msgstr "Kalye"
 
 msgid "Submit"
 msgstr "Isumite"

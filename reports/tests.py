@@ -1,5 +1,8 @@
+import json
 from decimal import Decimal
+from pathlib import Path
 
+from django.contrib.staticfiles import finders
 from django.test import TestCase
 from django.urls import reverse
 
@@ -237,6 +240,22 @@ class CitizenReportManagementTests(TestCase):
             barangay='Balabag',
             location_name='Municipal road',
         )
+
+    def test_visitor_and_citizen_can_load_the_bundled_report_location_index(self):
+        asset_path = 'reports/data/dumangas-locations.json'
+        guest_response = self.client.get(reverse('guest_report'))
+        self.client.force_login(self.citizen)
+        citizen_response = self.client.get(reverse('citizen_submit'))
+        for response in (guest_response, citizen_response):
+            self.assertContains(response, f'data-locations-url="/static/{asset_path}?')
+
+        index_path = finders.find(asset_path)
+        self.assertIsNotNone(index_path)
+        locations = json.loads(Path(index_path).read_text(encoding='utf-8'))['locations']
+        by_name = {location['name']: location for location in locations}
+        market = by_name['Dumangas Public Market']
+        self.assertEqual((market['latitude'], market['longitude']), (10.819794, 122.712064))
+        self.assertIn('Barangay Balabag', by_name['Balabag']['aliases'])
 
     def test_citizen_can_edit_pending_report_and_barangay_queue_uses_updated_record(self):
         self.client.login(username='citizen-owner', password='pass12345')

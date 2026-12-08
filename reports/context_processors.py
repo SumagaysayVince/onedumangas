@@ -12,15 +12,16 @@ def staff_report_notifications(request):
 
 def localized_ui_text(request):
     return {'ui_text': {
-        'searchLocation': _('Search location...'),
-        'search': _('Search'),
+        'mapType': _('Map type'),
+        'streetMap': _('Street'),
+        'satelliteMap': _('Satellite'),
         'searching': _('Searching...'),
-        'useLocation': _('Use my location'),
+        'chooseMapLocation': _('Choose a result to pin it on the map.'),
         'locating': _('Locating...'),
         'mapUnavailable': _('The map could not be loaded. You can still describe the location above.'),
         'locationPinned': _('Location pinned:'),
         'reportLocation': _('Report location'),
-        'locationNotFound': _('Location not found. Try a more specific address or landmark.'),
+        'locationNotFound': _('No mapped location found. Try a nearby landmark or place the pin on the map.'),
         'locationSearchFailed': _('Location search failed. Please try again.'),
         'locationUnsupported': _('Your browser does not support location services.'),
         'locationDenied': _('Location permission was denied. Please allow location access in your browser.'),

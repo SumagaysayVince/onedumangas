@@ -1,6 +1,7 @@
 {% extends 'reports/public_base.html' %}
 {% load static i18n %}
-{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'reports/css/access.css' %}?v=20261119-navigation">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'reports/css/access.css' %}?v=20261208-password-toggle">{% endblock %}
+{% block extra_js %}{{ block.super }}<script src="{% static 'reports/js/access.js' %}" defer></script>{% endblock %}
 {% block body %}
 <div class="access-page">
   <main class="access-main" id="main-content">
