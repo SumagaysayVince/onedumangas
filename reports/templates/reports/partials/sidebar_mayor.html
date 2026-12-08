@@ -9,5 +9,5 @@
   <a href="{% url 'mayor_dashboard' %}?status=all" class="nav-link-item{% if mayor_section == 'history' %} active{% endif %}"><i class="ti ti-history"></i>{% translate 'Resolution history' %}</a>
   <div class="nav-section">{% translate 'Account' %}</div>
   <a href="{% url 'account_profile' %}" class="nav-link-item{% if section == 'account' %} active{% endif %}"><i class="ti ti-user-cog"></i>{% translate 'My account' %}</a>
-  <a href="{% url 'logout' %}" class="nav-link-item nav-link-danger"><i class="ti ti-logout"></i>{% translate 'Logout' %}</a>
+  {% include 'reports/partials/logout_form.html' with sidebar=True %}
 </aside>

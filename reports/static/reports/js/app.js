@@ -41,16 +41,12 @@
     return value || fallback;
   }
 
-  function isFiniteCoordinate(lat, lng) {
-    return Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
-  }
-
   function isNullIslandCoordinate(lat, lng) {
     return Math.abs(Number(lat)) < 0.000001 && Math.abs(Number(lng)) < 0.000001;
   }
 
   function isUsableCoordinate(lat, lng) {
-    return isFiniteCoordinate(lat, lng) && !isNullIslandCoordinate(lat, lng);
+    return Math.abs(Number(lat)) <= 90 && Math.abs(Number(lng)) <= 180 && !isNullIslandCoordinate(lat, lng);
   }
 
   function isLeafletReady() {
@@ -214,10 +210,38 @@
     const clearButton = byId('clear-location');
     const pinCenterButton = byId('pin-map-center');
     const searchControls = byId('map-search-controls');
+    const latitude = latInput.value.trim();
+    const longitude = lngInput.value.trim();
+    const hasValidPin = latitude && longitude && isUsableCoordinate(latitude, longitude);
+    const coordLabel = byId('coord-label');
+    let pinVersion = 0;
+
+    if (latitude && longitude && isNullIslandCoordinate(latitude, longitude)) {
+      latInput.value = '';
+      lngInput.value = '';
+    }
+    if (clearButton) {
+      const unpinnedLabel = coordLabel.innerHTML;
+      clearButton.disabled = !(latInput.value.trim() || lngInput.value.trim());
+      clearButton.addEventListener('click', function () {
+        pinVersion += 1;
+        submitMarker?.remove();
+        submitMarker = null;
+        latInput.value = '';
+        lngInput.value = '';
+        coordLabel.innerHTML = unpinnedLabel;
+        coordLabel.style.removeProperty('color');
+        clearButton.disabled = true;
+      });
+    }
+    if (!hasValidPin && (latInput.value.trim() || lngInput.value.trim()) && coordLabel) {
+      coordLabel.textContent = uiText('invalidMapPin', 'This pin is invalid. Choose a new location or clear the pin.');
+    }
+
     if (!isLeafletReady()) {
       console.error('Leaflet is not loaded.');
-      if (clearButton) {
-        mapEl.textContent = uiText('mapUnavailable', 'The map could not be loaded. You can still describe the location above.');
+      mapEl.textContent = uiText('mapUnavailable', 'The map could not be loaded. You can still describe the location above.');
+      if (pinCenterButton) {
         mapEl.classList.add('guest-map-unavailable');
       }
       return;
@@ -245,7 +269,6 @@
     const mapTypesControl = mapTypes.getContainer();
     mapTypesControl.setAttribute('role', 'group');
     mapTypesControl.setAttribute('aria-label', uiText('mapType', 'Map type'));
-    let pinVersion = 0;
     let locationsRequest = null;
 
     function loadLocations() {
@@ -302,7 +325,7 @@
         }).addTo(submitMap);
 
         submitMarker.on('dragend', function () {
-          const position = submitMarker.getLatLng();
+          const position = submitMap.wrapLatLng(submitMarker.getLatLng());
           placeMarker(position.lat, position.lng);
         });
       } else {
@@ -446,7 +469,8 @@
     }
 
     submitMap.on('click', function (event) {
-      placeMarker(event.latlng.lat, event.latlng.lng);
+      const position = submitMap.wrapLatLng(event.latlng);
+      placeMarker(position.lat, position.lng);
     });
 
     const locationButton = byId('map-current-location-btn');
@@ -460,32 +484,14 @@
       pinCenterButton.disabled = false;
       pinCenterButton.closest('.guest-map-controls').hidden = false;
       pinCenterButton.addEventListener('click', function () {
-        const center = submitMap.getCenter();
+        const center = submitMap.wrapLatLng(submitMap.getCenter());
         placeMarker(center.lat, center.lng);
       });
     }
 
-    if (clearButton) {
-      const label = byId('coord-label');
-      const unpinnedLabel = label.innerHTML;
-      clearButton.addEventListener('click', function () {
-        pinVersion += 1;
-        submitMarker.remove();
-        submitMarker = null;
-        latInput.value = '';
-        lngInput.value = '';
-        label.innerHTML = unpinnedLabel;
-        label.style.removeProperty('color');
-        clearButton.disabled = true;
-      });
-    }
-
-    if (latInput.value.trim() && lngInput.value.trim() && isUsableCoordinate(latInput.value, lngInput.value)) {
-      submitMap.setView([Number(latInput.value), Number(lngInput.value)], safeMapZoom(16));
-      placeMarker(latInput.value, lngInput.value);
-    } else if (isNullIslandCoordinate(latInput.value, lngInput.value)) {
-      latInput.value = '';
-      lngInput.value = '';
+    if (hasValidPin) {
+      submitMap.setView([Number(latitude), Number(longitude)], safeMapZoom(16));
+      placeMarker(latitude, longitude);
     }
 
     setTimeout(function () {
@@ -910,10 +916,10 @@
       if (topbarRight) {
         topbarRight.insertBefore(toggle, topbarRight.firstChild);
       } else if (dashboardSidebar) {
-        const logoutLink = dashboardSidebar.querySelector('.nav-link-danger');
+        const logoutForm = dashboardSidebar.querySelector('.logout-form');
         toggle.classList.add('dashboard-theme-toggle');
-        if (logoutLink) {
-          dashboardSidebar.insertBefore(toggle, logoutLink);
+        if (logoutForm) {
+          dashboardSidebar.insertBefore(toggle, logoutForm);
         } else {
           dashboardSidebar.appendChild(toggle);
         }

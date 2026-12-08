@@ -46,14 +46,14 @@
 
 <link
   rel="stylesheet"
-  href="{% static 'reports/css/style.css' %}?v=20261208-satellite-labels"
+  href="{% static 'reports/css/style.css' %}?v=20261208-session-navigation"
 >
 
 {% block extra_css %}{% endblock %}
 <link rel="stylesheet" href="{% static 'reports/css/language-menu.css' %}">
 <link rel="stylesheet" href="{% static 'reports/css/report-notifications.css' %}?v=20261018-report-alerts">
 <link rel="stylesheet" href="{% static 'reports/css/mobile.css' %}?v=20261206-responsive-tables">
-<link rel="stylesheet" href="{% static 'reports/css/design-system.css' %}?v=20261206-responsive-tables">
+<link rel="stylesheet" href="{% static 'reports/css/design-system.css' %}?v=20261208-password-toggle">
 </head>
 
 <body class="{% block body_class %}system-ui{% endblock %}">
@@ -104,7 +104,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 {{ ui_text|json_script:'ui-text' }}
-<script src="{% static 'reports/js/app.js' %}?v=20261208-satellite-labels"></script>
+<script src="{% static 'reports/js/app.js' %}?v=20261208-session-navigation"></script>
 
 {% block extra_js %}{% endblock %}
 

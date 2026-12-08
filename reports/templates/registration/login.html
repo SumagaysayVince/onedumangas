@@ -9,6 +9,7 @@
 </div>
 <form class="access-form" method="post" novalidate>
   {% csrf_token %}
+  {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
   {% if form.non_field_errors %}<div class="access-error-summary" role="alert">{{ form.non_field_errors }}</div>{% endif %}
   <div class="access-field">
     <label for="{{ form.username.id_for_label }}">{% translate 'Username' %}</label>

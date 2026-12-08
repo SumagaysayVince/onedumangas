@@ -525,6 +525,19 @@ html:has(body.system-ui), body.system-ui {
   box-shadow:0 0 0 3px #ff7b351a;
   outline:0;
 }
+.access-password { display:flow-root; position:relative; }
+.access-password .form-control { display:block; }
+.system-ui .access-password:has(.access-password-toggle:not([hidden])) .form-control { padding-inline-end:50px; }
+.access-password:has(.access-password-toggle:not([hidden])) input::-ms-reveal { display:none; }
+.access-password-toggle:not([hidden]) {
+  position:absolute; inset-block:var(--password-input-offset, 0px) 0; inset-inline-end:2px; margin-block:auto;
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  border:0; border-radius:5px; background:transparent; color:var(--brand-muted); cursor:pointer;
+}
+.access-password-toggle:hover { background:var(--brand-soft); color:var(--brand-ink); }
+:root[data-theme] .system-ui .access-password-toggle:focus-visible { outline-offset:-3px; }
+.access-password .form-control[type=password] + .access-password-toggle .ui-icon:last-child,
+.access-password .form-control[type=text] + .access-password-toggle .ui-icon:first-child { display:none; }
 .system-ui textarea.form-control { min-height:120px; }
 .system-ui :is(input,select,textarea) { accent-color:var(--brand-orange); }
 .system-ui input[type='file']::file-selector-button {

@@ -261,6 +261,7 @@ if USE_SUPABASE_STORAGE:
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+BREVO_API_KEY = os.environ.get('BREVO_API_KEY', '').strip()
 EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
 EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
@@ -270,8 +271,9 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get(
     'DEFAULT_FROM_EMAIL',
-    EMAIL_HOST_USER or 'One Dumangas LGU <no-reply@onedumangas.local>',
-)
+    '' if EMAIL_BACKEND == 'reports.email_backends.BrevoEmailBackend'
+    else EMAIL_HOST_USER or 'One Dumangas LGU <no-reply@onedumangas.local>',
+).strip()
 SITE_URL = os.environ.get('SITE_URL', os.environ.get('RENDER_EXTERNAL_URL') or 'http://127.0.0.1:8000')
 PASSWORD_RESET_TIMEOUT = 3600
 REPORT_PENDING_REMINDER_HOURS = int(os.environ.get('REPORT_PENDING_REMINDER_HOURS', '24'))

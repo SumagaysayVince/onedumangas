@@ -1,11 +1,86 @@
 import json
 import re
+from decimal import Decimal
 
-from django.test import TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 
 from .models import BarangayResolution, Report, User
 from .report_workflow import report_version
+
+
+class ReportCoordinateTests(TestCase):
+    report_data = {
+        'title': 'Road damage near the market',
+        'description': 'The road requires inspection.',
+        'category': 'infrastructure',
+        'barangay': 'Bacay',
+    }
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.citizen = User.objects.create_user(username='coordinate-citizen', role='citizen')
+        cls.report = Report.objects.create(
+            citizen=cls.citizen, **cls.report_data,
+            latitude=Decimal('10.821581'), longitude=Decimal('122.712398'),
+        )
+
+    def setUp(self):
+        self.guest = Client()
+        self.client.force_login(self.citizen)
+        self.edit_url = reverse('citizen_report_edit', args=[self.report.pk])
+        self.submit_paths = (
+            (self.guest, reverse('guest_report')),
+            (self.client, reverse('citizen_submit')),
+        )
+
+    def test_rejects_invalid_and_partial_pins_with_visible_errors(self):
+        incomplete = 'The map pin is incomplete. Choose a new location or clear the pin.'
+        cases = (
+            ('90.000001', '122.712398', 'latitude', 'Latitude must be between -90 and 90.'),
+            ('-90.000001', '122.712398', 'latitude', 'Latitude must be between -90 and 90.'),
+            ('10.821581', '180.000001', 'longitude', 'Longitude must be between -180 and 180.'),
+            ('10.821581', '-180.000001', 'longitude', 'Longitude must be between -180 and 180.'),
+            ('10.821581', '', 'longitude', incomplete),
+            ('', '122.712398', 'latitude', incomplete),
+            ('0', '', 'longitude', incomplete),
+        )
+        for client, url in (*self.submit_paths, (self.client, self.edit_url)):
+            for latitude, longitude, field, message in cases:
+                with self.subTest(url=url, latitude=latitude, longitude=longitude):
+                    response = client.post(url, {**self.report_data, 'latitude': latitude, 'longitude': longitude})
+                    self.assertEqual(response.status_code, 200)
+                    self.assertFormError(response.context['form'], field, message)
+                    self.assertContains(response, message)
+
+        self.assertEqual(Report.objects.count(), 1)
+        self.report.refresh_from_db()
+        self.assertEqual((self.report.latitude, self.report.longitude), (Decimal('10.821581'), Decimal('122.712398')))
+
+    def test_accepts_valid_pairs_and_optional_pins(self):
+        for client, url in self.submit_paths:
+            for latitude, longitude, expected in (
+                ('10.821581', '122.712398', (Decimal('10.821581'), Decimal('122.712398'))),
+                ('-90', '180', (Decimal('-90'), Decimal('180'))),
+                ('0', '122.712398', (Decimal('0'), Decimal('122.712398'))),
+                ('0', '0', (None, None)),
+                ('', '', (None, None)),
+            ):
+                with self.subTest(url=url, latitude=latitude, longitude=longitude):
+                    response = client.post(url, {**self.report_data, 'latitude': latitude, 'longitude': longitude})
+                    self.assertEqual(response.status_code, 302)
+                    saved = Report.objects.latest('pk')
+                    self.assertEqual((saved.latitude, saved.longitude), expected)
+
+    def test_can_clear_a_previously_saved_invalid_pin_when_editing(self):
+        Report.objects.filter(pk=self.report.pk).update(latitude=91, longitude=None)
+        self.assertContains(self.client.get(self.edit_url), 'id="clear-location"')
+
+        response = self.client.post(self.edit_url, {**self.report_data, 'latitude': '', 'longitude': ''})
+        self.assertRedirects(response, reverse('citizen_report_detail', args=[self.report.pk]))
+        self.report.refresh_from_db()
+        self.assertIsNone(self.report.latitude)
+        self.assertIsNone(self.report.longitude)
 
 
 class AdminReportRegressionTests(TestCase):

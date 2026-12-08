@@ -28,17 +28,7 @@ body.system-ui:has(> .access-page) { display:flex; flex-direction:column; min-he
 .access-page .access-form .form-control::placeholder { color:var(--gray-400); }
 .access-page .access-form .form-control:focus { outline:0; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-lt); }
 .access-page .access-form .form-control[aria-invalid=true] { border-color:var(--red); }
-.access-password { display:flow-root; position:relative; }
-.access-page .access-form .access-password:has(.access-password-toggle:not([hidden])) .form-control { padding-inline-end:50px; }
-.access-password:has(.access-password-toggle:not([hidden])) input::-ms-reveal { display:none; }
-.access-password-toggle:not([hidden]) {
-  position:absolute; inset-block:8px 0; inset-inline-end:2px; margin-block:auto;
-  display:grid; place-items:center; width:44px; height:44px; padding:0;
-  border:0; border-radius:5px; background:transparent; color:var(--brand-muted); cursor:pointer;
-}
-.access-password-toggle:hover { background:var(--brand-soft); color:var(--brand-ink); }
-.access-password .form-control[type=password] + .access-password-toggle .ui-icon:last-child,
-.access-password .form-control[type=text] + .access-password-toggle .ui-icon:first-child { display:none; }
+.access-form .access-password { --password-input-offset:8px; }
 .access-optional { color:var(--gray-600); font-size:11px; font-weight:400; }
 .access-required { color:var(--blue); font-size:12px; }
 .access-hint { margin:7px 0 0; color:var(--gray-600); font-size:11.5px; line-height:1.5; }
@@ -63,7 +53,6 @@ body.system-ui:has(> .access-page) { display:flex; flex-direction:column; min-he
 .access-card-register .access-heading { margin-bottom:22px; }
 .access-card-register .access-form { gap:14px; }
 .access-page a:focus-visible, .access-page button:focus-visible, .access-page summary:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
-.access-page .access-password-toggle:focus-visible { outline-offset:-3px; }
 :root[data-theme=dark] .access-card { box-shadow:none; }
 :root[data-theme=dark] .access-page .access-submit { background:var(--blue); border-color:var(--blue); color:#102239; }
 :root[data-theme=dark] .access-page .access-submit:hover { background:var(--blue-dk); border-color:var(--blue-dk); color:#102239; }

@@ -778,6 +778,9 @@ msgstr "Email"
 msgid "Email a recovery link to the saved address for %(username)s. The account holder chooses their new password. The link expires after one hour."
 msgstr "Ipadala ang link sa naka-save na email ni %(username)s. Ang may-ari ng account ang pipili ng bagong password. Mag-e-expire ang link pagkalipas ng isang oras."
 
+msgid "Email recovery is temporarily unavailable. Contact the LGU support office for help."
+msgstr "Pansamantalang hindi magagamit ang pagbawi ng account sa email. Makipag-ugnayan sa tanggapan ng suporta ng LGU para sa tulong."
+
 msgid "Email address"
 msgstr "Email address"
 
@@ -1088,6 +1091,9 @@ msgstr "Apelyido"
 msgid "Latest municipal programs, events, and project updates from the LGU of Dumangas."
 msgstr "Mga pinakabagong programa, kaganapan, at update sa proyekto mula sa LGU ng Dumangas."
 
+msgid "Latitude must be between -90 and 90."
+msgstr "Ang latitude ay dapat mula -90 hanggang 90."
+
 msgid "Less than 1 day"
 msgstr "Wala pang 1 araw"
 
@@ -1123,6 +1129,9 @@ msgstr "Naubos ang oras para matukoy ang lokasyon. Subukan ulit."
 
 msgid "Location search failed. Please try again."
 msgstr "Hindi nagtagumpay ang paghahanap ng lokasyon. Subukan ulit."
+
+msgid "Longitude must be between -180 and 180."
+msgstr "Ang longitude ay dapat mula -180 hanggang 180."
 
 msgid "Log"
 msgstr "Talaan"
@@ -2404,6 +2413,9 @@ msgstr "Nailagay ang pinakabagong tala ng MPDO sa kasalukuyang kahilingan."
 msgid "The map could not be loaded. You can still describe the location above."
 msgstr "Hindi ma-load ang mapa. Maaari mo pa ring ilarawan ang lokasyon sa itaas."
 
+msgid "The map pin is incomplete. Choose a new location or clear the pin."
+msgstr "Kulang ang pin sa mapa. Pumili ng bagong lokasyon o alisin ang pin."
+
 #, python-format
 msgid "The password is too similar to the %(verbose_name)s."
 msgstr "Masyadong kamukha ng %(verbose_name)s ang password."
@@ -2449,6 +2461,9 @@ msgstr "Ipinapakita ng mapang ito ang lokasyong nakalakip sa iyong ulat. Hindi i
 
 msgid "This map is read-only and shows the reported location."
 msgstr "Ipinapakita ng mapa ang iniulat na lokasyon at hindi ito maaaring baguhin."
+
+msgid "This pin is invalid. Choose a new location or clear the pin."
+msgstr "Hindi wasto ang pin na ito. Pumili ng bagong lokasyon o alisin ang pin."
 
 msgid "This password is entirely numeric."
 msgstr "Puro numero ang password na ito."

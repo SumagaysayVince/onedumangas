@@ -257,6 +257,29 @@ class CitizenReportManagementTests(TestCase):
         self.assertEqual((market['latitude'], market['longitude']), (10.819794, 122.712064))
         self.assertIn('Barangay Balabag', by_name['Balabag']['aliases'])
 
+    def test_citizen_report_forms_show_the_required_description_error(self):
+        self.client.force_login(self.citizen)
+        forms = (
+            reverse('citizen_submit'),
+            reverse('citizen_report_edit', args=[self.pending_report.pk]),
+        )
+        for url in forms:
+            with self.subTest(url=url):
+                response = self.client.post(url, {
+                    'title': 'Missing description',
+                    'category': 'flooding',
+                    'description': '',
+                    'barangay': 'Balabag',
+                })
+                self.assertFormError(response.context['form'], 'description', 'This field is required.')
+                self.assertContains(response, (
+                    '<ul class="errorlist" id="id_description_error">'
+                    '<li>This field is required.</li></ul>'
+                ), html=True)
+                self.assertContains(response, 'aria-describedby="id_description_error"')
+
+        self.assertFalse(Report.objects.filter(title='Missing description').exists())
+
     def test_citizen_can_edit_pending_report_and_barangay_queue_uses_updated_record(self):
         self.client.login(username='citizen-owner', password='pass12345')
 

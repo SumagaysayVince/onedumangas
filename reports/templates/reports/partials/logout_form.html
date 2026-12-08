@@ -1,0 +1,14 @@
+{% load i18n %}
+<form class="logout-form" method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  {% if sidebar %}
+  <button type="submit" class="nav-link-item nav-link-danger">
+    <i class="ti ti-logout" aria-hidden="true"></i>{% translate 'Logout' %}
+  </button>
+  {% else %}
+  <button type="submit" class="topbar-logout" aria-label="{% translate 'Sign out' %}">
+    {% include 'reports/partials/ui_icon.html' with name='logout' %}
+    <span class="topbar-action-label">{% translate 'Sign out' %}</span>
+  </button>
+  {% endif %}
+</form>

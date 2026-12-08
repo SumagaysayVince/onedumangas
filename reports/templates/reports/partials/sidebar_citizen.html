@@ -13,5 +13,5 @@
   <a href="{% url 'citizen_my_reports' %}" class="nav-link-item{% if section == 'reports' or is_edit %} active{% endif %}"><i class="ti ti-list-details"></i>{% translate 'My reports' %}</a>
   <div class="nav-section">{% translate 'Account' %}</div>
   <a href="{% url 'account_profile' %}" class="nav-link-item{% if section == 'account' %} active{% endif %}"><i class="ti ti-user-cog"></i>{% translate 'My account' %}</a>
-  <a href="{% url 'logout' %}" class="nav-link-item nav-link-danger"><i class="ti ti-logout"></i>{% translate 'Logout' %}</a>
+  {% include 'reports/partials/logout_form.html' with sidebar=True %}
 </aside>

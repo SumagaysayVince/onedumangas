@@ -5,10 +5,10 @@ import logging
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _, ngettext
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import REDIRECT_FIELD_NAME, authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordResetForm
-from django.contrib.auth.views import PasswordResetConfirmView
+from django.contrib.auth.views import PasswordResetConfirmView, redirect_to_login
 from django.contrib.admin.models import LogEntry
 from django.contrib.contenttypes.models import ContentType
 from django.contrib import messages
@@ -20,6 +20,7 @@ from django.db.models import Count, Q
 from django.db.utils import DatabaseError, OperationalError, ProgrammingError
 from django.http import JsonResponse
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .models import User, Report, Announcement, AdminAction, BarangayResolution, BarangayNotification
@@ -37,7 +38,7 @@ from .forms import (RegisterForm, LoginForm, ReportForm, GuestReportForm,
                     ProfileForm, AccountSupportForm, AccountStatusForm, RecoverySetPasswordForm)
 from .notifications import send_municipal_update_email, create_barangay_mayor_decision_notification
 from .user_management import (OFFICE_ACCOUNT_ROLES, can_manage_user, can_support_user, is_account_administrator,
-                              log_user_change, masked_email, send_recovery_email,
+                              log_user_change, masked_email, recovery_email_available, send_recovery_email,
                               send_account_status_email)
 
 logger = logging.getLogger(__name__)
@@ -49,7 +50,7 @@ def role_required(role, *, refresh_priorities=False):
     def decorator(view_func):
         def wrapper(request, *args, **kwargs):
             if not request.user.is_authenticated:
-                return redirect('login')
+                return redirect_to_login(request.get_full_path())
             if request.user.role != role:
                 messages.error(request, _('You do not have permission to access that page.'))
                 return redirect_by_role(request.user)
@@ -177,8 +178,12 @@ def register_view(request):
 
 
 def login_view(request):
+    next_url = request.POST.get(REDIRECT_FIELD_NAME, request.GET.get(REDIRECT_FIELD_NAME, ''))
+    if not next_url.startswith('/') or not url_has_allowed_host_and_scheme(next_url, allowed_hosts=set()):
+        next_url = ''
+
     if request.user.is_authenticated:
-        return redirect_by_role(request.user)
+        return redirect(next_url) if next_url else redirect_by_role(request.user)
     form = LoginForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         user = authenticate(request,
@@ -186,11 +191,12 @@ def login_view(request):
                             password=form.cleaned_data['password'])
         if user:
             login(request, user)
-            return redirect_by_role(user)
+            return redirect(next_url) if next_url else redirect_by_role(user)
         form.add_error(None, _('Invalid username or password.'))
-    return render(request, 'registration/login.html', {'form': form})
+    return render(request, 'registration/login.html', {'form': form, 'next_url': next_url})
 
 
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect('landing')
@@ -212,6 +218,9 @@ def account_profile(request):
 
 
 def password_reset_request(request):
+    if not recovery_email_available():
+        return render(request, 'reports/account/password_reset_form.html', {'recovery_unavailable': True}, status=503)
+
     form = PasswordResetForm(request.POST if request.method == 'POST' else None)
     form.fields['email'].widget.attrs['class'] = 'form-control'
     if request.method == 'POST' and form.is_valid():

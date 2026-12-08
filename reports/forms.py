@@ -225,13 +225,26 @@ class RecoverySetPasswordForm(PasswordOnlySaveMixin, SetPasswordForm):
     pass
 
 
-def clear_null_island_coordinates(cleaned_data):
-    latitude = cleaned_data.get('latitude')
-    longitude = cleaned_data.get('longitude')
-    if latitude == 0 and longitude == 0:
-        cleaned_data['latitude'] = None
-        cleaned_data['longitude'] = None
-    return cleaned_data
+class ReportCoordinatesFormMixin:
+    def clean(self):
+        cleaned_data = super().clean()
+        if 'latitude' not in cleaned_data or 'longitude' not in cleaned_data:
+            return cleaned_data
+
+        latitude = cleaned_data['latitude']
+        longitude = cleaned_data['longitude']
+        if latitude == longitude == 0:
+            cleaned_data['latitude'] = None
+            cleaned_data['longitude'] = None
+        elif (latitude is None) != (longitude is None):
+            missing_field = 'latitude' if latitude is None else 'longitude'
+            self.add_error(missing_field, _('The map pin is incomplete. Choose a new location or clear the pin.'))
+
+        if latitude is not None and not -90 <= latitude <= 90:
+            self.add_error('latitude', _('Latitude must be between -90 and 90.'))
+        if longitude is not None and not -180 <= longitude <= 180:
+            self.add_error('longitude', _('Longitude must be between -180 and 180.'))
+        return cleaned_data
 
 
 class ReportCategoryFormMixin:
@@ -245,13 +258,13 @@ class ReportCategoryFormMixin:
         self.category_guide = Report.category_guide()
 
 
-class ReportAdminForm(ReportCategoryFormMixin, forms.ModelForm):
+class ReportAdminForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.ModelForm):
     class Meta:
         model = Report
         fields = '__all__'
 
 
-class ReportForm(ReportCategoryFormMixin, forms.ModelForm):
+class ReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.ModelForm):
     latitude  = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     longitude = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     barangay  = forms.ChoiceField(
@@ -279,11 +292,8 @@ class ReportForm(ReportCategoryFormMixin, forms.ModelForm):
         self.fields['barangay'].required = False
         self.fields['photo'].required = False
 
-    def clean(self):
-        return clear_null_island_coordinates(super().clean())
 
-
-class GuestReportForm(ReportCategoryFormMixin, forms.ModelForm):
+class GuestReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.ModelForm):
     latitude  = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     longitude = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     barangay  = forms.ChoiceField(
@@ -318,9 +328,6 @@ class GuestReportForm(ReportCategoryFormMixin, forms.ModelForm):
         self.fields['barangay'].required = True
         self.fields['photo'].required = False
         self.fields['location_name'].required = False
-
-    def clean(self):
-        return clear_null_island_coordinates(super().clean())
 
 
 class ReportVersionFormMixin:

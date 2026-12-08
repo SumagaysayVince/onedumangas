@@ -18,6 +18,6 @@
       <div class="user-avatar">{{ user.first_name.0|default:user.username.0|upper }}</div>
       <span>{{ user.get_full_name|default:user.username }}</span>
     </div>
-    <a href="{% url 'logout' %}" class="topbar-logout" aria-label="{% translate 'Sign out' %}">{% include 'reports/partials/ui_icon.html' with name='logout' %}<span class="topbar-action-label">{% translate 'Sign out' %}</span></a>
+    {% include 'reports/partials/logout_form.html' with sidebar=False %}
   </div>
 </nav>

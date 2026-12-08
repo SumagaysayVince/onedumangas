@@ -19,6 +19,7 @@ def localized_ui_text(request):
         'chooseMapLocation': _('Choose a result to pin it on the map.'),
         'locating': _('Locating...'),
         'mapUnavailable': _('The map could not be loaded. You can still describe the location above.'),
+        'invalidMapPin': _('This pin is invalid. Choose a new location or clear the pin.'),
         'locationPinned': _('Location pinned:'),
         'reportLocation': _('Report location'),
         'locationNotFound': _('No mapped location found. Try a nearby landmark or place the pin on the map.'),

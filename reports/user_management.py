@@ -3,7 +3,9 @@ from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
 from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
-from django.core.mail import send_mail
+from django.core.mail import get_connection, send_mail
+from django.core.mail.backends.console import EmailBackend as ConsoleEmailBackend
+from django.core.mail.backends.dummy import EmailBackend as DummyEmailBackend
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.encoding import force_bytes
@@ -48,10 +50,19 @@ def masked_email(email):
     return f'{local[0]}***@***'
 
 
+def recovery_email_available():
+    backend = get_connection()
+    if isinstance(backend, DummyEmailBackend) or (not settings.DEBUG and isinstance(backend, ConsoleEmailBackend)):
+        return False
+    return getattr(backend, 'is_configured', True)
+
+
 def send_recovery_email(account):
     """Send a one-use recovery link to the saved address; never return its token."""
     if not account.is_active or not account.email or not account.has_usable_password():
         return False
+    if not recovery_email_available():
+        raise OSError('Recovery email delivery is unavailable.')
     cooldown_key = f'account-recovery:{account.pk}'
     if not cache.add(cooldown_key, True, timeout=60):
         return False
@@ -63,11 +74,13 @@ def send_recovery_email(account):
         'username': account.username,
     }
     try:
-        send_mail(
+        sent = send_mail(
             'Reset your One Dumangas password',
             render_to_string('registration/password_reset_email.txt', context),
             settings.DEFAULT_FROM_EMAIL, [account.email], fail_silently=False,
         )
+        if not sent:
+            raise OSError('The email backend did not accept the recovery message.')
     except Exception:
         cache.delete(cooldown_key)
         raise

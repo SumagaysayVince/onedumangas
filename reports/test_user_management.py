@@ -1,7 +1,9 @@
+import json
 from datetime import datetime, timedelta
 from importlib import reload
 from io import StringIO
 import re
+from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
 from django.contrib import admin as django_admin
@@ -118,6 +120,16 @@ class UserManagementTests(TestCase):
                 with self.subTest(route=name, args=args, method=method):
                     self.assertEqual(getattr(self.client, method)(reverse(name, args=args), self.account_data()).status_code, 403)
         self.assertFalse(User.objects.filter(username='new-account').exists())
+
+    def test_lgu_account_creation_has_a_visibility_toggle_for_each_password(self):
+        response = self.client.get(reverse('admin_user_create'))
+        self.assertContains(response, 'reports/js/access.js')
+        for name in ('password1', 'password2'):
+            self.assertContains(response, f'<input type="password" name="{name}"')
+            self.assertContains(
+                response, f'<button type="button" class="access-password-toggle" hidden aria-controls="id_{name}"',
+                count=1,
+            )
 
     def test_lgu_admin_can_create_lgu_barangay_and_mayor_accounts(self):
         response = self.client.get(reverse('admin_user_create'))
@@ -405,6 +417,73 @@ class UserManagementTests(TestCase):
         self.assertEqual(pages[0], pages[1])
         self.assertEqual(len(mail.outbox), 1)
 
+    def test_recovery_shows_an_unavailable_message_without_a_delivery_configuration(self):
+        guest = Client()
+        disabled_configs = (
+            {'EMAIL_BACKEND': 'django.core.mail.backends.dummy.EmailBackend'},
+            {'EMAIL_BACKEND': 'reports.email_backends.BrevoEmailBackend', 'BREVO_API_KEY': ''},
+            {'EMAIL_BACKEND': 'reports.email_backends.BrevoEmailBackend', 'BREVO_API_KEY': 'test-key', 'DEFAULT_FROM_EMAIL': ''},
+        )
+        for config in disabled_configs:
+            with self.subTest(config=config), override_settings(**config):
+                url = reverse('password_reset')
+                for response in (guest.get(url), guest.post(url, {'email': self.citizen.email}),
+                                 guest.post(url, {'email': 'unknown@example.com'})):
+                    self.assertContains(response, 'Email recovery is temporarily unavailable.', status_code=503)
+                    self.assertNotContains(response, 'Check your email', status_code=503)
+
+    @override_settings(EMAIL_BACKEND='django.core.mail.backends.dummy.EmailBackend')
+    def test_admin_recovery_does_not_record_success_for_a_discarded_email(self):
+        with patch('reports.user_management.send_mail') as send:
+            response = self.request_link()
+        self.assertRedirects(response, reverse('admin_users'), fetch_redirect_response=False)
+        send.assert_not_called()
+        self.assertFalse(LogEntry.objects.filter(object_id=str(self.citizen.pk)).exists())
+        self.assertContains(self.client.get(response.url), 'The recovery email could not be sent.')
+
+    @override_settings(
+        EMAIL_BACKEND='reports.email_backends.BrevoEmailBackend',
+        BREVO_API_KEY='test-key',
+        DEFAULT_FROM_EMAIL='One Dumangas LGU <recovery@example.com>',
+        EMAIL_TIMEOUT=5,
+    )
+    def test_public_recovery_passes_a_password_reset_link_to_brevo(self):
+        with patch('reports.email_backends.HTTPSConnection') as connect:
+            connection = connect.return_value
+            connection.getresponse.return_value.__enter__.return_value.status = 201
+            response = Client().post(reverse('password_reset'), {'email': self.citizen.email})
+
+        self.assertRedirects(response, reverse('password_reset_done'))
+        connect.assert_called_once_with('api.brevo.com', timeout=5)
+        method, endpoint, body, headers = connection.request.call_args.args
+        self.assertEqual((method, endpoint), ('POST', '/v3/smtp/email'))
+        self.assertEqual(headers['api-key'], 'test-key')
+        payload = json.loads(body)
+        self.assertEqual(payload['sender'], {'email': 'recovery@example.com', 'name': 'One Dumangas LGU'})
+        self.assertEqual(payload['to'], [{'email': self.citizen.email}])
+        reset_url = re.search(r'https://portal\.example/password/reset/[^\s]+/', payload['textContent'])
+        self.assertIsNotNone(reset_url)
+        response = Client().get(reset_url.group().removeprefix('https://portal.example'), follow=True)
+        self.assertTrue(response.context['validlink'])
+
+    @override_settings(
+        EMAIL_BACKEND='reports.email_backends.BrevoEmailBackend',
+        BREVO_API_KEY='test-key',
+        DEFAULT_FROM_EMAIL='recovery@example.com',
+    )
+    def test_brevo_rejection_does_not_record_delivery_and_permits_retry(self):
+        with patch('reports.email_backends.HTTPSConnection') as connect:
+            api_response = connect.return_value.getresponse.return_value.__enter__.return_value
+            api_response.status = 401
+            self.request_link()
+            self.assertFalse(LogEntry.objects.filter(object_id=str(self.citizen.pk)).exists())
+            api_response.status = 201
+            self.request_link()
+
+        self.assertTrue(LogEntry.objects.filter(
+            object_id=str(self.citizen.pk), change_message__startswith='Sent password recovery email.',
+        ).exists())
+
     def test_public_recovery_ip_limit_applies_across_accounts(self):
         self.client.logout()
         User.objects.bulk_create([User(username=f'recovery-{i}', email=f'recovery-{i}@example.com', password=self.citizen.password) for i in range(6)])
@@ -570,6 +649,80 @@ class UserManagementTests(TestCase):
         self.assertTrue(self.citizen.check_password(self.password))
         self.assertNotEqual(self.citizen.password, legacy_hash)
         self.assertEqual(hasher.decode(self.citizen.password)['iterations'], hasher.iterations)
+
+    def test_login_returns_to_the_requested_page_and_preserves_its_query(self):
+        destinations = (
+            f'{reverse("citizen_my_reports")}?status=pending&category=flooding',
+            reverse('account_profile'),
+        )
+        for destination in destinations:
+            with self.subTest(destination=destination):
+                client = Client()
+                response = client.get(destination)
+                self.assertEqual(response.status_code, 302)
+                login_url = urlsplit(response.url)
+                self.assertEqual(login_url.path, reverse('login'))
+                self.assertEqual(parse_qs(login_url.query)['next'], [destination])
+
+                rejected = client.post(response.url, {
+                    'username': self.citizen.username, 'password': 'Wrong password', 'next': destination,
+                })
+                self.assertContains(rejected, 'name="next"')
+                self.assertEqual(rejected.context['next_url'], destination)
+
+                accepted = client.post(reverse('login'), {
+                    'username': self.citizen.username, 'password': self.password, 'next': destination,
+                })
+                self.assertRedirects(accepted, destination)
+
+    def test_login_rejects_external_return_urls(self):
+        for next_url in ('https://other.example/report/', '//other.example/report/'):
+            with self.subTest(next_url=next_url):
+                response = Client().post(reverse('login'), {
+                    'username': self.citizen.username, 'password': self.password, 'next': next_url,
+                })
+                self.assertRedirects(response, reverse('citizen_dashboard'))
+
+    def test_returning_to_a_page_after_sign_in_keeps_role_permissions(self):
+        client = Client()
+        destination = reverse('admin_all_reports')
+        response = client.post(reverse('login'), {
+            'username': self.citizen.username, 'password': self.password, 'next': destination,
+        })
+        self.assertRedirects(response, destination, fetch_redirect_response=False)
+        self.assertRedirects(client.get(destination), reverse('citizen_dashboard'))
+
+    def test_logout_forms_require_post_with_csrf_for_each_portal(self):
+        accounts = (
+            (self.citizen, 'citizen_dashboard'),
+            (self.official, 'brgy_dashboard'),
+            (self.admin, 'admin_dashboard'),
+            (self.mayor, 'mayor_dashboard'),
+        )
+        logout_url = reverse('logout')
+        profile_url = reverse('account_profile')
+        for account, dashboard in accounts:
+            with self.subTest(role=account.role):
+                client = Client(enforce_csrf_checks=True)
+                client.force_login(account)
+                page = client.get(reverse(dashboard))
+                forms = re.findall(
+                    rf'<form class="logout-form" method="post" action="{re.escape(logout_url)}">(.*?)</form>',
+                    page.content.decode(), re.DOTALL,
+                )
+                self.assertEqual(len(forms), 2)
+                for form in forms:
+                    self.assertIn('name="csrfmiddlewaretoken"', form)
+                    self.assertIn('<button type="submit"', form)
+
+                self.assertEqual(client.get(logout_url).status_code, 405)
+                self.assertEqual(client.head(logout_url).status_code, 405)
+                self.assertEqual(client.post(logout_url).status_code, 403)
+                self.assertEqual(client.get(profile_url).status_code, 200)
+
+                response = client.post(logout_url, {'csrfmiddlewaretoken': client.cookies['csrftoken'].value})
+                self.assertRedirects(response, reverse('landing'))
+                self.assertEqual(client.get(profile_url).status_code, 302)
 
     def test_login_errors_are_shown_inside_the_form(self):
         self.client.logout()
