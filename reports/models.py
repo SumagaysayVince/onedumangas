@@ -33,6 +33,12 @@ class User(AbstractUser):
         return f'{self.username} ({self.role})'
 
 
+class LoginAttempt(models.Model):
+    key = models.CharField(max_length=64, primary_key=True)
+    failures = models.PositiveSmallIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)
+
+
 class Announcement(models.Model):
     MUNICIPALITY_WIDE = 'Municipality-wide'
     PROJECT_STATUS_CHOICES = [

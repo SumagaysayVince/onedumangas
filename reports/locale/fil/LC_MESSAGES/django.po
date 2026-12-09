@@ -2891,3 +2891,9 @@ msgstr "Pumili ng barangay o ilagay ang pin sa loob ng hangganan nito."
 
 msgid "This email address is already in use."
 msgstr "Ginagamit na ang email address na ito."
+
+#, python-format
+msgid "Too many sign-in attempts. Try again in %(seconds)d second."
+msgid_plural "Too many sign-in attempts. Try again in %(seconds)d seconds."
+msgstr[0] "Masyadong maraming pagtatangkang mag-sign in. Subukan muli pagkalipas ng %(seconds)d segundo."
+msgstr[1] "Masyadong maraming pagtatangkang mag-sign in. Subukan muli pagkalipas ng %(seconds)d segundo."

@@ -5,7 +5,7 @@ import logging
 from django.utils.formats import date_format
 from django.utils.translation import gettext as _, ngettext
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import REDIRECT_FIELD_NAME, authenticate, login, logout
+from django.contrib.auth import REDIRECT_FIELD_NAME, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import PasswordResetForm
 from django.contrib.auth.views import PasswordResetConfirmView, redirect_to_login
@@ -24,6 +24,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .barangay_boundaries import locate_barangay
+from .login_attempts import authenticate_with_cooldown
 from .models import User, Report, Announcement, AdminAction, BarangayResolution, BarangayNotification
 from .report_notifications import barangay_recipients, visible_report_notifications
 from .report_priorities import refresh_report_priorities
@@ -205,15 +206,29 @@ def login_view(request):
     if request.user.is_authenticated:
         return redirect(next_url) if next_url else redirect_by_role(request.user)
     form = LoginForm(request.POST or None)
+    retry_after = 0
     if request.method == 'POST' and form.is_valid():
-        user = authenticate(request,
-                            username=form.cleaned_data['username'],
-                            password=form.cleaned_data['password'])
+        user, retry_after = authenticate_with_cooldown(
+            request, username=form.cleaned_data['username'], password=form.cleaned_data['password'],
+        )
         if user:
             login(request, user)
             return redirect(next_url) if next_url else redirect_by_role(user)
-        form.add_error(None, _('Invalid username or password.'))
-    return render(request, 'registration/login.html', {'form': form, 'next_url': next_url})
+        if retry_after:
+            form.add_error(None, ngettext(
+                'Too many sign-in attempts. Try again in %(seconds)d second.',
+                'Too many sign-in attempts. Try again in %(seconds)d seconds.',
+                retry_after,
+            ) % {'seconds': retry_after})
+        else:
+            form.add_error(None, _('Invalid username or password.'))
+    response = render(
+        request, 'registration/login.html', {'form': form, 'next_url': next_url},
+        status=429 if retry_after else 200,
+    )
+    if retry_after:
+        response['Retry-After'] = str(retry_after)
+    return response
 
 
 @require_POST

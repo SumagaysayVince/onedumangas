@@ -17,8 +17,9 @@ from django.core.management import call_command, CommandError
 from django.db import IntegrityError, transaction
 from django.test import Client, RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import clear_url_caches, resolve, Resolver404, reverse
+from django.utils import timezone
 
-from .models import AdminAction, Report, User
+from .models import AdminAction, LoginAttempt, Report, User
 from .forms import RegisterForm
 
 
@@ -775,6 +776,59 @@ class UserManagementTests(TestCase):
         self.assertContains(response, 'Invalid username or password.')
         self.assertTrue(response.context['form'].non_field_errors())
         self.assertFalse(response.wsgi_request.user.is_authenticated)
+
+    def test_login_starts_a_shared_cooldown_after_five_failures(self):
+        client = Client()
+        url = reverse('login')
+        credentials = {'username': self.citizen.username, 'password': self.password}
+        incorrect = {**credentials, 'password': 'Incorrect!Password943'}
+        now = timezone.now()
+        with patch('reports.login_attempts.timezone.now', return_value=now):
+            for _ in range(4):
+                self.assertEqual(client.post(url, incorrect).status_code, 200)
+            response = client.post(url, incorrect)
+        self.assertContains(response, 'Try again in 30 seconds.', status_code=429)
+        self.assertEqual(response['Retry-After'], '30')
+
+        with patch('reports.login_attempts.timezone.now', return_value=now + timedelta(seconds=12)):
+            with patch('reports.login_attempts.authenticate') as authenticate:
+                response = Client().post(url, credentials)
+            authenticate.assert_not_called()
+        self.assertContains(response, 'Try again in 18 seconds.', status_code=429)
+        self.assertEqual(response['Retry-After'], '18')
+
+        with patch('reports.login_attempts.timezone.now', return_value=now + timedelta(seconds=30)):
+            response = client.post(url, credentials)
+        self.assertRedirects(response, reverse('citizen_dashboard'))
+        self.assertFalse(LoginAttempt.objects.exists())
+
+    def test_successful_login_clears_previous_failures(self):
+        url = reverse('login')
+        client = Client()
+        incorrect = {'username': self.citizen.username, 'password': 'Incorrect!Password943'}
+        for _ in range(4):
+            self.assertEqual(client.post(url, incorrect).status_code, 200)
+        self.assertRedirects(
+            client.post(url, {**incorrect, 'password': self.password}),
+            reverse('citizen_dashboard'),
+        )
+        for _ in range(4):
+            self.assertEqual(Client().post(url, incorrect).status_code, 200)
+
+    def test_login_failures_expire_and_each_username_has_its_own_counter(self):
+        client = Client()
+        url = reverse('login')
+        now = timezone.now()
+        incorrect = {'username': 'unknown-username', 'password': 'Incorrect!Password943'}
+        with patch('reports.login_attempts.timezone.now', return_value=now):
+            for _ in range(4):
+                self.assertEqual(client.post(url, incorrect).status_code, 200)
+            response = Client().post(url, {'username': self.citizen.username, 'password': self.password})
+            self.assertRedirects(response, reverse('citizen_dashboard'))
+
+        with patch('reports.login_attempts.timezone.now', return_value=now + timedelta(minutes=5)):
+            self.assertEqual(client.post(url, incorrect).status_code, 200)
+        self.assertEqual(LoginAttempt.objects.get().failures, 1)
 
     def test_registration_displays_phone_and_password_errors(self):
         self.client.logout()
