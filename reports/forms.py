@@ -1,7 +1,11 @@
 from django.utils.translation import gettext_lazy as _
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, PasswordChangeForm, SetPasswordForm
-from .models import User, Report, Announcement, BarangayResolution
+from django.core.exceptions import ValidationError
+from django.db.models import Value
+from django.db.models.functions import Lower, Trim
+from .barangay_boundaries import locate_barangay
+from .models import ACCOUNT_EMAIL_IN_USE, User, Report, Announcement, BarangayResolution
 from .report_workflow import ADMIN_NEXT_STATUS, report_version
 from .resolution_workflow import resolution_version
 
@@ -70,7 +74,19 @@ ANNOUNCEMENT_BARANGAY_CHOICES = [
 ] + [(barangay, barangay) for barangay in BARANGAYS]
 
 
-class RegisterForm(UserCreationForm):
+class AccountEmailFormMixin:
+    def clean_email(self):
+        email = self.cleaned_data['email']
+        if not email or (self.instance.pk and email.lower() == self.instance.email.strip().lower()):
+            return email
+
+        owners = User.objects.alias(email_key=Lower(Trim('email'))).exclude(pk=self.instance.pk)
+        if owners.filter(email_key=Lower(Value(email))).exists():
+            raise ValidationError(ACCOUNT_EMAIL_IN_USE, code='unique')
+        return email
+
+
+class RegisterForm(AccountEmailFormMixin, UserCreationForm):
     email      = forms.EmailField(required=True)
     first_name = forms.CharField(max_length=50, required=True)
     last_name  = forms.CharField(max_length=50, required=True)
@@ -115,7 +131,7 @@ ADMIN_USER_FIELDS = (
 )
 
 
-class AdminUserFieldsMixin:
+class AdminUserFieldsMixin(AccountEmailFormMixin):
     def __init__(self, *args, actor=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['email'].required = True
@@ -169,7 +185,7 @@ class AdminUserEditForm(AdminUserFieldsMixin, forms.ModelForm):
         fields = ADMIN_USER_FIELDS
 
 
-class ProfileForm(forms.ModelForm):
+class ProfileForm(AccountEmailFormMixin, forms.ModelForm):
     current_password = forms.CharField(strip=False, widget=forms.PasswordInput, label=_('Current password'))
 
     class Meta:
@@ -264,9 +280,44 @@ class ReportAdminForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms
         fields = '__all__'
 
 
-class ReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.ModelForm):
+class BarangayLookupForm(ReportCoordinatesFormMixin, forms.Form):
+    latitude = forms.DecimalField()
+    longitude = forms.DecimalField()
+    location_accuracy = forms.FloatField(required=False, min_value=0)
+
+
+class ReportLocationForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.ModelForm):
     latitude  = forms.DecimalField(widget=forms.HiddenInput(), required=False)
     longitude = forms.DecimalField(widget=forms.HiddenInput(), required=False)
+    location_accuracy = forms.FloatField(widget=forms.HiddenInput(), required=False, min_value=0)
+    barangay_detected = forms.BooleanField(widget=forms.HiddenInput(), required=False)
+    require_barangay = False
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if 'barangay' not in cleaned_data:
+            return cleaned_data
+        if cleaned_data['barangay_detected']:
+            cleaned_data['barangay'] = ''
+        if cleaned_data['barangay']:
+            return cleaned_data
+
+        latitude = cleaned_data.get('latitude')
+        longitude = cleaned_data.get('longitude')
+        if latitude is not None and longitude is not None:
+            match = locate_barangay(latitude, longitude, cleaned_data.get('location_accuracy'))
+            if match.barangay:
+                cleaned_data['barangay'] = match.barangay
+                return cleaned_data
+
+        if self.require_barangay:
+            self.add_error('barangay', ValidationError(
+                _('Choose a barangay or place the pin clearly inside one.'), code='required',
+            ))
+        return cleaned_data
+
+
+class ReportForm(ReportLocationForm):
     barangay  = forms.ChoiceField(
         choices=BARANGAY_CHOICES,
         required=False,
@@ -281,7 +332,8 @@ class ReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.Mode
             'title':         forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('Brief title of the issue')}),
             'description':   forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': _('Describe the issue in detail...')}),
             'category':      forms.Select(attrs={'class': 'form-control'}),
-            'photo':         forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': 'image/*'}),
+            # Mobile photo pickers can remove GPS metadata when accept="image/*".
+            'photo':         forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': False}),
             'location_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('e.g. Near the market, Purok 3')}),
         }
 
@@ -293,14 +345,13 @@ class ReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.Mode
         self.fields['photo'].required = False
 
 
-class GuestReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms.ModelForm):
-    latitude  = forms.DecimalField(widget=forms.HiddenInput(), required=False)
-    longitude = forms.DecimalField(widget=forms.HiddenInput(), required=False)
+class GuestReportForm(ReportLocationForm):
+    require_barangay = True
     barangay  = forms.ChoiceField(
         label=_('Barangay'),
         choices=BARANGAY_CHOICES,
-        required=True,
-        widget=forms.Select(attrs={'class': 'form-control'}),
+        required=False,
+        widget=forms.Select(attrs={'class': 'form-control', 'required': True}),
     )
 
     class Meta:
@@ -318,14 +369,13 @@ class GuestReportForm(ReportCoordinatesFormMixin, ReportCategoryFormMixin, forms
             'title':         forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('Give your concern a short, clear title')}),
             'category':      forms.Select(attrs={'class': 'form-control'}),
             'description':   forms.Textarea(attrs={'class': 'form-control', 'rows': 5, 'placeholder': _('Describe what happened, when you noticed it, and who is affected.')}),
-            'photo':         forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': 'image/*'}),
+            'photo':         forms.ClearableFileInput(attrs={'class': 'form-control', 'accept': False}),
             'location_name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('Landmark, street, or purok')}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['category'].empty_label = _('Choose a category')
-        self.fields['barangay'].required = True
         self.fields['photo'].required = False
         self.fields['location_name'].required = False
 

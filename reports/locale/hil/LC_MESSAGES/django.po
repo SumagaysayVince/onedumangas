@@ -2846,3 +2846,48 @@ msgstr "Butangi sang pin ang tunga sang mapa"
 
 msgid "Tap the map, or move it and pin the center."
 msgstr "I-tap ang mapa, ukon ihulag ini kag butangi sang pin ang tunga."
+
+msgid "Photo location"
+msgstr "Lokasyon sang litrato"
+
+msgid "Reading photo location…"
+msgstr "Ginabasa ang lokasyon sang litrato…"
+
+msgid "Could not read the photo location. You can set the pin on the map."
+msgstr "Indi mabasa ang lokasyon sang litrato. Mahimo ka magbutang sang pin sa mapa."
+
+msgid "No GPS coordinates found in this photo. You can set the pin on the map."
+msgstr "Wala sing nakit-an nga GPS coordinates sa sini nga litrato. Mahimo ka magbutang sang pin sa mapa."
+
+msgid "Photo GPS found. Check that the map pin marks the issue location."
+msgstr "Nakita ang GPS coordinates sang litrato. Siguruha nga ginatudlo sang pin ang lugar sang problema."
+
+msgid "Use photo location"
+msgstr "Gamita ang lokasyon sang litrato"
+
+msgid "Checking the barangay boundary…"
+msgstr "Ginatan-aw ang dulunan sang barangay…"
+
+msgid "The pin is in {barangay}. Check the location before submitting."
+msgstr "Ara sa {barangay} ang pin. Usisaa ang lokasyon antes magsumite."
+
+msgid "The pin is in {barangay}. Check the pin or update your barangay choice."
+msgstr "Ara sa {barangay} ang pin. Usisaa ang pin ukon bayluhan ang napili nga barangay."
+
+msgid "Check the boundaries around this pin, then choose a barangay."
+msgstr "Usisaa ang mga dulunan sa palibot sang pin, dayon magpili sang barangay."
+
+msgid "The pin is outside the mapped barangays. Check the pin or choose a barangay manually."
+msgstr "Ara sa guwa sang mga barangay sa mapa ang pin. Usisaa ang pin ukon magpili sang barangay."
+
+msgid "The barangay check could not be completed. You can choose a barangay manually."
+msgstr "Wala natapos ang pag-usisa sang barangay. Mahimo ka makapili sang barangay."
+
+msgid "Use detected barangay"
+msgstr "Gamita ang barangay nga nakita sa mapa"
+
+msgid "Choose a barangay or place the pin clearly inside one."
+msgstr "Magpili sang barangay ukon ibutang ang pin sa sulod sang dulunan sini."
+
+msgid "This email address is already in use."
+msgstr "May nagagamit na sang sini nga email address."

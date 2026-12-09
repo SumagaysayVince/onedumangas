@@ -1,19 +1,37 @@
+from contextlib import contextmanager
+
 from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
 from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
 from django.contrib.contenttypes.models import ContentType
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.core.mail import get_connection, send_mail
 from django.core.mail.backends.console import EmailBackend as ConsoleEmailBackend
 from django.core.mail.backends.dummy import EmailBackend as DummyEmailBackend
+from django.db import IntegrityError, transaction
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.utils.translation import gettext as _
 
+from .models import ACCOUNT_EMAIL_CONSTRAINT, ACCOUNT_EMAIL_IN_USE
+
 
 OFFICE_ACCOUNT_ROLES = ('admin', 'barangay', 'mayor')
+
+
+@contextmanager
+def save_account_changes(form):
+    try:
+        with transaction.atomic():
+            yield
+    except IntegrityError as error:
+        constraint = getattr(getattr(error.__cause__, 'diag', None), 'constraint_name', None)
+        if constraint != ACCOUNT_EMAIL_CONSTRAINT and str(error) != ACCOUNT_EMAIL_CONSTRAINT:
+            raise
+        form.add_error('email', ValidationError(ACCOUNT_EMAIL_IN_USE, code='unique'))
 
 
 def is_account_administrator(actor):

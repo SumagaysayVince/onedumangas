@@ -2846,3 +2846,48 @@ msgstr "Markahan ang gitna ng mapa"
 
 msgid "Tap the map, or move it and pin the center."
 msgstr "I-tap ang mapa, o igalaw ito at markahan ang gitna."
+
+msgid "Photo location"
+msgstr "Lokasyon ng larawan"
+
+msgid "Reading photo location…"
+msgstr "Binabasa ang lokasyon ng larawan…"
+
+msgid "Could not read the photo location. You can set the pin on the map."
+msgstr "Hindi mabasa ang lokasyon ng larawan. Maaari kang maglagay ng pin sa mapa."
+
+msgid "No GPS coordinates found in this photo. You can set the pin on the map."
+msgstr "Walang nakitang GPS coordinates sa larawang ito. Maaari kang maglagay ng pin sa mapa."
+
+msgid "Photo GPS found. Check that the map pin marks the issue location."
+msgstr "Nakita ang GPS coordinates ng larawan. Tiyaking nasa lugar ng problema ang pin sa mapa."
+
+msgid "Use photo location"
+msgstr "Gamitin ang lokasyon ng larawan"
+
+msgid "Checking the barangay boundary…"
+msgstr "Sinusuri ang hangganan ng barangay…"
+
+msgid "The pin is in {barangay}. Check the location before submitting."
+msgstr "Nasa {barangay} ang pin. Suriin ang lokasyon bago magsumite."
+
+msgid "The pin is in {barangay}. Check the pin or update your barangay choice."
+msgstr "Nasa {barangay} ang pin. Suriin ang pin o palitan ang napiling barangay."
+
+msgid "Check the boundaries around this pin, then choose a barangay."
+msgstr "Suriin ang mga hangganan sa paligid ng pin, pagkatapos ay pumili ng barangay."
+
+msgid "The pin is outside the mapped barangays. Check the pin or choose a barangay manually."
+msgstr "Nasa labas ng mga barangay sa mapa ang pin. Suriin ang pin o pumili ng barangay."
+
+msgid "The barangay check could not be completed. You can choose a barangay manually."
+msgstr "Hindi natapos ang pagsusuri sa barangay. Maaari kang pumili ng barangay."
+
+msgid "Use detected barangay"
+msgstr "Gamitin ang barangay na nakita sa mapa"
+
+msgid "Choose a barangay or place the pin clearly inside one."
+msgstr "Pumili ng barangay o ilagay ang pin sa loob ng hangganan nito."
+
+msgid "This email address is already in use."
+msgstr "Ginagamit na ang email address na ito."

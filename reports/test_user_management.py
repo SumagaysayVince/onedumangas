@@ -14,10 +14,12 @@ from django.contrib.contenttypes.models import ContentType
 from django.core import mail
 from django.core.cache import cache
 from django.core.management import call_command, CommandError
+from django.db import IntegrityError, transaction
 from django.test import Client, RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import clear_url_caches, resolve, Resolver404, reverse
 
 from .models import AdminAction, Report, User
+from .forms import RegisterForm
 
 
 @override_settings(
@@ -141,7 +143,7 @@ class UserManagementTests(TestCase):
         for role in ('admin', 'barangay', 'mayor'):
             with self.subTest(role=role):
                 response = self.client.post(reverse('admin_user_create'), self.account_data(
-                    username=f'created-{role}', role=role, barangay='Bacay',
+                    username=f'created-{role}', email=f'created-{role}@example.com', role=role, barangay='Bacay',
                     is_staff='on', is_superuser='on', user_permissions=['1'],
                 ))
                 self.assertRedirects(response, reverse('admin_users'))
@@ -177,6 +179,45 @@ class UserManagementTests(TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertIn(error_field, response.context['form'].errors)
         self.assertFalse(User.objects.filter(username='new-account').exists())
+
+    def test_staff_creation_and_edit_reject_an_email_used_by_another_account(self):
+        email = ' Resident@EXAMPLE.COM '
+        response = self.client.post(reverse('admin_user_create'), self.account_data(email=email))
+        self.assertFormError(response.context['form'], 'email', 'This email address is already in use.')
+        response = self.client.post(
+            self.support_url('admin_user_edit', self.official), self.account_data(self.official, email=email),
+        )
+        self.assertFormError(response.context['form'], 'email', 'This email address is already in use.')
+        self.assertFalse(User.objects.filter(username='new-account').exists())
+        self.official.refresh_from_db()
+        self.assertEqual(self.official.email, 'official@example.com')
+
+    def test_profile_accepts_own_email_and_rejects_another_accounts_email(self):
+        self.client.force_login(self.citizen)
+        url = reverse('account_profile')
+        response = self.client.post(url, self.profile_data(email=' Official@EXAMPLE.COM '))
+        self.assertFormError(response.context['form'], 'email', 'This email address is already in use.')
+        self.assertRedirects(self.client.post(url, self.profile_data(email='Resident@EXAMPLE.COM')), url)
+
+    def test_registration_rejects_an_existing_email_at_validation_and_save(self):
+        self.client.logout()
+        url = reverse('register')
+        data = self.account_data(email=' RESIDENT@example.com ')
+        response = self.client.post(url, data)
+        self.assertFormError(response.context['form'], 'email', 'This email address is already in use.')
+
+        # Exercise the save path when the form lookup misses a concurrent claim.
+        with patch.object(RegisterForm, 'clean_email', lambda form: form.cleaned_data['email']):
+            response = self.client.post(url, data)
+        self.assertFormError(response.context['form'], 'email', 'This email address is already in use.')
+        self.assertFalse(User.objects.filter(username='new-account').exists())
+        self.assertFalse(response.wsgi_request.user.is_authenticated)
+
+    def test_direct_email_updates_obey_the_same_uniqueness_rule(self):
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            User.objects.filter(pk=self.official.pk).update(email=' Resident@EXAMPLE.COM ')
+        self.official.refresh_from_db()
+        self.assertEqual(self.official.email, 'official@example.com')
 
     def test_create_account_link_is_available_from_lgu_dashboard(self):
         self.assertContains(self.client.get(reverse('admin_dashboard')), reverse('admin_user_create'))

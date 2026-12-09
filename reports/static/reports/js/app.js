@@ -190,10 +190,109 @@
       .slice(0, 5).map(match => match.location);
   }
 
+  function initBarangayDetection(map, latInput, lngInput, accuracyInput) {
+    const barangay = byId('id_barangay');
+    const detected = byId('id_barangay_detected');
+    const status = byId('barangay-detection-status');
+    const action = byId('barangay-detection-action');
+    const button = byId('use-detected-barangay');
+    const csrf = latInput.form?.querySelector('input[name="csrfmiddlewaretoken"]');
+    if (!barangay || !detected || !status || !action || !button || !csrf) return;
+
+    let request;
+    let result;
+    let outline;
+
+    function setBarangay(name, automatic = false) {
+      barangay.value = name;
+      barangay.dispatchEvent(new Event('change', { bubbles: true }));
+      detected.value = String(automatic);
+    }
+
+    function renderResult() {
+      if (!result) return;
+
+      if (result.status === 'matched') {
+        const differentSelection = Boolean(barangay.value && barangay.value !== result.barangay);
+        const message = differentSelection
+          ? uiText('barangayMismatch', 'The pin is in {barangay}. Check the pin or update your barangay choice.')
+          : uiText('barangayDetected', 'The pin is in {barangay}. Check the location before submitting.');
+        status.textContent = message.replace('{barangay}', () => result.barangay);
+        action.hidden = barangay.value === result.barangay;
+      } else if (result.status === 'ambiguous') {
+        const names = result.boundaries.features.map(feature => feature.properties.barangay);
+        const message = uiText('barangayNearBoundary', 'Check the boundaries around this pin, then choose a barangay.');
+        status.textContent = names.length <= 3 ? `${message} (${names.join(', ')})` : message;
+      } else {
+        status.textContent = uiText('barangayOutside', 'The pin is outside the mapped barangays. Check the pin or choose a barangay manually.');
+      }
+    }
+
+    barangay.addEventListener('change', function () {
+      detected.value = 'false';
+      renderResult();
+    });
+    button.addEventListener('click', function () {
+      if (result?.barangay) setBarangay(result.barangay);
+    });
+
+    return async function updateBarangay() {
+      request?.abort();
+      request = null;
+      result = null;
+      outline?.remove();
+      outline = null;
+      action.hidden = true;
+      status.textContent = '';
+      if (['true', '1'].includes(detected.value.toLowerCase())) {
+        setBarangay('');
+      }
+      if (!latInput.value || !lngInput.value) return;
+
+      const lookup = new AbortController();
+      request = lookup;
+      status.textContent = uiText('checkingBarangay', 'Checking the barangay boundary…');
+      const body = new URLSearchParams({
+        csrfmiddlewaretoken: csrf.value,
+        latitude: latInput.value,
+        longitude: lngInput.value,
+        location_accuracy: accuracyInput?.value || ''
+      });
+      const timeout = setTimeout(() => lookup.abort(), 10000);
+      try {
+        const response = await fetch(status.dataset.url, { method: 'POST', body, signal: lookup.signal });
+        if (!response.ok) throw new Error('The barangay lookup failed.');
+        const match = await response.json();
+        if (request !== lookup) return;
+
+        result = match;
+        if (result.barangay && !barangay.value) setBarangay(result.barangay, true);
+        renderResult();
+        if (result.boundaries.features.length) {
+          outline = L.geoJSON(result.boundaries, {
+            interactive: false,
+            style: {
+              color: result.status === 'matched' ? '#166534' : '#a16207',
+              weight: 2,
+              fillOpacity: 0.08
+            }
+          }).addTo(map);
+        }
+      } catch {
+        if (request === lookup) {
+          status.textContent = uiText('barangayLookupFailed', 'The barangay check could not be completed. You can choose a barangay manually.');
+        }
+      } finally {
+        clearTimeout(timeout);
+      }
+    };
+  }
+
   function initSubmitMap() {
     const mapEl = byId('submit-map');
     const latInput = byId('id_latitude');
     const lngInput = byId('id_longitude');
+    const accuracyInput = byId('id_location_accuracy');
 
     if (
       submitMap ||
@@ -214,24 +313,35 @@
     const longitude = lngInput.value.trim();
     const hasValidPin = latitude && longitude && isUsableCoordinate(latitude, longitude);
     const coordLabel = byId('coord-label');
+    const unpinnedLabel = coordLabel?.innerHTML;
     let pinVersion = 0;
+    let pinSuggestedByPhoto = false;
+    let detectBarangay;
+
+    function clearPin() {
+      pinSuggestedByPhoto = false;
+      submitMarker?.remove();
+      submitMarker = null;
+      latInput.value = '';
+      lngInput.value = '';
+      if (accuracyInput) accuracyInput.value = '';
+      detectBarangay?.();
+      if (coordLabel) {
+        coordLabel.innerHTML = unpinnedLabel;
+        coordLabel.style.removeProperty('color');
+      }
+      if (clearButton) clearButton.disabled = true;
+    }
 
     if (latitude && longitude && isNullIslandCoordinate(latitude, longitude)) {
       latInput.value = '';
       lngInput.value = '';
     }
     if (clearButton) {
-      const unpinnedLabel = coordLabel.innerHTML;
       clearButton.disabled = !(latInput.value.trim() || lngInput.value.trim());
       clearButton.addEventListener('click', function () {
         pinVersion += 1;
-        submitMarker?.remove();
-        submitMarker = null;
-        latInput.value = '';
-        lngInput.value = '';
-        coordLabel.innerHTML = unpinnedLabel;
-        coordLabel.style.removeProperty('color');
-        clearButton.disabled = true;
+        clearPin();
       });
     }
     if (!hasValidPin && (latInput.value.trim() || lngInput.value.trim()) && coordLabel) {
@@ -255,6 +365,7 @@
       scrollWheelZoom: !pinCenterButton
     });
 
+    detectBarangay = initBarangayDetection(submitMap, latInput, lngInput, accuracyInput);
     mapEl.dataset.leafletInitialized = 'true';
     const streetLayer = createBaseTileLayer().addTo(submitMap);
     const satelliteTiles = createBaseTileLayer(SATELLITE_TILE_URL, SATELLITE_ATTRIBUTION);
@@ -304,7 +415,7 @@
       label.style.color = 'var(--green)';
     }
 
-    function placeMarker(lat, lng, name = '') {
+    function placeMarker(lat, lng, name = '', { photoSuggestion = false, accuracy = '' } = {}) {
       if (!isUsableCoordinate(lat, lng)) {
         console.error('Invalid map coordinates:', lat, lng);
         return;
@@ -314,10 +425,12 @@
       const longitude = Number(lng);
       const latText = latitude.toFixed(6);
       const lngText = longitude.toFixed(6);
-      pinVersion += 1;
+      if (!photoSuggestion) pinVersion += 1;
+      pinSuggestedByPhoto = photoSuggestion;
 
       latInput.value = latText;
       lngInput.value = lngText;
+      if (accuracyInput) accuracyInput.value = accuracy;
 
       if (!submitMarker) {
         submitMarker = L.marker([latitude, longitude], {
@@ -344,6 +457,71 @@
           <span style="font-size:11px">${latText}, ${lngText}</span>
         `)
         .openPopup();
+      detectBarangay?.();
+    }
+
+    function initPhotoLocation() {
+      const photo = byId('id_photo');
+      const status = byId('photo-location-status');
+      const action = byId('photo-location-action');
+      const button = byId('use-photo-location');
+      if (!photo || !status || !action || !button) return;
+
+      let photoVersion = 0;
+      let coordinates = null;
+      const photoLocation = uiText('photoLocation', 'Photo location');
+
+      button.addEventListener('click', function () {
+        if (coordinates) placeMarker(...coordinates, photoLocation);
+      });
+
+      async function readPhoto() {
+        const version = ++photoVersion;
+        const file = photo.files[0];
+        if (pinSuggestedByPhoto) clearPin();
+        coordinates = null;
+        action.hidden = true;
+        status.textContent = '';
+        if (!file) return;
+
+        const currentPinVersion = pinVersion;
+        status.textContent = uiText('readingPhotoLocation', 'Reading photo location…');
+
+        let tags;
+        try {
+          tags = await window.ExifReader.load(file, {
+            expanded: true,
+            includeOffsets: true,
+            length: 'auto',
+            includeTags: { exif: true, gps: true }
+          });
+        } catch {
+          if (version === photoVersion) {
+            status.textContent = uiText('photoLocationUnreadable', 'Could not read the photo location. You can set the pin on the map.');
+          }
+          return;
+        }
+        if (version !== photoVersion) return;
+
+        const { Latitude, Longitude } = tags.gps || {};
+        const latitudeRef = tags.exif?.GPSLatitudeRef?.value?.[0];
+        const longitudeRef = tags.exif?.GPSLongitudeRef?.value?.[0];
+        if (!['N', 'S'].includes(latitudeRef) || !['E', 'W'].includes(longitudeRef)
+          || !Number.isFinite(Latitude) || !Number.isFinite(Longitude) || !isUsableCoordinate(Latitude, Longitude)) {
+          status.textContent = uiText('photoLocationMissing', 'No GPS coordinates found in this photo. You can set the pin on the map.');
+          return;
+        }
+
+        coordinates = [Latitude, Longitude];
+        status.textContent = uiText('photoLocationFound', 'Photo GPS found. Check that the map pin marks the issue location.');
+        action.hidden = false;
+        if (currentPinVersion === pinVersion && !latInput.value.trim() && !lngInput.value.trim()) {
+          placeMarker(...coordinates, photoLocation, { photoSuggestion: true });
+        }
+      }
+
+      photo.addEventListener('change', readPhoto);
+      if (photo.files.length) readPhoto();
     }
 
     function initLocationSearch() {
@@ -443,9 +621,9 @@
       navigator.geolocation.getCurrentPosition(
         function (position) {
           if (version === pinVersion) {
-            const { latitude, longitude } = position.coords;
+            const { latitude, longitude, accuracy } = position.coords;
             submitMap.setView([latitude, longitude], safeMapZoom(17));
-            placeMarker(latitude, longitude);
+            placeMarker(latitude, longitude, '', { accuracy });
           }
           resetButton();
         },
@@ -491,8 +669,10 @@
 
     if (hasValidPin) {
       submitMap.setView([Number(latitude), Number(longitude)], safeMapZoom(16));
-      placeMarker(latitude, longitude);
+      placeMarker(latitude, longitude, '', { accuracy: accuracyInput?.value });
     }
+
+    initPhotoLocation();
 
     setTimeout(function () {
       submitMap.invalidateSize();

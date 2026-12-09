@@ -33,12 +33,15 @@
       {% csrf_token %}
       {{ form.latitude }}
       {{ form.longitude }}
-      {% if form.latitude.errors or form.longitude.errors %}
+      {{ form.location_accuracy }}
+      {{ form.barangay_detected }}
+      {% if form.latitude.errors or form.longitude.errors or form.location_accuracy.errors %}
       <div class="alert alert-danger" role="alert">
         <div>
           <a href="#report-map-heading">{% translate 'Pin location on map' %}</a>
           {{ form.latitude.errors }}
           {{ form.longitude.errors }}
+          {{ form.location_accuracy.errors }}
         </div>
       </div>
       {% endif %}
@@ -76,6 +79,7 @@
             </a>
             {% endif %}
             <img id="photo-preview" class="report-photo-preview" alt="{% translate 'Selected photo preview' %}" style="display:none">
+            {% include 'reports/partials/report_photo_location.html' only %}
           </div>
 
           <button type="submit" class="btn btn-primary">
@@ -89,6 +93,7 @@
           <div class="form-group">
             <label class="form-label" for="{{ form.barangay.id_for_label }}">{% translate 'Barangay' %}</label>
             {% include 'reports/partials/barangay_picker.html' with field=form.barangay only %}
+            {% include 'reports/partials/report_barangay_detection.html' only %}
           </div>
           <div class="form-group">
             <label class="form-label">{% translate 'Location description' %}</label>{{ form.location_name }}

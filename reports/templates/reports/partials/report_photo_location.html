@@ -1,0 +1,8 @@
+{% load static i18n %}
+<p class="form-hint" id="photo-location-status" role="status"></p>
+<div id="photo-location-action" hidden>
+  <button type="button" class="btn btn-sm" id="use-photo-location">
+    <i class="ti ti-map-pin" aria-hidden="true"></i>{% translate 'Use photo location' %}
+  </button>
+</div>
+<script src="{% static 'reports/vendor/exifreader-4.57.0.js' %}" defer></script>

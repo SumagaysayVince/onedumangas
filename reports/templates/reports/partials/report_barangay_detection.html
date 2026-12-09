@@ -1,0 +1,8 @@
+{% load i18n %}
+<p id="barangay-detection-status" class="form-hint" role="status"
+   data-url="{% url 'report_barangay_lookup' %}"></p>
+<div id="barangay-detection-action" hidden>
+  <button type="button" class="btn btn-sm" id="use-detected-barangay">
+    {% translate 'Use detected barangay' %}
+  </button>
+</div>

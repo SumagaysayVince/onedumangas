@@ -23,6 +23,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
+from .barangay_boundaries import locate_barangay
 from .models import User, Report, Announcement, AdminAction, BarangayResolution, BarangayNotification
 from .report_notifications import barangay_recipients, visible_report_notifications
 from .report_priorities import refresh_report_priorities
@@ -30,7 +31,7 @@ from .report_workflow import ADMIN_NEXT_STATUS, ReportChanged, check_report_vers
 from .resolution_workflow import (
     PROJECT_FIELDS, ResolutionChanged, check_resolution_version, record_resolution_activity,
 )
-from .forms import (RegisterForm, LoginForm, ReportForm, GuestReportForm,
+from .forms import (RegisterForm, LoginForm, ReportForm, GuestReportForm, BarangayLookupForm,
                     BrgyValidateForm, BrgyRejectForm,
                     AdminStatusForm, AdminResolutionRequestForm, AnnouncementForm,
                     BarangayResolutionForm, MayorResolutionReviewForm,
@@ -39,7 +40,7 @@ from .forms import (RegisterForm, LoginForm, ReportForm, GuestReportForm,
 from .notifications import send_municipal_update_email, create_barangay_mayor_decision_notification
 from .user_management import (OFFICE_ACCOUNT_ROLES, can_manage_user, can_support_user, is_account_administrator,
                               log_user_change, masked_email, recovery_email_available, send_recovery_email,
-                              send_account_status_email)
+                              save_account_changes, send_account_status_email)
 
 logger = logging.getLogger(__name__)
 
@@ -133,6 +134,23 @@ def landing_page(request):
     return render(request, 'reports/landing.html', {'category_guide': Report.category_guide()})
 
 
+@require_POST
+def report_barangay_lookup(request):
+    form = BarangayLookupForm(request.POST)
+    if not form.is_valid() or form.cleaned_data['latitude'] is None:
+        return JsonResponse({'status': 'invalid'}, status=400)
+    match = locate_barangay(
+        form.cleaned_data['latitude'],
+        form.cleaned_data['longitude'],
+        form.cleaned_data['location_accuracy'],
+    )
+    return JsonResponse({
+        'status': match.status,
+        'barangay': match.barangay,
+        'boundaries': {'type': 'FeatureCollection', 'features': match.features},
+    })
+
+
 def guest_report(request):
     if request.method == 'POST':
         form = GuestReportForm(request.POST, request.FILES)
@@ -168,10 +186,12 @@ def register_view(request):
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            login(request, user)
-            messages.success(request, _('Welcome, %(first_name)s! Account created.') % {'first_name': user.first_name})
-            return redirect('citizen_dashboard')
+            with save_account_changes(form):
+                user = form.save()
+            if not form.errors:
+                login(request, user)
+                messages.success(request, _('Welcome, %(first_name)s! Account created.') % {'first_name': user.first_name})
+                return redirect('citizen_dashboard')
     else:
         form = RegisterForm()
     return render(request, 'registration/register.html', {'form': form})
@@ -206,14 +226,15 @@ def logout_view(request):
 def account_profile(request):
     form = ProfileForm(request.POST if request.method == 'POST' else None, instance=request.user)
     if request.method == 'POST' and form.is_valid():
-        with transaction.atomic():
+        with save_account_changes(form):
             account = form.save(commit=False)
             account.save(update_fields=ProfileForm.Meta.fields)
             changed = ', '.join(name for name in form.changed_data if name != 'current_password')
             if changed:
                 log_user_change(account, account, f'Updated own profile fields: {changed}.')
-        messages.success(request, _('Your account details have been updated.'))
-        return redirect('account_profile')
+        if not form.errors:
+            messages.success(request, _('Your account details have been updated.'))
+            return redirect('account_profile')
     return render(request, 'registration/account_profile.html', {'form': form})
 
 
@@ -972,11 +993,12 @@ def admin_users(request):
 def admin_user_create(request):
     form = AdminUserCreateForm(request.POST if request.method == 'POST' else None, actor=request.user)
     if request.method == 'POST' and form.is_valid():
-        with transaction.atomic():
+        with save_account_changes(form):
             account = form.save()
             log_user_change(request.user, account, f'Created account with role: {account.get_role_display()}.', created=True)
-        messages.success(request, _('Account "%(username)s" created.') % {'username': account.username})
-        return redirect('admin_users')
+        if not form.errors:
+            messages.success(request, _('Account "%(username)s" created.') % {'username': account.username})
+            return redirect('admin_users')
     return render(request, 'reports/admin_user_form.html', {'form': form})
 
 
@@ -996,14 +1018,15 @@ def admin_user_edit(request, pk):
         instance=account, actor=request.user,
     )
     if request.method == 'POST' and form.is_valid():
-        with transaction.atomic():
+        with save_account_changes(form):
             account = form.save(commit=False)
             account.save(update_fields=AdminUserEditForm.Meta.fields)
             if form.changed_data:
                 changed = ', '.join(str(form.fields[name].label or name) for name in form.changed_data)
                 log_user_change(request.user, account, f'Updated account fields: {changed}.')
-        messages.success(request, _('Account "%(username)s" updated.') % {'username': account.username})
-        return redirect('admin_users')
+        if not form.errors:
+            messages.success(request, _('Account "%(username)s" updated.') % {'username': account.username})
+            return redirect('admin_users')
     return render(request, 'reports/admin_user_form.html', {
         'form': form, 'account': account,
         'can_support_account': can_support_user(request.user, account),

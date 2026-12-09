@@ -8,6 +8,7 @@ urlpatterns = [
     path('',          views.home,          name='home'),        # NEW: C.I.T.I.S.E.N. landing page
     path('report/',   views.landing_page,  name='landing'),    # your Report page (name unchanged)
     path('report/guest/', views.guest_report, name='guest_report'),
+    path('report/barangay-lookup/', views.report_barangay_lookup, name='report_barangay_lookup'),
     path('updates/<int:pk>/', views.municipal_update_detail, name='municipal_update_detail'),
     path('login/',  views.login_view,    name='login'),
     path('logout/', views.logout_view,   name='logout'),

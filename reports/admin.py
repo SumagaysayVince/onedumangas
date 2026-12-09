@@ -1,13 +1,20 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.forms import UserChangeForm
 from django.core.exceptions import PermissionDenied
 from .models import User, Report, Announcement, AdminAction, BarangayResolution, BarangayNotification
 from .notifications import send_municipal_update_email
-from .forms import ReportAdminForm
+from .forms import AccountEmailFormMixin, ReportAdminForm
+
+
+class MaintenanceUserChangeForm(AccountEmailFormMixin, UserChangeForm):
+    class Meta(UserChangeForm.Meta):
+        model = User
 
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
+    form = MaintenanceUserChangeForm
     list_display  = ['username', 'email', 'role', 'barangay', 'receive_email_notifications', 'is_active']
     list_filter   = ['role', 'receive_email_notifications', 'is_active']
     search_fields = ['username', 'email']

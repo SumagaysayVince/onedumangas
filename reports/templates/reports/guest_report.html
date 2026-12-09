@@ -25,6 +25,8 @@
     {% csrf_token %}
     {{ form.latitude }}
     {{ form.longitude }}
+    {{ form.location_accuracy }}
+    {{ form.barangay_detected }}
     {% if form.errors %}
     <section class="guest-error-summary" id="guest-error-summary" tabindex="-1" aria-labelledby="guest-error-heading">
       <h2 id="guest-error-heading">{% translate 'Check the highlighted fields' %}</h2>
@@ -55,6 +57,7 @@
           <div class="guest-field">
             <label for="{{ form.barangay.id_for_label }}">{% translate 'Barangay' %} <span class="guest-required" aria-hidden="true">*</span></label>
             {% include 'reports/partials/barangay_picker.html' with field=form.barangay only %}
+            {% include 'reports/partials/report_barangay_detection.html' only %}
           </div>
           <div class="guest-field">
             <label for="{{ form.category.id_for_label }}">{% translate 'Category' %} <span class="guest-required" aria-hidden="true">*</span></label>
@@ -93,6 +96,7 @@
           {{ form.photo.errors }}
           <p class="guest-upload-status" id="guest-upload-status" aria-live="polite" data-file-error="{% translate 'Choose one image file.' %}"></p>
           <img id="photo-preview" class="report-photo-preview" alt="{% translate 'Selected photo preview' %}" style="display:none">
+          {% include 'reports/partials/report_photo_location.html' only %}
         </div>
       </section>
 
@@ -132,6 +136,7 @@
         </div>
         {{ form.latitude.errors }}
         {{ form.longitude.errors }}
+        {{ form.location_accuracy.errors }}
       </section>
     </div>
 

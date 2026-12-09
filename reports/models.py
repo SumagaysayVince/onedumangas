@@ -1,7 +1,12 @@
 from django.utils.translation import gettext_lazy as _
 from django.db import models
+from django.db.models.functions import Lower, Trim
 from django.contrib.auth.models import AbstractUser
 from django.utils import timezone
+
+
+ACCOUNT_EMAIL_IN_USE = _('This email address is already in use.')
+ACCOUNT_EMAIL_CONSTRAINT = 'reports_user_unique_email'
 
 
 class User(AbstractUser):
@@ -15,6 +20,9 @@ class User(AbstractUser):
     barangay  = models.CharField(max_length=100, blank=True, null=True)
     phone     = models.CharField(max_length=20, blank=True, null=True)
     receive_email_notifications = models.BooleanField(default=True)
+
+    class Meta(AbstractUser.Meta):
+        indexes = [models.Index(Lower(Trim('email')), name='reports_user_email_lookup')]
 
     def is_citizen(self):   return self.role == 'citizen'
     def is_barangay(self):  return self.role == 'barangay'
