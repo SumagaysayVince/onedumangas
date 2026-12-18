@@ -1,0 +1,13 @@
+{% load i18n %}
+<div class="desk-actions">
+  <a href="{% url 'citizen_report_detail' r.pk %}" class="btn">{% translate 'Details' %}</a>
+  {% if r.status == 'pending' %}
+    <a href="{% url 'citizen_report_edit' r.pk %}" class="btn">{% translate 'Edit' %}</a>
+  {% endif %}
+  {% if r.status == 'pending' or r.status == 'rejected' %}
+    <form method="post" action="{% url 'citizen_report_delete' r.pk %}" data-confirm-message="{% translate 'Delete this report? This will remove it from office dashboards and queues.' %}" onsubmit="return confirm(this.dataset.confirmMessage);">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-delete-soft">{% translate 'Delete' %}</button>
+    </form>
+  {% endif %}
+</div>

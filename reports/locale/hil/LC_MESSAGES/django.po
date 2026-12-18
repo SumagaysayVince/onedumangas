@@ -2897,3 +2897,45 @@ msgid "Too many sign-in attempts. Try again in %(seconds)d second."
 msgid_plural "Too many sign-in attempts. Try again in %(seconds)d seconds."
 msgstr[0] "Sobra na ang mga pagtinguha nga mag-sign in. Tilawi liwat pagligad sang %(seconds)d ka segundo."
 msgstr[1] "Sobra na ang mga pagtinguha nga mag-sign in. Tilawi liwat pagligad sang %(seconds)d ka segundo."
+
+msgid "Analytics"
+msgstr "Pag-usisa sang datos"
+
+msgid "Barangay resolution updates"
+msgstr "Mga pagbag-o sa mga resolusyon sang barangay"
+
+msgid "For posting"
+msgstr "Ibalita"
+
+msgid "LGU review"
+msgstr "Pag-usisa sang LGU"
+
+msgid "Municipal reports"
+msgstr "Mga report sa munisipyo"
+
+msgid "No projects awaiting posting."
+msgstr "Wala sing proyekto nga nagahulat nga ibalita."
+
+msgid "Notifications"
+msgstr "Mga pahibalo"
+
+msgid "Resolution requests"
+msgstr "Mga pangabay nga resolusyon"
+
+msgid "Resolutions for review"
+msgstr "Mga resolusyon nga usisaon"
+
+msgid "The barangay can revise and resubmit this request."
+msgstr "Mahimo sang barangay nga tadlungon kag ipasa liwat ini nga pangabay."
+
+msgid "The barangay will receive the denial and your remarks."
+msgstr "Mabaton sang barangay ang pahibalo sang pagpangindi kag ang imo mga komento."
+
+msgid "Validation"
+msgstr "Pagpamatuod"
+
+msgid "Waiting"
+msgstr "Nagahulat"
+
+msgid "Work queue"
+msgstr "Mga dapat asikasuhon"

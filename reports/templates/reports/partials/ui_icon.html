@@ -9,5 +9,19 @@
   <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.5"></circle>
   {% elif name == 'eye-off' %}
   <path d="M3 3l18 18M10.5 6.1 12 6c6.5 0 10 6 10 6a15 15 0 0 1-2.7 3.1M6.1 7.7A15.3 15.3 0 0 0 2 12s3.5 6 10 6a10.7 10.7 0 0 0 4.3-.9"></path>
+  {% elif name == 'plus' %}
+  <path d="M5 12h14M12 5v14"/>
+  {% elif name == 'flooding' %}
+  <path d="M2 6q2-2 5 0t5 0t5 0t5 0M2 12q2-2 5 0t5 0t5 0t5 0M2 18q2-2 5 0t5 0t5 0t5 0"/>
+  {% elif name == 'infrastructure' %}
+  <path d="M7 3 3 21M17 3l4 18M12 3v3m0 5v2m0 5v3"/>
+  {% elif name == 'environmental' %}
+  <path d="M4 20 15 9M6 18C1 6 14 7 20 3c1 11-3 18-14 15Z"/>
+  {% elif name == 'public_facility' or name == 'development' %}
+  <path d="M3 21h18M5 20V8m14 12V8M2 7l10-5 10 5H2Zm8 13V10m4 10V10"/>
+  {% elif name == 'safety' %}
+  <path d="M12 2 4 5v7c0 5 8 10 8 10s8-5 8-10V5Z M9 12l2 2 5-5"/>
+  {% else %}
+  <path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/>
   {% endif %}
 </svg>

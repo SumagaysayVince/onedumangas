@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'reports/desk_base.html' %}
 {% load i18n %}
 {% block title %}{% translate 'Report notifications - One Dumangas' %}{% endblock %}
 {% block topbar %}{% include 'reports/partials/role_topbar.html' %}{% endblock %}
@@ -19,6 +19,14 @@
     <div class="card report-notification-list">
       {% for notice in page_obj %}
         {% include 'reports/partials/report_notification_item.html' %}
+        {% if notice.other_notices %}
+          <details class="desk-panel">
+            <summary>{% translate 'Notifications' %} · #{{ notice.report_id }}</summary>
+            {% for other in notice.other_notices %}
+              {% include 'reports/partials/report_notification_item.html' with notice=other %}
+            {% endfor %}
+          </details>
+        {% endif %}
       {% empty %}
         <div class="empty-state"><i class="ti ti-bell-check" aria-hidden="true"></i><p>{% if unread_only %}{% translate 'No unread report notifications.' %}{% else %}{% translate 'No report notifications.' %}{% endif %}</p></div>
       {% endfor %}

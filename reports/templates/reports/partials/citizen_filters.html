@@ -1,0 +1,6 @@
+{% load i18n %}
+<nav class="desk-tabs" aria-label="{% translate 'My reports' %}">
+  {% for key, label, count in report_filters %}
+    <a href="{% url 'citizen_my_reports' %}{% if key %}?status={{ key }}{% endif %}"{% if filter_status == key %} aria-current="page"{% endif %}>{{ label }} <span>{{ count }}</span></a>
+  {% endfor %}
+</nav>

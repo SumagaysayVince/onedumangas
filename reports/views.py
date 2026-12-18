@@ -16,7 +16,8 @@ from django.core.exceptions import PermissionDenied
 from django.core.cache import cache
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Window
+from django.db.models.functions import RowNumber
 from django.db.utils import DatabaseError, OperationalError, ProgrammingError
 from django.http import JsonResponse
 from django.utils import timezone
@@ -294,13 +295,14 @@ class AccountPasswordResetConfirmView(PasswordResetConfirmView):
 @login_required
 @role_required('citizen', refresh_priorities=True)
 def citizen_dashboard(request):
-    reports = Report.objects.filter(citizen=request.user)
+    reports = Report.objects.filter(citizen=request.user).order_by('-updated_at', '-pk')
+    recent = list(reports[:5])
+    featured = recent[0] if recent else None
     ctx = {
-        'total':         reports.count(),
-        'pending':       reports.filter(status='pending').count(),
-        'ongoing':       reports.filter(status='ongoing').count(),
-        'resolved':      reports.filter(status='resolved').count(),
-        'my_reports':    reports[:5],
+        'featured': featured,
+        'my_reports': recent[1:],
+        'next_office': _next_office(featured) if featured else None,
+        'report_filters': _citizen_filters(reports),
         'announcements': Announcement.objects.filter(is_published=True)[:3],
     }
     return render(request, 'reports/citizen_dashboard.html', ctx)
@@ -332,31 +334,45 @@ def citizen_can_delete_report(report):
     return report.status in ('pending', 'rejected')
 
 
+def _citizen_filters(reports):
+    counts = dict(reports.order_by().values('status').annotate(total=Count('pk')).values_list('status', 'total'))
+    return [('', _('All'), sum(counts.values()))] + [
+        (value, label, counts[value]) for value, label in Report.STATUS_CHOICES if value in counts
+    ]
+
+
 @login_required
 @role_required('citizen', refresh_priorities=True)
 def citizen_my_reports(request):
-    reports = Report.objects.filter(citizen=request.user)
-    return render(request, 'reports/citizen_my_reports.html', {'reports': reports})
+    reports = Report.objects.filter(citizen=request.user).order_by('-updated_at', '-pk')
+    filters = _citizen_filters(reports)
+    status = request.GET.get('status', '')
+    if status not in dict(Report.STATUS_CHOICES):
+        status = ''
+    return render(request, 'reports/citizen_my_reports.html', {
+        'reports': reports.filter(status=status) if status else reports,
+        'report_filters': filters, 'filter_status': status,
+    })
+
+
+def _next_office(report):
+    if report.status == 'pending':
+        if barangay_recipients(report).exists():
+            return _('Barangay %(barangay)s office') % {'barangay': report.barangay.strip()}
+        return _('LGU office for assignment')
+    if report.status in ('forwarded', 'ongoing'):
+        return _('LGU office')
+    return _('No further action')
 
 
 @login_required
 @role_required('citizen', refresh_priorities=True)
 def citizen_report_detail(request, pk):
     report = get_object_or_404(Report, pk=pk, citizen=request.user)
-    if report.status == 'pending':
-        if barangay_recipients(report).exists():
-            next_office = _('Barangay %(barangay)s office') % {'barangay': report.barangay.strip()}
-        else:
-            next_office = _('LGU office for assignment')
-    elif report.status in ('forwarded', 'ongoing'):
-        next_office = _('LGU office')
-    else:
-        next_office = _('No further action')
-
     return render(request, 'reports/citizen_report_detail.html', {
         'report': report,
         'actions': report.actions.select_related('actor'),
-        'next_office': next_office,
+        'next_office': _next_office(report),
         'can_edit': citizen_can_edit_report(report),
         'can_delete': citizen_can_delete_report(report),
     })
@@ -459,6 +475,18 @@ def _brgy_notifications_qs(user):
     ).select_related('resolution', 'resolution__report')
 
 
+def _dashboard_notices(user):
+    return _notice_groups(visible_report_notifications(user))[:5]
+
+
+def _notice_groups(notices):
+    # Surface one alert per report, preferring the most recent unread alert.
+    return notices.annotate(
+        notice_count=Window(Count('pk'), partition_by='report_id'),
+        position=Window(RowNumber(), partition_by='report_id', order_by=['is_read', '-created_at', '-pk']),
+    ).filter(position=1).order_by('is_read', '-created_at', '-pk')
+
+
 @login_required
 @role_required('barangay', refresh_priorities=True)
 def brgy_dashboard(request):
@@ -467,14 +495,15 @@ def brgy_dashboard(request):
     ctx = {
         'total':     base_qs.count(),
         'pending':   base_qs.filter(status='pending').count(),
+        'waiting_reports': base_qs.filter(status='pending').order_by('-priority_score', 'created_at', 'pk')[:5],
         'forwarded': base_qs.filter(status__in=['forwarded', 'ongoing', 'resolved']).count(),
         'rejected':  base_qs.filter(status='rejected').count(),
         'barangay_announcements': _brgy_announcements_qs(request.user)[:5],
-        'resolution_updates': _brgy_resolutions_qs(request.user).exclude(status='requested')[:5],
+        'resolution_updates': _brgy_resolutions_qs(request.user)[:5],
         'resolution_requests': _brgy_resolutions_qs(request.user).filter(status__in=['requested', 'returned']).count(),
         'decision_notifications': notifications[:5],
         'unread_decision_notifications': notifications.filter(is_read=False).count(),
-        'report_notices': visible_report_notifications(request.user)[:5],
+        'report_notices': _dashboard_notices(request.user),
     }
     return render(request, 'reports/brgy_dashboard.html', ctx)
 
@@ -487,8 +516,17 @@ def staff_notifications(request):
     unread_only = request.GET.get('unread') == '1'
     if unread_only:
         notices = notices.filter(is_read=False)
+    page = Paginator(_notice_groups(notices), 25).get_page(request.GET.get('page'))
+    groups = {notice.report_id: notice for notice in page if notice.notice_count > 1}
+    for group in groups.values():
+        group.other_notices = []
+    if groups:
+        for notice in notices.filter(report_id__in=groups.keys()):
+            group = groups[notice.report_id]
+            if notice.pk != group.pk:
+                group.other_notices.append(notice)
     return render(request, 'reports/staff_notifications.html', {
-        'page_obj': Paginator(notices, 25).get_page(request.GET.get('page')),
+        'page_obj': page,
         'unread_only': unread_only,
     })
 
@@ -522,7 +560,12 @@ def brgy_announcements(request):
 @role_required('barangay')
 def brgy_resolutions(request):
     resolutions = _brgy_resolutions_qs(request.user)
-    return render(request, 'reports/brgy_resolutions.html', {'resolutions': resolutions})
+    needs_action = request.GET.get('action') == 'required'
+    if needs_action:
+        resolutions = resolutions.filter(status__in=['requested', 'returned'])
+    return render(request, 'reports/brgy_resolutions.html', {
+        'resolutions': resolutions, 'needs_action': needs_action,
+    })
 
 
 @login_required
@@ -579,7 +622,7 @@ def brgy_resolution_detail(request, pk):
 def brgy_validate_list(request):
     reports = _brgy_base_qs(request.user).filter(
         status='pending'
-    ).order_by('-priority_score', '-created_at')
+    ).order_by('-priority_score', 'created_at', 'pk')
     return render(request, 'reports/brgy_validate.html', {'reports': reports})
 
 
@@ -659,7 +702,7 @@ def review_barangay_report(request, pk, target):
 def brgy_forwarded(request):
     reports = _brgy_base_qs(request.user).filter(
         status__in=['forwarded', 'ongoing', 'resolved']
-    ).order_by('-updated_at')
+    ).select_related('validated_by').order_by('-updated_at')
     return render(request, 'reports/brgy_forwarded.html', {'reports': reports})
 
 
@@ -668,7 +711,7 @@ def brgy_forwarded(request):
 def brgy_rejected(request):
     reports = _brgy_base_qs(request.user).filter(
         status='rejected'
-    ).order_by('-updated_at')
+    ).select_related('validated_by').order_by('-updated_at')
     return render(request, 'reports/brgy_rejected.html', {'reports': reports})
 
 
@@ -714,7 +757,8 @@ def mayor_dashboard(request):
         )
     if barangay:
         resolutions = resolutions.filter(report__barangay__iexact=barangay)
-    page = Paginator(resolutions.order_by('-updated_at', '-pk'), 25).get_page(request.GET.get('page'))
+    ordering = ('-report__priority_score', 'submitted_at', 'pk') if stage == 'pending_mayor' else ('-updated_at', '-pk')
+    page = Paginator(resolutions.order_by(*ordering), 25).get_page(request.GET.get('page'))
     query = request.GET.copy()
     query.pop('page', None)
     ctx = {
@@ -780,24 +824,42 @@ def mayor_resolution_detail(request, pk):
     })
 
 
+def _admin_work_queue(request, all_r, category_counts):
+    projects = BarangayResolution.objects.filter(status='forwarded_mpdo').select_related('report')
+    active = all_r.filter(status__in=['pending', 'forwarded', 'ongoing']).select_related('validated_by')
+    counts = active.aggregate(
+        active=Count('id'), forwarded=Count('id', filter=Q(status='forwarded')),
+        ongoing=Count('id', filter=Q(status='ongoing')),
+    )
+    queues = [
+        ('active', _('Active'), counts['active']),
+        ('forwarded', _('Forwarded'), counts['forwarded']),
+        ('ongoing', _('Ongoing'), counts['ongoing']),
+        ('posting', _('For posting'), projects.count()),
+    ]
+    queue = request.GET.get('queue', 'active')
+    if queue not in {item[0] for item in queues}:
+        queue = 'active'
+    if queue == 'posting':
+        items = projects.order_by('forwarded_to_mpdo_at', 'pk')
+    else:
+        items = active.order_by('-priority_score', 'created_at', 'pk')
+        if queue != 'active':
+            items = items.filter(status=queue)
+    return render(request, 'reports/admin_dashboard.html', {
+        'queue': queue, 'queues': queues, 'category_counts': category_counts,
+        'page_obj': Paginator(items, 10).get_page(request.GET.get('page')),
+        'pagination_query': f'queue={queue}', 'report_notices': _dashboard_notices(request.user),
+    })
+
+
 @login_required
 @role_required('admin', refresh_priorities=True)
 def admin_dashboard(request):
     all_r = Report.objects.all()
     now = timezone.now()
     current_month = timezone.localtime(now).date().replace(day=1)
-    mayor_project_queue = BarangayResolution.objects.filter(
-        status='forwarded_mpdo'
-    ).select_related('report', 'reviewed_by')[:5]
     category_labels = dict(Report.ALL_CATEGORY_CHOICES)
-    status_labels = dict(Report.STATUS_CHOICES)
-    status_colors = {
-        'pending': '#e65100',
-        'forwarded': '#4a148c',
-        'ongoing': '#1a237e',
-        'resolved': '#2e7d32',
-        'rejected': '#c62828',
-    }
     category_colors = {
         'flooding': '#1a56a0',
         'infrastructure': '#6a1b9a',
@@ -807,6 +869,27 @@ def admin_dashboard(request):
         'safety': '#c62828',
     }
     total_reports = all_r.count()
+    category_counts = [
+        {
+            'category': item['category'],
+            'label': category_labels.get(item['category'], item['category'].title()),
+            'count': item['count'],
+            'percent': round((item['count'] / total_reports) * 100) if total_reports else 0,
+            'color': category_colors.get(item['category'], '#5a6475'),
+        }
+        for item in all_r.values('category').annotate(count=Count('id')).order_by('-count')
+    ]
+    if request.GET.get('view') != 'analytics':
+        return _admin_work_queue(request, all_r, category_counts)
+
+    status_labels = dict(Report.STATUS_CHOICES)
+    status_colors = {
+        'pending': '#e65100',
+        'forwarded': '#4a148c',
+        'ongoing': '#1a237e',
+        'resolved': '#2e7d32',
+        'rejected': '#c62828',
+    }
     resolved_reports = all_r.filter(status='resolved')
     resolved_count = resolved_reports.count()
     active_reports = all_r.exclude(status__in=['resolved', 'rejected'])
@@ -827,16 +910,6 @@ def admin_dashboard(request):
         if resolved_durations else None
     )
 
-    category_counts = [
-        {
-            'category': item['category'],
-            'label': category_labels.get(item['category'], item['category'].title()),
-            'count': item['count'],
-            'percent': round((item['count'] / total_reports) * 100) if total_reports else 0,
-            'color': category_colors.get(item['category'], '#5a6475'),
-        }
-        for item in all_r.values('category').annotate(count=Count('id')).order_by('-count')
-    ]
     raw_status_counts = list(all_r.values('status').annotate(count=Count('id')))
     status_summary = [
         {
@@ -943,21 +1016,10 @@ def admin_dashboard(request):
         'forwarded_count':   all_r.filter(status='forwarded').count(),
         'ongoing':           all_r.filter(status='ongoing').count(),
         'resolved':          resolved_count,
-        # Still pending (not yet seen by any barangay)
-        'pending_count':     all_r.filter(status='pending').count(),
-        # Forwarded reports (from barangay) shown at top — need LGU action now
-        'forwarded_reports': all_r.filter(
-                                 status='forwarded'
-                             ).order_by('-priority_score', '-updated_at')[:5],
-        # Full priority queue across all active statuses
-        'priority_reports':  all_r.filter(
-                                 status__in=['forwarded', 'ongoing', 'pending']
-                             ).order_by('-priority_score', '-created_at')[:10],
+        'analytics': True,
         'category_counts':   category_counts,
         'status_counts':     raw_status_counts,
         'status_summary':    status_summary,
-        'announcements':     Announcement.objects.filter(is_published=True)[:3],
-        'mayor_project_queue': mayor_project_queue,
         'priority_counts':   priority_counts,
         'trend_rows':        trend_rows,
         'risk_barangays':    risk_barangays,
@@ -966,7 +1028,6 @@ def admin_dashboard(request):
             'trend': trend_rows,
             'priority': priority_counts,
         },
-        'report_notices': visible_report_notifications(request.user)[:5],
     }
     return render(request, 'reports/admin_dashboard.html', ctx)
 
@@ -1145,7 +1206,7 @@ def admin_all_reports(request):
     if f_prio:    reports = reports.filter(priority_level=f_prio)
     if f_cat:     reports = reports.filter(category=f_cat)
     if f_search:  reports = reports.filter(title__icontains=f_search)
-    reports = reports.order_by('-priority_score', '-created_at')
+    reports = reports.select_related('validated_by').order_by('-priority_score', '-created_at')
     ctx = {
         'reports':          reports,
         'filter_status':    f_status,

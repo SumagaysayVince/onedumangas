@@ -1,0 +1,20 @@
+{% load i18n %}
+<article class="desk-row">
+  <span class="desk-symbol">{% include 'reports/partials/ui_icon.html' with name='document' %}</span>
+  <div class="desk-copy">
+    <h3>{{ res.resolution_title|default:res.report.title }}</h3>
+    <p>{{ res.report.barangay|default:_("Unassigned") }}{% if res.resolution_number %} · {{ res.resolution_number }}{% endif %} · {{ res.report.short_category }}</p>
+    {% if res.resolution_title and res.resolution_title != res.report.title %}<p>{% translate 'Related Report' %} · {{ res.report.title }}</p>{% endif %}
+    <p>{% if res.submitted_at %}{% translate 'Submitted' %} {{ res.submitted_at|date:"M j, Y" }}{% if res.status == 'pending_mayor' %} · {% translate 'Waiting' %} {{ res.submitted_at|timesince }}{% endif %}{% else %}{% translate 'Not submitted' %}{% endif %}</p>
+    {% if res.decided_at %}<p>{{ res.reviewed_by.username|default:_("Mayor's Office") }} · {{ res.decided_at|date:"M j, Y g:i A" }}</p>{% endif %}
+  </div>
+  <div class="desk-tags">
+    <span class="badge badge-{{ res.report.priority_level }}">{{ res.report.get_priority_level_display }} · {{ res.report.priority_score }} {% translate 'pts' %}</span>
+    {% if user.role == 'barangay' or filter_status != 'pending_mayor' %}<span class="badge badge-{{ res.status }}">{{ res.get_status_display }}</span>{% endif %}
+  </div>
+  {% if user.role == 'barangay' %}
+    <a href="{% url 'brgy_resolution_detail' res.pk %}" class="btn">{% if res.status == 'requested' or res.status == 'returned' %}{% translate 'Submit' %}{% else %}{% translate 'View' %}{% endif %}</a>
+  {% else %}
+    <a href="{% url 'mayor_resolution_detail' res.pk %}" class="btn{% if res.status == 'pending_mayor' and forloop.first %} btn-primary{% endif %}">{% if res.status == 'pending_mayor' %}{% translate 'Review' %}{% else %}{% translate 'View record' %}{% endif %}</a>
+  {% endif %}
+</article>

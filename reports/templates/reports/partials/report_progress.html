@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if r.status == 'rejected' %}
+  <p class="desk-reason"><strong>{% translate 'Rejection reason' %}</strong> · {{ r.rejection_reason|default:_("No further action") }}</p>
+{% else %}
+  <ol class="desk-progress" aria-label="{% translate 'Status history' %}">
+    <li class="done">{% translate 'Submitted' %}</li>
+    <li {% if r.status == 'pending' %}aria-current="step"{% else %}class="done"{% endif %}>{% translate 'Validation' %}</li>
+    <li {% if r.status == 'forwarded' or r.status == 'ongoing' %}aria-current="step"{% elif r.status == 'resolved' %}class="done"{% endif %}>{% if r.status == 'ongoing' %}{% translate 'Ongoing' %}{% else %}{% translate 'LGU review' %}{% endif %}</li>
+    <li {% if r.status == 'resolved' %}class="done" aria-current="step"{% endif %}>{% translate 'Resolved' %}</li>
+  </ol>
+{% endif %}

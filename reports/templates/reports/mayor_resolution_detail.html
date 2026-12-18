@@ -1,13 +1,19 @@
-{% extends 'base.html' %}
+{% extends 'reports/desk_base.html' %}
 {% load static i18n %}
 {% block title %}{% translate 'Review Resolution - Office of the Mayor' %}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'reports/css/mayor.css' %}?v=20261206-responsive-tables">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'reports/css/mayor.css' %}?v=20261206-responsive-tables">{% endblock %}
 {% block topbar %}{% include 'reports/partials/topbar_mayor.html' %}{% endblock %}
 {% block body %}
 <div class="app-wrap resolution-page">
   {% include 'reports/partials/sidebar_mayor.html' %}
   <main class="main">
     <div class="page-header"><div><h1 class="page-title">{% translate 'Review barangay resolution' %}</h1><p class="page-subtitle">{% translate 'Read the request and evidence, then record the Mayor\'s Office decision.' %}</p></div><a class="btn btn-sm" href="{% url 'mayor_dashboard' %}?status=all">{% translate 'Back to resolutions' %}</a></div>
+    <nav class="desk-tabs" aria-label="{% translate 'Review barangay resolution' %}">
+      <a href="#documents">{% translate 'Submitted Barangay Resolution' %}</a>
+      {% if resolution.report.photo or resolution.report.brgy_validation_photo %}<a href="#photos">{% translate 'Supporting photographs' %}</a>{% endif %}
+      <a href="#decision">{% translate 'Decision' %}</a>
+      <a href="#history">{% translate 'Resolution history' %}</a>
+    </nav>
     <div class="row-65">
       <div>
         <section class="card">
@@ -26,7 +32,7 @@
           {% if resolution.report.brgy_note %}<div class="alert alert-success"><span><strong>{% translate 'Barangay validation remark:' %}</strong> {{ resolution.report.brgy_note }}</span></div>{% endif %}
           {% if resolution.mpdo_remarks or resolution.report.admin_note %}<div class="alert alert-info"><span><strong>{% translate 'MPDO remarks / reason for request:' %}</strong> {{ resolution.mpdo_remarks|default:resolution.report.admin_note }}</span></div>{% endif %}
         </section>
-        <section class="card">
+        <section class="card" id="documents">
           <div class="card-header"><h2 class="card-title">{% translate 'Submitted Barangay Resolution' %}</h2>{% if resolution.revision %}<span class="badge badge-cat">{% translate 'Revision' %} {{ resolution.revision }}</span>{% endif %}</div>
           <h3 class="resolution-request-heading">{{ resolution.resolution_title|default:_("Barangay resolution") }}</h3>
           <table class="info-table">
@@ -39,7 +45,7 @@
           {% if resolution.resolution_document %}<a href="{{ resolution.resolution_document.url }}" class="btn" target="_blank" rel="noopener">{% translate 'Open resolution document' %}</a>{% endif %}
         </section>
         {% if resolution.report.photo or resolution.report.brgy_validation_photo %}
-        <section class="card"><div class="card-header"><h2 class="card-title">{% translate 'Supporting photographs' %}</h2></div>
+        <section class="card" id="photos"><div class="card-header"><h2 class="card-title">{% translate 'Supporting photographs' %}</h2></div>
           <div class="resolution-evidence">
             <figure><figcaption>{% translate 'Citizen-submitted photo' %}</figcaption>{% if resolution.report.photo %}<a href="{{ resolution.report.photo.url }}" target="_blank" rel="noopener"><img src="{{ resolution.report.photo.url }}" alt="{% blocktranslate with title=resolution.report.title %}Citizen-submitted evidence for {{ title }}{% endblocktranslate %}"></a>{% else %}<p class="resolution-muted">{% translate 'No citizen-submitted photo.' %}</p>{% endif %}</figure>
             <figure><figcaption>{% translate 'Barangay verification photo' %}</figcaption>{% if resolution.report.brgy_validation_photo %}<a href="{{ resolution.report.brgy_validation_photo.url }}" target="_blank" rel="noopener"><img src="{{ resolution.report.brgy_validation_photo.url }}" alt="{% blocktranslate with title=resolution.report.title %}Barangay verification evidence for {{ title }}{% endblocktranslate %}"></a>{% else %}<p class="resolution-muted">{% translate 'No barangay verification photo.' %}</p>{% endif %}</figure>
@@ -64,11 +70,17 @@
             <tr><td>{% translate 'Related risk indicators' %}</td><td>{{ support_data.risk_label }}<p class="resolution-muted">{{ support_data.risk_note }}</p></td></tr>
           </table>
         </details>
-        {% include 'reports/partials/resolution_history.html' %}
+        <div id="history">{% include 'reports/partials/resolution_history.html' %}</div>
       </div>
       <div>
-        <div class="card decision-panel">
-          <p class="resolution-muted">{% translate 'Approval forwards project information to the LGU/MPDO for posting. The LGU updates the original report as work progresses.' %}</p>
+        <div class="card decision-panel" id="decision">
+          {% if can_review %}
+          <div class="desk-note" aria-live="polite">
+            <p data-outcome="approved">{% translate 'Approval forwards project information to the LGU/MPDO for posting. The LGU updates the original report as work progresses.' %}</p>
+            <p data-outcome="returned">{% translate 'The barangay can revise and resubmit this request.' %}</p>
+            <p data-outcome="denied">{% translate 'The barangay will receive the denial and your remarks.' %}</p>
+          </div>
+          {% endif %}
           <div class="card-title" style="margin-bottom:12px">
             <i class="ti ti-gavel"></i>{% translate 'Office of the Mayor Decision' %}
           </div>
@@ -83,12 +95,12 @@
             </div>
             {% endif %}
             <div class="form-group">
-              <label class="form-label">{% translate 'Decision' %} <span class="req">*</span></label>
+              <label class="form-label" for="{{ form.mayor_decision.id_for_label }}">{% translate 'Decision' %} <span class="req">*</span></label>
               {{ form.mayor_decision }}
               {% if form.mayor_decision.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.mayor_decision.errors.0 }}</div>{% endif %}
             </div>
             <div class="form-group">
-              <label class="form-label">{% translate 'Review remarks' %}</label>
+              <label class="form-label" for="{{ form.mayor_remarks.id_for_label }}">{% translate 'Review remarks' %}</label>
               {{ form.mayor_remarks }}
               {% if form.mayor_remarks.errors %}<div style="color:var(--red);font-size:11px;margin-top:3px">{{ form.mayor_remarks.errors.0 }}</div>{% endif %}
             </div>
@@ -190,6 +202,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const projectFields = document.getElementById('approved-project-fields');
 
   function syncProjectFields() {
+    document.querySelectorAll('[data-outcome]').forEach(function (message) {
+      message.hidden = message.dataset.outcome !== (decision.value || 'approved');
+    });
     projectFields.style.display = decision.value === 'approved' ? 'block' : 'none';
   }
 

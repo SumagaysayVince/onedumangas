@@ -1,0 +1,205 @@
+{% load i18n %}
+<div class="metric-grid admin-metric-grid">
+  <a href="{% url 'admin_all_reports' %}" class="metric-card metric-card-link mc-blue">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Total reports' %}</div>
+      <div class="metric-value">{{ total }}</div>
+      <div class="metric-note">{% translate 'All submissions' %}</div>
+    </div>
+  </a>
+  <a href="{% url 'admin_all_reports' %}?status=forwarded" class="metric-card metric-card-link mc-purple">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Forwarded by Barangay' %}</div>
+      <div class="metric-value">{{ forwarded_count }}</div>
+      <div class="metric-note">{% translate 'Ready for LGU action' %}</div>
+    </div>
+  </a>
+  <a href="{% url 'admin_all_reports' %}?status=ongoing" class="metric-card metric-card-link mc-navy">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Ongoing' %}</div>
+      <div class="metric-value">{{ ongoing }}</div>
+      <div class="metric-note">{% translate 'Currently handled' %}</div>
+    </div>
+  </a>
+  <a href="{% url 'admin_all_reports' %}?status=resolved" class="metric-card metric-card-link mc-green">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Resolved' %}</div>
+      <div class="metric-value">{{ resolved }}</div>
+      <div class="metric-note">{% translate 'Closed reports' %}</div>
+    </div>
+  </a>
+</div>
+
+<div class="metric-grid admin-metric-grid analytics-metric-grid">
+  <div class="metric-card mc-red">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'High-Risk Active' %}</div>
+      <div class="metric-value">{{ performance.high_risk_count }}</div>
+      <div class="metric-note">{% translate 'High or critical unresolved reports' %}</div>
+    </div>
+  </div>
+  <div class="metric-card mc-amber">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Stale Open Reports' %}</div>
+      <div class="metric-value">{{ performance.stale_count }}</div>
+      <div class="metric-note">{% translate 'Open for more than 7 days' %}</div>
+    </div>
+  </div>
+  <div class="metric-card mc-green">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Resolution Rate' %}</div>
+      <div class="metric-value">{{ performance.resolution_rate_label }}</div>
+      <div class="metric-note">{% translate 'Resolved reports against total' %}</div>
+    </div>
+  </div>
+  <div class="metric-card mc-navy">
+    <div class="metric-info">
+      <div class="metric-label">{% translate 'Geotagged Coverage' %}</div>
+      <div class="metric-value">{{ performance.geotagged_label }}</div>
+      <div class="metric-note">{% translate 'Reports available for map review' %}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row-2 dashboard-chart-grid">
+  <section class="card dashboard-chart-card">
+    <div class="card-header">
+      <div>
+        <div class="section-kicker">{% translate 'Trend analytics' %}</div>
+        <div class="card-title"><i class="ti ti-chart-line"></i>{% translate 'Six-Month Report Trend' %}</div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="trend-chart" aria-label="{% translate 'Submitted and resolved reports trend' %}"></canvas>
+    </div>
+  </section>
+
+  <section class="card dashboard-chart-card">
+    <div class="card-header">
+      <div>
+        <div class="section-kicker">{% translate 'Priority indicators' %}</div>
+        <div class="card-title"><i class="ti ti-chart-pie"></i>{% translate 'Priority Distribution' %}</div>
+      </div>
+    </div>
+    <div class="chart-wrap chart-wrap-compact">
+      <canvas id="priority-chart" aria-label="{% translate 'Priority distribution' %}"></canvas>
+    </div>
+  </section>
+</div>
+
+<div class="row-2 dashboard-insight-grid">
+  <section class="card card-p0 risk-panel">
+    <div class="card-inner-header card-header">
+      <div>
+        <div class="section-kicker">{% translate 'Risk monitoring' %}</div>
+        <h2 class="card-title" id="admin-risk-heading"><i class="ti ti-shield-exclamation" aria-hidden="true"></i>{% translate 'Barangay Risk Watch' %}</h2>
+      </div>
+    </div>
+    {% if risk_barangays %}
+    {% for item in risk_barangays %}
+      <div class="desk-row">
+        <div class="desk-copy">
+          <h3>{{ item.barangay }}</h3>
+          <p>{% translate 'Open' %} {{ item.reports }} · {% translate 'High Risk' %} {{ item.high_priority }} · {% translate 'Stale' %} {{ item.stale }} · {% translate 'Score' %} {{ item.score }}</p>
+        </div>
+        <span class="badge badge-{{ item.badge }}">{{ item.level }}</span>
+      </div>
+    {% endfor %}
+    {% else %}
+    <div class="empty-state compact-empty">
+      <i class="ti ti-shield-check"></i>
+      <p>{% translate 'No active barangay risk items.' %}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card performance-card">
+    <div class="card-header">
+      <div>
+        <div class="section-kicker">{% translate 'Municipal performance' %}</div>
+        <div class="card-title"><i class="ti ti-gauge"></i>{% translate 'Operations Analytics' %}</div>
+      </div>
+    </div>
+    <div class="performance-list">
+      <div class="performance-row">
+        <span>{% translate 'Active workload' %}</span>
+        <strong>{{ performance.active_count }}</strong>
+      </div>
+      <div class="performance-row">
+        <span>{% translate 'Reports filed this month' %}</span>
+        <strong>{{ performance.this_month_count }}</strong>
+      </div>
+      <div class="performance-row">
+        <span>{% translate 'Average resolution time' %}</span>
+        <strong>{{ performance.avg_resolution_label }}</strong>
+      </div>
+      <div class="performance-row">
+        <span>{% translate 'Critical active reports' %}</span>
+        <strong>{{ performance.critical_count }}</strong>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="row-2 dashboard-summary-grid">
+  <section class="card summary-card">
+    <div class="card-header">
+      <div>
+        <div class="section-kicker">{% translate 'Distribution' %}</div>
+        <div class="card-title"><i class="ti ti-chart-bar"></i>{% translate 'Reports by Category' %}</div>
+      </div>
+    </div>
+    <div class="status-summary-list">
+      {% for item in category_counts %}
+      <div class="status-summary-row">
+        <div class="status-summary-main">
+          <span class="status-dot" style="background:{{ item.color }}"></span>
+          <span>{{ item.label }}</span>
+        </div>
+        <div class="status-summary-count">
+          <strong>{{ item.count }}</strong>
+          <span>{{ item.percent }}%</span>
+        </div>
+        <div class="status-summary-bar">
+          <span style="width:{{ item.percent }}%;background:{{ item.color }}"></span>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state compact-empty">
+        <i class="ti ti-chart-bar"></i>
+        <p>{% translate 'No report categories recorded yet.' %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card summary-card">
+    <div class="card-header">
+      <div>
+        <div class="section-kicker">{% translate 'Progress' %}</div>
+        <div class="card-title"><i class="ti ti-chart-donut"></i>{% translate 'Status Breakdown' %}</div>
+      </div>
+    </div>
+    <div class="status-summary-list">
+      {% for item in status_summary %}
+      <div class="status-summary-row">
+        <div class="status-summary-main">
+          <span class="status-dot" style="background:{{ item.color }}"></span>
+          <span>{{ item.label }}</span>
+        </div>
+        <div class="status-summary-count">
+          <strong>{{ item.count }}</strong>
+          <span>{{ item.percent }}%</span>
+        </div>
+        <div class="status-summary-bar">
+          <span style="width:{{ item.percent }}%;background:{{ item.color }}"></span>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty-state compact-empty">
+        <i class="ti ti-chart-donut"></i>
+        <p>{% translate 'No report statuses recorded yet.' %}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>

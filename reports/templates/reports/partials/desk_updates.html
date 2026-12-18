@@ -1,0 +1,20 @@
+{% load i18n %}
+<div class="desk-line desk-section">
+  <h2>{% translate 'Municipal updates' %}</h2>
+  <a href="{% url updates_url %}">{% translate 'View all' %}</a>
+</div>
+<div class="desk-panel">
+  {% for ann in announcements %}
+    <article class="desk-row">
+      {% if ann.image %}<img class="desk-thumb" loading="lazy" src="{{ ann.image.url }}" alt="">{% endif %}
+      <div class="desk-copy">
+        <h3>{{ ann.title }}</h3>
+        <p>{{ ann.get_post_type_display }} · {{ ann.created_at|date:"M j, Y" }}{% if ann.location %} · {{ ann.location }}{% endif %}</p>
+        <p>{{ ann.content|truncatewords:20 }}</p>
+      </div>
+      <a href="{% url 'municipal_update_detail' ann.pk %}" class="btn">{% translate 'View' %}</a>
+    </article>
+  {% empty %}
+    <p class="empty-state">{% translate 'No announcements at this time.' %}</p>
+  {% endfor %}
+</div>

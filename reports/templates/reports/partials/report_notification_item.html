@@ -7,6 +7,7 @@
       <time datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|date:'M j, Y g:i A' }}</time>
       <span class="badge badge-{{ notice.report.status }}">{{ notice.report.get_status_display }}</span>
       {% if not notice.is_read %}<span class="badge badge-cat">{% translate 'Unread' %}</span>{% endif %}
+      {% if notice.notice_count > 1 %}<span>{% translate 'Notifications' %} · {{ notice.notice_count }}</span>{% endif %}
     </div>
   </div>
   <form method="post" action="{% url 'open_staff_notification' notice.pk %}">

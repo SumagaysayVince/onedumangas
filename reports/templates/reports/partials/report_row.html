@@ -1,0 +1,37 @@
+{% load i18n %}
+<article class="desk-row">
+  {% if user.role == 'citizen' and r.photo %}
+    <img class="desk-thumb" loading="lazy" src="{{ r.photo.url }}" alt="">
+  {% else %}
+    <span class="desk-symbol">{% include 'reports/partials/ui_icon.html' with name=r.category %}</span>
+  {% endif %}
+  <div class="desk-copy">
+    <h3>{{ r.title }}</h3>
+    <p>#{{ r.pk }} · {{ r.barangay|default:_("Unassigned") }} · {{ r.short_category }}</p>
+    {% if user.role != 'citizen' and r.status == 'pending' %}
+      <p>{% translate 'Waiting' %} <time datetime="{{ r.created_at|date:'c' }}">{{ r.created_at|timesince }}</time></p>
+    {% else %}
+      <p>{% translate 'Updated' %} <time datetime="{{ r.updated_at|date:'c' }}">{{ r.updated_at|date:"M j, Y g:i A" }}</time></p>
+    {% endif %}
+    {% if user.role != 'citizen' %}
+      {% if full_list %}
+        <p>{% translate 'Anonymous' %} · {% translate 'Submitted' %} {{ r.created_at|date:"M j, Y" }}{% if r.location_impact %} · {{ r.get_location_impact_display }}{% endif %}</p>
+      {% endif %}
+      {% if r.status != 'pending' and r.validator_display_name %}<p>{% translate 'Validated by' %} {{ r.validator_display_name }}</p>{% endif %}
+      {% if r.status == 'rejected' %}<p>{{ r.rejection_reason }}</p>{% endif %}
+    {% endif %}
+  </div>
+  <div class="desk-tags">
+    {% if user.role != 'barangay' or r.status != 'pending' %}<span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span>{% endif %}
+    {% if user.role != 'citizen' or full_list %}
+      <span class="badge badge-{{ r.priority_level }}">{{ r.get_priority_level_display }} · {{ r.priority_score }} {% translate 'pts' %}</span>
+    {% endif %}
+  </div>
+  {% if user.role == 'citizen' %}
+    {% include 'reports/partials/citizen_actions.html' %}
+  {% elif user.role == 'barangay' %}
+    <a class="btn{% if first and r.status == 'pending' %} btn-primary{% endif %}" href="{% url 'brgy_report_detail' r.pk %}">{% if r.status == 'pending' %}{% translate 'Review report' %}{% else %}{% translate 'View' %}{% endif %}</a>
+  {% else %}
+    <a class="btn{% if first %} btn-primary{% endif %}" href="{% url 'admin_report_detail' r.pk %}">{% if r.status == 'forwarded' or r.status == 'ongoing' %}{% translate 'Update' %}{% else %}{% translate 'Review' %}{% endif %}</a>
+  {% endif %}
+</article>

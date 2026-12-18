@@ -1,9 +1,9 @@
-{% extends 'base.html' %}
+{% extends 'reports/desk_base.html' %}
 {% load i18n l10n static %}
 
 {% block title %}{% translate 'Report Details - One Dumangas' %}{% endblock %}
 {% block topbar %}{% include 'reports/partials/topbar_citizen.html' %}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'reports/css/citizen-report-detail.css' %}">{% endblock %}
+{% block extra_css %}{{ block.super }}<link rel="stylesheet" href="{% static 'reports/css/citizen-report-detail.css' %}">{% endblock %}
 
 {% block body %}
 <div class="app-wrap">
@@ -54,6 +54,7 @@
           <dd><time datetime="{{ report.updated_at|date:'c' }}">{{ report.updated_at|date:"M j, Y g:i A" }}</time></dd>
         </div>
       </dl>
+      {% if report.status != 'rejected' %}{% include 'reports/partials/report_progress.html' with r=report %}{% endif %}
     </section>
 
     <div class="citizen-detail-grid">
